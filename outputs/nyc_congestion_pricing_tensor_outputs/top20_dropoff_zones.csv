@@ -1,0 +1,61 @@
+month,rank,DOLocationID,zone_name,total_trips,inside_crz
+2024-12,1,236,Upper East Side North (Manhattan),167118,False
+2024-12,2,237,Upper East Side South (Manhattan),160986,False
+2024-12,3,161,Midtown Center (Manhattan),140423,True
+2024-12,4,230,Times Sq/Theatre District (Manhattan),115794,True
+2024-12,5,162,Midtown East (Manhattan),107568,True
+2024-12,6,142,Lincoln Square East (Manhattan),105053,False
+2024-12,7,239,Upper West Side South (Manhattan),104778,False
+2024-12,8,170,Murray Hill (Manhattan),102030,True
+2024-12,9,68,East Chelsea (Manhattan),95992,True
+2024-12,10,141,Lenox Hill West (Manhattan),95307,False
+2024-12,11,163,Midtown North (Manhattan),93046,True
+2024-12,12,48,Clinton East (Manhattan),91477,True
+2024-12,13,234,Union Sq (Manhattan),85521,True
+2024-12,14,186,Penn Station/Madison Sq West (Manhattan),83780,True
+2024-12,15,164,Midtown South (Manhattan),82813,True
+2024-12,16,238,Upper West Side North (Manhattan),82064,False
+2024-12,17,263,Yorkville West (Manhattan),75811,False
+2024-12,18,229,Sutton Place/Turtle Bay North (Manhattan),75075,True
+2024-12,19,140,Lenox Hill East (Manhattan),72168,False
+2024-12,20,79,East Village (Manhattan),71122,True
+2025-01,1,236,Upper East Side North (Manhattan),161376,False
+2025-01,2,237,Upper East Side South (Manhattan),149970,False
+2025-01,3,161,Midtown Center (Manhattan),131258,True
+2025-01,4,230,Times Sq/Theatre District (Manhattan),108177,True
+2025-01,5,170,Murray Hill (Manhattan),100060,True
+2025-01,6,142,Lincoln Square East (Manhattan),98981,False
+2025-01,7,239,Upper West Side South (Manhattan),97559,False
+2025-01,8,162,Midtown East (Manhattan),93798,True
+2025-01,9,141,Lenox Hill West (Manhattan),92673,False
+2025-01,10,68,East Chelsea (Manhattan),89232,True
+2025-01,11,234,Union Sq (Manhattan),84669,True
+2025-01,12,163,Midtown North (Manhattan),84631,True
+2025-01,13,48,Clinton East (Manhattan),82721,True
+2025-01,14,238,Upper West Side North (Manhattan),78466,False
+2025-01,15,186,Penn Station/Madison Sq West (Manhattan),76338,True
+2025-01,16,79,East Village (Manhattan),76007,True
+2025-01,17,140,Lenox Hill East (Manhattan),74164,False
+2025-01,18,263,Yorkville West (Manhattan),73889,False
+2025-01,19,164,Midtown South (Manhattan),72594,True
+2025-01,20,229,Sutton Place/Turtle Bay North (Manhattan),71480,True
+2025-02,1,236,Upper East Side North (Manhattan),153061,False
+2025-02,2,237,Upper East Side South (Manhattan),142652,False
+2025-02,3,161,Midtown Center (Manhattan),124544,True
+2025-02,4,230,Times Sq/Theatre District (Manhattan),103342,True
+2025-02,5,170,Murray Hill (Manhattan),101840,True
+2025-02,6,239,Upper West Side South (Manhattan),94356,False
+2025-02,7,68,East Chelsea (Manhattan),94184,True
+2025-02,8,142,Lincoln Square East (Manhattan),93561,False
+2025-02,9,162,Midtown East (Manhattan),91740,True
+2025-02,10,234,Union Sq (Manhattan),90794,True
+2025-02,11,141,Lenox Hill West (Manhattan),90610,False
+2025-02,12,79,East Village (Manhattan),86929,True
+2025-02,13,48,Clinton East (Manhattan),85317,True
+2025-02,14,163,Midtown North (Manhattan),83458,True
+2025-02,15,238,Upper West Side North (Manhattan),77977,False
+2025-02,16,186,Penn Station/Madison Sq West (Manhattan),77776,True
+2025-02,17,164,Midtown South (Manhattan),75064,True
+2025-02,18,246,West Chelsea/Hudson Yards (Manhattan),72778,True
+2025-02,19,107,Gramercy (Manhattan),72405,True
+2025-02,20,263,Yorkville West (Manhattan),72391,False

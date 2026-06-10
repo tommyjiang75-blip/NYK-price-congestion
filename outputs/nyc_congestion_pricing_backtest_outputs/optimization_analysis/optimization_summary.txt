@@ -1,0 +1,75 @@
+Optimization summary for congestion-pricing tensor completion
+
+Algorithm steps:
+1. Build a 4-way training tensor: pickup x dropoff x hour x month.
+2. Initialize nonnegative CP factor matrices for pickup, dropoff, hour, and month.
+3. Run multiplicative nonnegative CP updates.
+4. One outer-loop iteration updates pickup, then dropoff, then hour, then month.
+5. Normalize CP factors after each outer loop and record the regularized objective.
+6. Extrapolate the month factor and calibrate predicted totals after fitting.
+
+CP rank:
+  CP rank used: 12
+  Rank status: user-configurable.
+  Code location: parse_args() defines --rank with default=12; fit_and_predict() passes args.rank into fit_nonnegative_cp().
+  Reason used: rank 12 is a moderate low-rank default. It captures dominant pickup, dropoff, hour, and month patterns while keeping the sparse taxi tensor fit stable and computationally manageable.
+
+Outer-loop structure:
+  One outer loop is one full cycle over all four factor matrices.
+  Update order: pickup -> dropoff -> hour -> month.
+
+Inner-loop structure:
+  The current implementation uses one multiplicative update per factor per outer loop.
+  Therefore, there are 4 recorded inner factor-update steps per outer-loop iteration.
+  Objective before and after each factor update is saved in optimization_inner_loop_trace.csv.
+
+Per-experiment outer-loop results:
+  backtest_december:
+    Target month: 2024-12
+    Outer-loop iterations: 200
+    Inner factor-update steps: 800
+    Initial objective: 3.198050e+06
+    Final objective: 8.270398e+02
+    Objective reduction: 99.97%
+    Total outer-loop runtime: 20.303 seconds
+    Average time per outer iteration: 0.1015 seconds
+  backtest_january:
+    Target month: 2025-01
+    Outer-loop iterations: 200
+    Inner factor-update steps: 800
+    Initial objective: 4.437438e+06
+    Final objective: 1.165825e+03
+    Objective reduction: 99.97%
+    Total outer-loop runtime: 23.732 seconds
+    Average time per outer iteration: 0.1187 seconds
+  february_counterfactual:
+    Target month: 2025-02
+    Outer-loop iterations: 200
+    Inner factor-update steps: 800
+    Initial objective: 4.437438e+06
+    Final objective: 1.165825e+03
+    Objective reduction: 99.97%
+    Total outer-loop runtime: 23.244 seconds
+    Average time per outer iteration: 0.1162 seconds
+
+Runtime breakdown:
+  Total training: total=67.353s, average=22.45087s, count=3
+  Outer loop: total=67.278s, average=0.11213s, count=600
+  Pickup factor update: total=4.462s, average=0.00744s, count=600
+  Dropoff factor update: total=2.610s, average=0.00435s, count=600
+  Hour factor update: total=2.076s, average=0.00346s, count=600
+  Month factor update: total=2.113s, average=0.00352s, count=600
+  All factor updates: total=11.261s, average=0.00469s, count=2400
+  Objective/loss computation: total=55.762s, average=0.01857s, count=3003
+  CP factor normalization: total=0.299s, average=0.00050s, count=600
+
+Why the objective decreases:
+  Each multiplicative factor update holds the other three factors fixed and updates one nonnegative factor in the direction of lower regularized squared-error objective. The reported inner-loop trace evaluates the same objective after each pickup, dropoff, hour, and month update. The outer-loop trace reports the objective after the full update cycle and CP normalization. Because the update rule is designed for nonnegative CP fitting, the objective generally decreases rapidly early in training and then flattens as the factor matrices approach a local optimum.
+
+Generated files:
+  outer_loop_loss.png
+  inner_loop_loss.png
+  optimization_runtime_summary.csv
+  optimization_runtime_by_experiment.csv
+  optimization_outer_loop_trace.csv
+  optimization_inner_loop_trace.csv

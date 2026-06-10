@@ -1,0 +1,9 @@
+check,value,threshold,passed
+backtest_december total APE,3.562159092798726,15.0,True
+backtest_december tensor relative error,0.2559958046328421,0.95,True
+backtest_december hourly WAPE,4.337393882006342,25.0,True
+backtest_december max primary block APE,17.335633495701508,25.0,True
+backtest_january total APE,5.7557484395160685,15.0,True
+backtest_january tensor relative error,0.2788032615422521,0.95,True
+backtest_january hourly WAPE,7.784284592537589,25.0,True
+backtest_january max primary block APE,21.118770646730486,25.0,True

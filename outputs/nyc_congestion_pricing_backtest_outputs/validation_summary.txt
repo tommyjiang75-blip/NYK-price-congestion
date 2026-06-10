@@ -1,0 +1,24 @@
+Model validation summary
+
+Backtest metrics:
+       experiment target_month  relative_error  mae_all_entries  rmse_all_entries  predicted_total_trips  actual_total_trips  total_trip_error  total_absolute_pct_error  total_signed_pct_error
+backtest_december      2024-12        0.255996         0.756557          5.358988              3799009.0           3668337.0          130672.0                  3.562159                3.562159
+ backtest_january      2025-01        0.278803         0.762361          5.488575              3675228.0           3475204.0          200024.0                  5.755748                5.755748
+
+Validation checks:
+                                  check     value  threshold  passed
+            backtest_december total APE  3.562159      15.00    True
+backtest_december tensor relative error  0.255996       0.95    True
+          backtest_december hourly WAPE  4.337394      25.00    True
+backtest_december max primary block APE 17.335633      25.00    True
+             backtest_january total APE  5.755748      15.00    True
+ backtest_january tensor relative error  0.278803       0.95    True
+           backtest_january hourly WAPE  7.784285      25.00    True
+ backtest_january max primary block APE 21.118771      25.00    True
+
+Decision: validation passed; February counterfactual was run.
+
+Interpretation:
+  Relative error is Frobenius norm ||predicted - actual|| / ||actual|| over the full tensor.
+  MAE and RMSE are computed over all pickup-dropoff-hour entries.
+  Block and hourly errors compare aggregate predicted and actual trip totals.

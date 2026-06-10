@@ -1,0 +1,5 @@
+block,block_label,predicted_without_pricing,observed_with_pricing,estimated_impact_pred_minus_obs,estimated_pct_reduction
+A,Inside -> Inside,1354944.0,1541265.0,-186321.0,-13.751195621368854
+B,Outside -> Inside,518594.90625,484837.0,33757.90625,6.509494374733843
+C,Inside -> Outside,585837.1875,554766.0,31071.1875,5.3037239975483805
+D,Outside -> Outside,860183.75,996644.0,-136460.25,-15.864081366335972

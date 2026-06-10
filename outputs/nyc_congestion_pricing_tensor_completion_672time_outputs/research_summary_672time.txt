@@ -1,0 +1,67 @@
+NYC congestion-pricing tensor completion with 672 chronological time steps
+
+Tensor definition:
+  X(i,j,t) = trips from pickup LocationID i to dropoff LocationID j during chronological hour t.
+  Monthly tensor shape: (265, 265, 672)
+  Time axis: first 28 days x 24 hours = 672 time steps.
+  Month-length handling: Option B, crop every month to the first 28 days.
+
+CP model:
+  Rank: 4
+  Outer-loop iterations: 10
+  Inner loop: one multiplicative update for pickup, dropoff, time, and month per outer iteration.
+  Regularization lambda: 0.0001
+
+Backtest metrics:
+       experiment target_month  relative_error  mae_all_entries  rmse_all_entries  predicted_total_trips  actual_total_trips  total_trip_error  total_absolute_pct_error  total_signed_pct_error
+backtest_december      2024-12        0.661657         0.067126          0.532204           3.486111e+06           3418035.0      68076.333333                  1.991680                1.991680
+ backtest_january      2025-01        0.663460         0.062140          0.480831           3.442576e+06           3087687.0     354889.500000                 11.493701               11.493701
+
+Validation checks:
+                                  check     value  threshold  passed
+            backtest_december total APE  1.991680       20.0    True
+backtest_december tensor relative error  0.661657        1.1    True
+       backtest_december time-step WAPE 33.641198       35.0    True
+backtest_december max primary block APE 44.949402       35.0   False
+             backtest_january total APE 11.493701       20.0    True
+ backtest_january tensor relative error  0.663460        1.1    True
+        backtest_january time-step WAPE 32.882766       35.0    True
+ backtest_january max primary block APE 54.373414       35.0   False
+
+Runtime summary:
+                 Operation  Total Time Seconds  Average Time Seconds  Count
+            Total training           19.566039              6.522013      3
+                Outer loop           18.246596              0.608220     30
+      Pickup factor update            5.000640              0.166688     30
+     Dropoff factor update            4.933746              0.164458     30
+        Time factor update            3.207260              0.106909     30
+       Month factor update            5.096221              0.169874     30
+        All factor updates           18.237867              0.151982    120
+Objective/loss computation            1.316625              0.109719     12
+   CP factor normalization            0.007470              0.000249     30
+
+February counterfactual:
+  Predicted February without pricing: 3,442,576
+  Observed February with pricing: 3,577,512
+  Estimated impact = predicted - observed: -134,936
+  Estimated percent reduction: -3.92%
+
+Block impacts:
+block        block_label  predicted_without_pricing  observed_with_pricing  estimated_impact_pred_minus_obs  estimated_pct_reduction
+    A   Inside -> Inside               1.244607e+06              1541265.0                   -296657.695017               -23.835445
+    B  Outside -> Inside               6.192961e+05               484837.0                    134459.138886                21.711606
+    C  Inside -> Outside               7.551932e+05               554766.0                    200427.196513                26.539857
+    D Outside -> Outside               8.234801e+05               996644.0                   -173163.932852               -21.028309
+
+Top time-step impacts by absolute value:
+ time_index  day  hour  predicted_without_pricing  observed_with_pricing  estimated_impact_pred_minus_obs  estimated_pct_reduction  abs_impact
+         24    2     0                2205.636230                10023.0                     -7817.363770              -354.426703 7817.363770
+        671   28    23                2815.973145                10128.0                     -7312.026855              -259.662521 7312.026855
+         23    1    23                4156.655762                11347.0                     -7190.344238              -172.983876 7190.344238
+        528   23     0                2199.205078                 9108.0                     -6908.794922              -314.149644 6908.794922
+         25    2     1                1125.571655                 7747.0                     -6621.428345              -588.272485 6621.428345
+        527   22    23                3705.520996                10039.0                     -6333.479004              -170.920068 6333.479004
+        529   23     1                1216.870850                 7319.0                     -6102.129150              -501.460706 6102.129150
+        192    9     0                2167.634033                 8225.0                     -6057.365967              -279.445971 6057.365967
+        670   28    22                4435.170410                10193.0                     -5757.829590              -129.822060 5757.829590
+        666   28    18                6867.647461                12580.0                     -5712.352539               -83.177719 5712.352539

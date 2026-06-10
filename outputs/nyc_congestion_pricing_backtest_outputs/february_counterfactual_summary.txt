@@ -1,0 +1,31 @@
+February 2025 counterfactual summary
+
+Predicted February without congestion pricing: 3,319,559
+Observed February with congestion pricing: 3,577,512
+Estimated impact = predicted - observed: -257,953
+Estimated percent reduction: -7.77%
+
+Blocks with largest absolute impact:
+  A (Inside -> Inside): -186,321 (observed above counterfactual)
+  D (Outside -> Outside): -136,460 (observed above counterfactual)
+  B (Outside -> Inside): 33,758 (reduction)
+  C (Inside -> Outside): 31,071 (reduction)
+
+Hours with largest absolute impact:
+  Hour 22: -37,883 (observed above counterfactual)
+  Hour 23: -30,571 (observed above counterfactual)
+  Hour 21: -29,735 (observed above counterfactual)
+  Hour 18: -24,387 (observed above counterfactual)
+  Hour 20: -22,809 (observed above counterfactual)
+
+Locations with largest absolute combined pickup/dropoff impact:
+  LocationID 79 (East Village (Manhattan)): -51,740 (observed above counterfactual)
+  LocationID 237 (Upper East Side South (Manhattan)): 35,852 (reduction)
+  LocationID 142 (Lincoln Square East (Manhattan)): 32,362 (reduction)
+  LocationID 43 (Central Park (Manhattan)): 28,550 (reduction)
+  LocationID 148 (Lower East Side (Manhattan)): -28,395 (observed above counterfactual)
+  LocationID 249 (West Village (Manhattan)): -24,423 (observed above counterfactual)
+  LocationID 138 (LaGuardia Airport (Queens)): 24,159 (reduction)
+  LocationID 132 (JFK Airport (Queens)): 20,429 (reduction)
+  LocationID 231 (TriBeCa/Civic Center (Manhattan)): -20,325 (observed above counterfactual)
+  LocationID 236 (Upper East Side North (Manhattan)): 19,851 (reduction)

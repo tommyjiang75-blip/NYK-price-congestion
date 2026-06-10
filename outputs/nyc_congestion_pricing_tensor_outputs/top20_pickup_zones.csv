@@ -1,0 +1,61 @@
+month,rank,PULocationID,zone_name,total_trips,inside_crz
+2024-12,1,237,Upper East Side South (Manhattan),183295,False
+2024-12,2,132,JFK Airport (Queens),163322,False
+2024-12,3,236,Upper East Side North (Manhattan),163108,False
+2024-12,4,161,Midtown Center (Manhattan),160149,True
+2024-12,5,186,Penn Station/Madison Sq West (Manhattan),131202,True
+2024-12,6,162,Midtown East (Manhattan),127817,True
+2024-12,7,142,Lincoln Square East (Manhattan),126177,False
+2024-12,8,230,Times Sq/Theatre District (Manhattan),124264,True
+2024-12,9,138,LaGuardia Airport (Queens),116101,False
+2024-12,10,163,Midtown North (Manhattan),110388,True
+2024-12,11,239,Upper West Side South (Manhattan),107090,False
+2024-12,12,234,Union Sq (Manhattan),99814,True
+2024-12,13,170,Murray Hill (Manhattan),99368,True
+2024-12,14,68,East Chelsea (Manhattan),97160,True
+2024-12,15,48,Clinton East (Manhattan),94334,True
+2024-12,16,164,Midtown South (Manhattan),86028,True
+2024-12,17,141,Lenox Hill West (Manhattan),84222,False
+2024-12,18,79,East Village (Manhattan),79529,True
+2024-12,19,249,West Village (Manhattan),77619,True
+2024-12,20,107,Gramercy (Manhattan),75288,True
+2025-01,1,161,Midtown Center (Manhattan),169977,True
+2025-01,2,237,Upper East Side South (Manhattan),163703,False
+2025-01,3,236,Upper East Side North (Manhattan),155647,False
+2025-01,4,132,JFK Airport (Queens),146135,False
+2025-01,5,230,Times Sq/Theatre District (Manhattan),125829,True
+2025-01,6,186,Penn Station/Madison Sq West (Manhattan),119130,True
+2025-01,7,162,Midtown East (Manhattan),117930,True
+2025-01,8,142,Lincoln Square East (Manhattan),110584,False
+2025-01,9,239,Upper West Side South (Manhattan),96614,False
+2025-01,10,163,Midtown North (Manhattan),95905,True
+2025-01,11,234,Union Sq (Manhattan),95896,True
+2025-01,12,170,Murray Hill (Manhattan),95635,True
+2025-01,13,68,East Chelsea (Manhattan),91240,True
+2025-01,14,138,LaGuardia Airport (Queens),89657,False
+2025-01,15,48,Clinton East (Manhattan),84136,True
+2025-01,16,141,Lenox Hill West (Manhattan),81660,False
+2025-01,17,79,East Village (Manhattan),81576,True
+2025-01,18,249,West Village (Manhattan),77354,True
+2025-01,19,164,Midtown South (Manhattan),76066,True
+2025-01,20,140,Lenox Hill East (Manhattan),75093,False
+2025-02,1,161,Midtown Center (Manhattan),161411,True
+2025-02,2,237,Upper East Side South (Manhattan),157292,False
+2025-02,3,236,Upper East Side North (Manhattan),148093,False
+2025-02,4,132,JFK Airport (Queens),125460,False
+2025-02,5,230,Times Sq/Theatre District (Manhattan),114528,True
+2025-02,6,162,Midtown East (Manhattan),113721,True
+2025-02,7,186,Penn Station/Madison Sq West (Manhattan),113388,True
+2025-02,8,142,Lincoln Square East (Manhattan),104359,False
+2025-02,9,234,Union Sq (Manhattan),102636,True
+2025-02,10,170,Murray Hill (Manhattan),97271,True
+2025-02,11,68,East Chelsea (Manhattan),96954,True
+2025-02,12,79,East Village (Manhattan),96575,True
+2025-02,13,163,Midtown North (Manhattan),94074,True
+2025-02,14,239,Upper West Side South (Manhattan),93951,False
+2025-02,15,249,West Village (Manhattan),86261,True
+2025-02,16,48,Clinton East (Manhattan),85685,True
+2025-02,17,138,LaGuardia Airport (Queens),84817,False
+2025-02,18,141,Lenox Hill West (Manhattan),78905,False
+2025-02,19,164,Midtown South (Manhattan),78529,True
+2025-02,20,107,Gramercy (Manhattan),73268,True

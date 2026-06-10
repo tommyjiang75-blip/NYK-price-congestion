@@ -1,0 +1,22 @@
+NYC congestion pricing tensor analysis summary
+
+1. Which tensor block contains the most traffic?
+   Overall, block A (Inside -> Inside) contains the most traffic: 4,530,453 trips across the analyzed months.
+
+2. Which tensor block is the sparsest?
+   Overall, block D (Outside -> Outside) is the sparsest: 91.93% zero entries.
+
+3. How does the distribution of nonzero values differ across A, B, C, and D?
+   Block A (Inside -> Inside): mean nonzero count 47.33, median nonzero count 21.00, average p90 127.00, average p99 329.33.
+   Block B (Outside -> Inside): mean nonzero count 14.63, median nonzero count 2.00, average p90 34.33, average p99 217.00.
+   Block C (Inside -> Outside): mean nonzero count 11.73, median nonzero count 2.00, average p90 23.00, average p99 172.67.
+   Block D (Outside -> Outside): mean nonzero count 10.24, median nonzero count 1.00, average p90 11.33, average p99 205.11.
+
+4. Which tensor blocks appear most likely to be affected by congestion pricing?
+   Blocks A, B, and C are directly CRZ-exposed because at least one endpoint is inside the Congestion Relief Zone. B and C capture cross-boundary demand between the CRZ and non-CRZ zones. A captures within-zone trips. D is the least directly exposed by endpoint classification, although some D trips may pass through the CRZ and cannot be identified from pickup/dropoff IDs alone.
+
+5. Most important observations before before-vs-after comparison:
+   2024-12: tensor shape (265, 265, 24), 3,668,337 valid trips, 88.10% sparse, 258 active pickup zones, 260 active dropoff zones, 24 active hours.
+   2025-01: tensor shape (265, 265, 24), 3,475,204 valid trips, 87.70% sparse, 261 active pickup zones, 260 active dropoff zones, 24 active hours.
+   2025-02: tensor shape (265, 265, 24), 3,577,512 valid trips, 86.11% sparse, 257 active pickup zones, 260 active dropoff zones, 24 active hours.
+   The block sizes are highly unequal: D has far more possible entries than A, B, or C because most TLC LocationIDs are outside S. Compare both total trips and density/sparsity, not total trips alone.
