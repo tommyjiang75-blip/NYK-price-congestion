@@ -1,0 +1,2 @@
+ CP rank  Predicted February 2025 without congestion pricing  Observed February 2025 with congestion pricing  Difference = Predicted - Observed  Percent difference
+      48                                        3389705.6875                                       3577512.0                       -187806.3125           -5.249635

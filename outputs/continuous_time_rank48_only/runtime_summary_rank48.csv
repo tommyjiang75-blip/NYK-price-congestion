@@ -1,0 +1,2 @@
+CP rank,Full script runtime,Data loading time,Tensor construction time,Model optimization time,Plot/export time,Total outer-loop runtime,Average outer-loop runtime,Total inner-loop runtime,Average inner-loop runtime
+48,405.604627458,0.3392660419999997,2.96299425,401.498586167,0.6511319990000377,401.2344924150005,2.0061724620750025,242.92194188499963,0.4048699031416661

@@ -1,0 +1,12 @@
+Final continuous-time congestion pricing tensor completion comparison
+
+Tensor: pickup x dropoff x continuous time
+Shape: 265 x 265 x 2160
+Date range: 2024-12-01 00:00 through 2025-02-28 23:00
+Ranks run independently: 12 and 48
+Outer-loop iterations per rank: 200
+Inner-loop factor updates per rank: 600
+
+ CP rank     Tensor shape  Time dimension Training period Prediction period  Outer-loop iterations  Inner-loop factor updates  Initial objective  Final objective  Objective reduction %  Total outer-loop runtime  Average outer-loop runtime  Total inner-loop runtime  Average inner-loop runtime  Total training time  Predicted February 2025 without congestion pricing  Observed February 2025 with congestion pricing  Difference = Predicted - Observed  Percent difference  Full script runtime  Data loading time  Tensor construction time  Model optimization time  Plot/export time
+      12 (265, 265, 2160)            2160   December 2024     February 2025                    200                        600       1.146824e+08      8193.267724              99.992856                101.281117                    0.506406                 61.809926                    0.103017           101.350558                                        3364960.5625                                       3577512.0                       -212551.4375           -5.941320           105.377350           0.478975                  2.810314               101.350558          0.589613
+      48 (265, 265, 2160)            2160   December 2024     February 2025                    200                        600       1.674252e+09      5991.960839              99.999642                401.234492                    2.006172                242.921942                    0.404870           401.498586                                        3389705.6875                                       3577512.0                       -187806.3125           -5.249635           405.604627           0.339266                  2.962994               401.498586          0.651132
