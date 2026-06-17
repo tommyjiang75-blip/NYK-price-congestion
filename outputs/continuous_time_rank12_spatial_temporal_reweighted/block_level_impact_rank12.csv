@@ -1,0 +1,5 @@
+rank,block,block_label,predicted,observed,difference
+12,A,Inside -> Inside,2555120.0,1541265.0,1013855.0
+12,B,Outside -> Inside,15000605.6875,484837.0,14515768.6875
+12,C,Inside -> Outside,15001526.0,554766.0,14446760.0
+12,D,Outside -> Outside,88071042.0,996644.0,87074398.0

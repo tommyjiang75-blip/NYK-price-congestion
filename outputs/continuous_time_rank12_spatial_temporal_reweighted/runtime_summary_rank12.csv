@@ -1,0 +1,2 @@
+rank,Full script runtime,Data loading time,Tensor construction time,Model optimization time,Plot/export time,Total outer-loop runtime,Average outer-loop runtime,Total inner-loop runtime,Average inner-loop runtime
+12,588.6832741250109,0.17136654100613669,2.0301712910004426,584.3401513330027,1.7930235839885427,584.1336685870046,2.920668342935023,181.37345453294984,0.30228909088824973

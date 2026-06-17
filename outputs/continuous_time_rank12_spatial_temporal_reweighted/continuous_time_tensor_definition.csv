@@ -1,0 +1,2 @@
+tensor_shape,time_dimension,start_time,end_time_inclusive,nonzero_entries,total_trips,training_period,prediction_period,training_time_index_min,training_time_index_max,prediction_time_index_min,prediction_time_index_max
+"(265, 265, 2160)",2160,2024-12-01 00:00:00,2025-02-28 23:00:00,3808531,10721053.0,December 2024 and January 2025,February 2025,0,1487,1488,2159

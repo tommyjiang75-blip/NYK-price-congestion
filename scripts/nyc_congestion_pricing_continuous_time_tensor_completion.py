@@ -12,9 +12,9 @@ Tensor shape:
     265 x 265 x 2160
 
 Counterfactual design:
-    Train nonnegative CP models on the December 2024 pre-policy baseline slice.
-    Predict February 2025 without congestion pricing by applying the learned
-    December hourly baseline pattern to the February prediction window.
+    Train nonnegative CP models on the December 2024 and January 2025
+    pre-policy baseline slices. Predict February 2025 without congestion
+    pricing from the learned full continuous-time temporal factor.
 
 Run one rank at a time:
     python scripts/nyc_congestion_pricing_continuous_time_tensor_completion.py \
@@ -66,11 +66,14 @@ TENSOR_END_EXCLUSIVE = pd.Timestamp("2025-03-01 00:00:00")
 N_ZONES = 265
 N_TIME = 2160
 TENSOR_SHAPE = (N_ZONES, N_ZONES, N_TIME)
-TRAINING_PERIOD = "December 2024"
-PREDICTION_PERIOD = "February 2025"
 DECEMBER_TIME = np.arange(0, 744, dtype=np.int64)
+JANUARY_TIME = np.arange(744, 1488, dtype=np.int64)
+TRAINING_TIME = np.arange(0, 1488, dtype=np.int64)
 FEBRUARY_TIME = np.arange(1488, 2160, dtype=np.int64)
-FEBRUARY_BASELINE_DECEMBER_TIME = np.arange(0, 672, dtype=np.int64)
+FEBRUARY_START_INDEX = int(FEBRUARY_TIME.min())
+
+TRAINING_PERIOD = "December 2024 and January 2025"
+PREDICTION_PERIOD = "February 2025"
 
 REQUIRED_COLUMNS = ["tpep_pickup_datetime", "PULocationID", "DOLocationID"]
 
@@ -179,16 +182,58 @@ class TrainingTensor:
 
 
 @dataclass
+class SpatialGraph:
+    adjacency: np.ndarray
+    degree: np.ndarray
+
+
+@dataclass
+class TemporalAR:
+    coefficients: np.ndarray
+    lag_order: int
+    differencing_lag: int
+
+
+@dataclass
+class LossComponents:
+    total: float
+    raw_reconstruction: float
+    raw_spatial: float
+    raw_temporal: float
+    normalized_reconstruction: float
+    normalized_spatial: float
+    normalized_temporal: float
+
+
+@dataclass
+class LossScales:
+    reconstruction: float
+    spatial: float
+    temporal: float
+
+
+@dataclass
 class CPModel:
     pickup: np.ndarray
     dropoff: np.ndarray
     time_factor: np.ndarray
     rank: int
     iterations: int
+    gamma: float
+    spatial_regularization_enabled: bool
+    temporal_regularization_enabled: bool
+    temporal_lag_order: int
+    differencing_lag: int
+    alpha_rec: float
+    alpha_spatial: float
+    alpha_temporal: float
+    loss_scales: LossScales
     lambda_reg: float
     initial_objective: float
     final_objective: float
     objective_reduction_pct: float
+    initial_losses: LossComponents
+    final_losses: LossComponents
     outer_history: list[dict]
     inner_history: list[dict]
     runtime: dict
@@ -207,7 +252,16 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--rank", type=int, choices=[12, 48], default=12)
     parser.add_argument("--iterations", type=int, default=200)
-    parser.add_argument("--lambda-reg", type=float, default=1e-4)
+    parser.add_argument("--lambda-reg", type=float, default=0.0)
+    parser.add_argument("--gamma", type=float, default=0.0)
+    parser.add_argument("--enable-spatial-regularization", action="store_true")
+    parser.add_argument("--enable-temporal-regularization", action="store_true")
+    parser.add_argument("--temporal-lag-order", type=int, default=3)
+    parser.add_argument("--differencing-lag", type=int, default=24)
+    parser.add_argument("--temporal-ridge", type=float, default=1e-3)
+    parser.add_argument("--alpha-rec", type=float, default=1.0)
+    parser.add_argument("--alpha-spatial", type=float, default=1.0)
+    parser.add_argument("--alpha-temporal", type=float, default=1.0)
     parser.add_argument("--seed", type=int, default=123)
     args = parser.parse_args()
     if args.output_dir is None:
@@ -317,19 +371,19 @@ def concatenate_sparse(parts: list[SparseTensor]) -> SparseTensor:
     )
 
 
-def build_training_tensor(december: SparseTensor) -> TrainingTensor:
-    mask = np.isin(december.time_index, DECEMBER_TIME)
-    values = december.values[mask].astype(np.float32)
+def build_training_tensor(training_sparse: SparseTensor) -> TrainingTensor:
+    mask = np.isin(training_sparse.time_index, TRAINING_TIME)
+    values = training_sparse.values[mask].astype(np.float32)
     positive = values[values > 0]
     scale = float(np.percentile(positive, 99)) if positive.size else 1.0
     if not np.isfinite(scale) or scale <= 0:
         scale = 1.0
     return TrainingTensor(
-        pickup=december.pickup[mask].astype(np.int64),
-        dropoff=december.dropoff[mask].astype(np.int64),
-        time_index=december.time_index[mask].astype(np.int64),
+        pickup=training_sparse.pickup[mask].astype(np.int64),
+        dropoff=training_sparse.dropoff[mask].astype(np.int64),
+        time_index=training_sparse.time_index[mask].astype(np.int64),
         values=(values / scale).astype(np.float32),
-        shape=(N_ZONES, N_ZONES, len(DECEMBER_TIME)),
+        shape=TENSOR_SHAPE,
         value_scale=scale,
     )
 
@@ -345,12 +399,15 @@ def block_masks(tensor: SparseTensor) -> dict[str, np.ndarray]:
     }
 
 
-def normalize_cp(A: np.ndarray, B: np.ndarray, C: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def normalize_cp(
+    A: np.ndarray, B: np.ndarray, C: np.ndarray, time_indices: np.ndarray | None = None
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     eps = 1e-10
+    C_norm_source = C if time_indices is None else C[time_indices]
     for r in range(A.shape[1]):
         a_norm = max(float(np.linalg.norm(A[:, r])), eps)
         b_norm = max(float(np.linalg.norm(B[:, r])), eps)
-        c_norm = max(float(np.linalg.norm(C[:, r])), eps)
+        c_norm = max(float(np.linalg.norm(C_norm_source[:, r])), eps)
         scale = (a_norm * b_norm * c_norm) ** (1.0 / 3.0)
         A[:, r] *= scale / a_norm
         B[:, r] *= scale / b_norm
@@ -378,26 +435,220 @@ def sparse_prediction_values(
     return result * scale
 
 
-def regularized_loss(
+def build_spatial_graph(train: TrainingTensor) -> SpatialGraph:
+    adjacency = np.zeros((N_ZONES, N_ZONES), dtype=np.float64)
+    adjacency[train.pickup, train.dropoff] = 1.0
+    adjacency[train.dropoff, train.pickup] = 1.0
+    np.fill_diagonal(adjacency, 0.0)
+    degree = adjacency.sum(axis=1)
+    positive = degree > 0
+    scale = np.ones_like(degree)
+    scale[positive] = 1.0 / np.sqrt(degree[positive])
+    adjacency = adjacency * scale[:, None] * scale[None, :]
+    degree = adjacency.sum(axis=1)
+    return SpatialGraph(adjacency=adjacency, degree=degree)
+
+
+def spatial_raw_loss(A: np.ndarray, B: np.ndarray, graph: SpatialGraph | None) -> float:
+    if graph is None:
+        return 0.0
+    # Spatial regularization enforces smooth latent features across connected
+    # pickup/dropoff zones through a graph Laplacian penalty.
+    loss_a = float(np.sum(graph.degree[:, None] * A * A) - np.sum(A * (graph.adjacency @ A)))
+    loss_b = float(np.sum(graph.degree[:, None] * B * B) - np.sum(B * (graph.adjacency @ B)))
+    return max(loss_a + loss_b, 0.0)
+
+
+def estimate_temporal_ar(
+    C: np.ndarray,
+    lag_order: int,
+    differencing_lag: int,
+    fit_end: int,
+    ridge: float,
+) -> TemporalAR:
+    rank = C.shape[1]
+    coefficients = np.zeros((lag_order, rank, rank), dtype=np.float64)
+    if lag_order <= 0 or differencing_lag <= 0:
+        return TemporalAR(coefficients, lag_order, differencing_lag)
+
+    z = C.astype(np.float64).copy()
+    z[differencing_lag:] = z[differencing_lag:] - z[:-differencing_lag]
+    start = differencing_lag + lag_order
+    end = min(fit_end, C.shape[0])
+    if end <= start:
+        return TemporalAR(coefficients, lag_order, differencing_lag)
+
+    design = []
+    target = []
+    for t in range(start, end):
+        design.append(np.concatenate([z[t - k] for k in range(1, lag_order + 1)]))
+        target.append(z[t])
+    H = np.asarray(design, dtype=np.float64)
+    Y = np.asarray(target, dtype=np.float64)
+    lhs = H.T @ H + ridge * np.eye(H.shape[1], dtype=np.float64)
+    beta = np.linalg.solve(lhs, H.T @ Y)
+    for k in range(lag_order):
+        coefficients[k] = beta[k * rank : (k + 1) * rank]
+    return TemporalAR(coefficients, lag_order, differencing_lag)
+
+
+def temporal_raw_loss_and_half_gradient(
+    C: np.ndarray,
+    temporal: TemporalAR | None,
+    apply_end: int | None = None,
+    compute_gradient: bool = False,
+) -> tuple[float, np.ndarray | None]:
+    if temporal is None or temporal.lag_order <= 0 or temporal.differencing_lag <= 0:
+        return 0.0, np.zeros_like(C, dtype=np.float64) if compute_gradient else None
+
+    # Temporal regularization enforces autoregressive structure across time by
+    # penalizing deviations from a VAR model on differenced temporal factors.
+    lag_order = temporal.lag_order
+    differencing_lag = temporal.differencing_lag
+    end = C.shape[0] if apply_end is None else min(apply_end, C.shape[0])
+    start = differencing_lag + lag_order
+    if end <= start:
+        return 0.0, np.zeros_like(C, dtype=np.float64) if compute_gradient else None
+
+    z = C.astype(np.float64).copy()
+    z[differencing_lag:] = z[differencing_lag:] - z[:-differencing_lag]
+    grad_z = np.zeros_like(z, dtype=np.float64) if compute_gradient else None
+    raw_loss = 0.0
+    for t in range(start, end):
+        fitted = np.zeros(C.shape[1], dtype=np.float64)
+        for k in range(1, lag_order + 1):
+            fitted += z[t - k] @ temporal.coefficients[k - 1]
+        residual = z[t] - fitted
+        raw_loss += float(np.dot(residual, residual))
+        if compute_gradient:
+            grad_z[t] += residual
+            for k in range(1, lag_order + 1):
+                grad_z[t - k] -= residual @ temporal.coefficients[k - 1].T
+
+    if not compute_gradient:
+        return raw_loss, None
+
+    grad = np.zeros_like(C, dtype=np.float64)
+    grad[differencing_lag:] += grad_z[differencing_lag:]
+    grad[:-differencing_lag] -= grad_z[differencing_lag:]
+    return raw_loss, grad
+
+
+def forecast_temporal_factor(
+    C: np.ndarray,
+    lag_order: int,
+    differencing_lag: int,
+    fit_end: int,
+    forecast_end: int,
+    ridge: float,
+) -> np.ndarray:
+    forecast = C.astype(np.float64).copy()
+    if lag_order <= 0 or differencing_lag <= 0 or fit_end >= forecast_end:
+        return forecast
+
+    temporal = estimate_temporal_ar(forecast, lag_order, differencing_lag, fit_end, ridge)
+
+    for t in range(fit_end, min(forecast_end, forecast.shape[0])):
+        delta = np.zeros(forecast.shape[1], dtype=np.float64)
+        for k in range(1, lag_order + 1):
+            lag_t = t - k
+            diff_t = lag_t - differencing_lag
+            if diff_t < 0:
+                continue
+            lag_delta = forecast[lag_t] - forecast[diff_t]
+            delta += lag_delta @ temporal.coefficients[k - 1]
+        base_t = t - differencing_lag
+        forecast[t] = np.maximum(forecast[base_t] + delta, 1e-8)
+    return forecast.astype(C.dtype, copy=False)
+
+
+def raw_loss_values(
     train: TrainingTensor,
     A: np.ndarray,
     B: np.ndarray,
     C: np.ndarray,
-    lambda_reg: float,
-) -> float:
+    spatial_graph: SpatialGraph | None,
+    spatial_enabled: bool,
+    temporal_enabled: bool,
+    temporal_lag_order: int,
+    differencing_lag: int,
+    temporal_ridge: float,
+) -> tuple[float, float, float]:
+    pred = sparse_prediction_values(train.pickup, train.dropoff, train.time_index, A, B, C)
+    x = train.values.astype(np.float64)
+    raw_reconstruction = 0.5 * (
+        float(np.dot(x, x))
+        - 2.0 * float(np.dot(x, pred))
+        + cp_squared_norm(A, B, C[TRAINING_TIME])
+    )
+    raw_spatial = spatial_raw_loss(A, B, spatial_graph) if spatial_enabled else 0.0
+    raw_temporal = 0.0
+    if temporal_enabled:
+        temporal = estimate_temporal_ar(
+            C, temporal_lag_order, differencing_lag, FEBRUARY_START_INDEX, temporal_ridge
+        )
+        raw_temporal, _ = temporal_raw_loss_and_half_gradient(C, temporal)
+    return raw_reconstruction, raw_spatial, raw_temporal
+
+
+def loss_components(
+    train: TrainingTensor,
+    A: np.ndarray,
+    B: np.ndarray,
+    C: np.ndarray,
+    spatial_graph: SpatialGraph | None,
+    spatial_enabled: bool,
+    temporal_enabled: bool,
+    temporal_lag_order: int,
+    differencing_lag: int,
+    temporal_ridge: float,
+    loss_scales: LossScales,
+    alpha_rec: float,
+    alpha_spatial: float,
+    alpha_temporal: float,
+) -> LossComponents:
     pred = sparse_prediction_values(train.pickup, train.dropoff, train.time_index, A, B, C)
     x = train.values.astype(np.float64)
     x_norm_sq = float(np.dot(x, x))
     cross = float(np.dot(x, pred))
-    model_norm_sq = cp_squared_norm(A, B, C)
-    data_loss = 0.5 * (x_norm_sq - 2.0 * cross + model_norm_sq)
-    reg_loss = 0.5 * lambda_reg * float(np.sum(A * A) + np.sum(B * B) + np.sum(C * C))
-    return data_loss + reg_loss
+    model_norm_sq = cp_squared_norm(A, B, C[TRAINING_TIME])
+    raw_reconstruction = 0.5 * (x_norm_sq - 2.0 * cross + model_norm_sq)
+    raw_spatial = spatial_raw_loss(A, B, spatial_graph) if spatial_enabled else 0.0
+    raw_temporal = 0.0
+    if temporal_enabled:
+        temporal = estimate_temporal_ar(
+            C, temporal_lag_order, differencing_lag, FEBRUARY_START_INDEX, temporal_ridge
+        )
+        raw_temporal, _ = temporal_raw_loss_and_half_gradient(C, temporal)
+    normalized_reconstruction = raw_reconstruction / loss_scales.reconstruction
+    normalized_spatial = raw_spatial / loss_scales.spatial if spatial_enabled else 0.0
+    normalized_temporal = raw_temporal / loss_scales.temporal if temporal_enabled else 0.0
+    total = (
+        alpha_rec * normalized_reconstruction
+        + alpha_spatial * normalized_spatial
+        + alpha_temporal * normalized_temporal
+    )
+    return LossComponents(
+        total=total,
+        raw_reconstruction=raw_reconstruction,
+        raw_spatial=raw_spatial,
+        raw_temporal=raw_temporal,
+        normalized_reconstruction=normalized_reconstruction,
+        normalized_spatial=normalized_spatial,
+        normalized_temporal=normalized_temporal,
+    )
 
 
-def mttkrp(train: TrainingTensor, A: np.ndarray, B: np.ndarray, C: np.ndarray, mode: int) -> np.ndarray:
+def mttkrp_from_weights(
+    train: TrainingTensor,
+    A: np.ndarray,
+    B: np.ndarray,
+    C: np.ndarray,
+    mode: int,
+    weights: np.ndarray,
+) -> np.ndarray:
     rank = A.shape[1]
-    values = train.values.astype(np.float64)
+    values = weights.astype(np.float64)
     numerator = np.zeros((train.shape[mode], rank), dtype=np.float64)
     i = train.pickup
     j = train.dropoff
@@ -422,11 +673,24 @@ def mttkrp(train: TrainingTensor, A: np.ndarray, B: np.ndarray, C: np.ndarray, m
     return numerator.astype(np.float32)
 
 
+def mttkrp(train: TrainingTensor, A: np.ndarray, B: np.ndarray, C: np.ndarray, mode: int) -> np.ndarray:
+    return mttkrp_from_weights(train, A, B, C, mode, train.values)
+
+
 def fit_nonnegative_cp(
     train: TrainingTensor,
     rank: int,
     iterations: int,
     lambda_reg: float,
+    gamma: float,
+    spatial_regularization_enabled: bool,
+    temporal_regularization_enabled: bool,
+    temporal_lag_order: int,
+    differencing_lag: int,
+    temporal_ridge: float,
+    alpha_rec: float,
+    alpha_spatial: float,
+    alpha_temporal: float,
     seed: int,
 ) -> CPModel:
     rng = np.random.default_rng(seed + rank)
@@ -434,31 +698,109 @@ def fit_nonnegative_cp(
     A = rng.random((I, rank), dtype=np.float32) + 0.05
     B = rng.random((J, rank), dtype=np.float32) + 0.05
     C = rng.random((K, rank), dtype=np.float32) + 0.05
-    A, B, C = normalize_cp(A, B, C)
+    A, B, C = normalize_cp(A, B, C, TRAINING_TIME)
+    if temporal_regularization_enabled:
+        C = forecast_temporal_factor(
+            C, temporal_lag_order, differencing_lag, FEBRUARY_START_INDEX, N_TIME, temporal_ridge
+        )
 
     eps = 1e-8
     outer_history = []
     inner_history = []
     factor_time_totals = {"pickup": 0.0, "dropoff": 0.0, "time": 0.0}
     factor_counts = {"pickup": 0, "dropoff": 0, "time": 0}
+    spatial_graph = build_spatial_graph(train) if spatial_regularization_enabled else None
+    scale_eps = 1e-8
+    initial_raw_reconstruction, initial_raw_spatial, initial_raw_temporal = raw_loss_values(
+        train=train,
+        A=A,
+        B=B,
+        C=C,
+        spatial_graph=spatial_graph,
+        spatial_enabled=spatial_regularization_enabled,
+        temporal_enabled=temporal_regularization_enabled,
+        temporal_lag_order=temporal_lag_order,
+        differencing_lag=differencing_lag,
+        temporal_ridge=temporal_ridge,
+    )
+    loss_scales = LossScales(
+        reconstruction=initial_raw_reconstruction + scale_eps,
+        spatial=initial_raw_spatial + scale_eps,
+        temporal=initial_raw_temporal + scale_eps,
+    )
+    rec_update_weight = alpha_rec / loss_scales.reconstruction if alpha_rec else 0.0
+    spatial_update_weight = (
+        alpha_spatial / loss_scales.spatial
+        if spatial_regularization_enabled and alpha_spatial
+        else 0.0
+    )
+    temporal_update_weight = (
+        alpha_temporal / loss_scales.temporal
+        if temporal_regularization_enabled and alpha_temporal
+        else 0.0
+    )
+
+    def current_losses() -> LossComponents:
+        return loss_components(
+            train=train,
+            A=A,
+            B=B,
+            C=C,
+            spatial_graph=spatial_graph,
+            spatial_enabled=spatial_regularization_enabled,
+            temporal_enabled=temporal_regularization_enabled,
+            temporal_lag_order=temporal_lag_order,
+            differencing_lag=differencing_lag,
+            temporal_ridge=temporal_ridge,
+            loss_scales=loss_scales,
+            alpha_rec=alpha_rec,
+            alpha_spatial=alpha_spatial if spatial_regularization_enabled else 0.0,
+            alpha_temporal=alpha_temporal if temporal_regularization_enabled else 0.0,
+        )
+
+    def trace_payload(losses: LossComponents) -> dict:
+        return {
+            "objective": losses.total,
+            "balanced_total_objective": losses.total,
+            "total_loss": losses.total,
+            "reconstruction_loss": losses.raw_reconstruction,
+            "spatial_regularization_loss": losses.raw_spatial,
+            "temporal_regularization_loss": losses.raw_temporal,
+            "raw_reconstruction_loss": losses.raw_reconstruction,
+            "raw_spatial_regularization": losses.raw_spatial,
+            "raw_temporal_regularization": losses.raw_temporal,
+            "normalized_reconstruction_loss": losses.normalized_reconstruction,
+            "normalized_spatial_regularization_loss": losses.normalized_spatial,
+            "normalized_temporal_regularization_loss": losses.normalized_temporal,
+            "reconstruction_scale": loss_scales.reconstruction,
+            "spatial_scale": loss_scales.spatial,
+            "temporal_scale": loss_scales.temporal,
+            "alpha_rec": alpha_rec,
+            "alpha_spatial": alpha_spatial,
+            "alpha_temporal": alpha_temporal,
+            "normalized_objective": losses.total / initial_objective,
+            "objective_reduction_pct": safe_pct(
+                initial_objective - losses.total, initial_objective
+            ),
+        }
 
     training_start = time.perf_counter()
     objective_start = time.perf_counter()
-    initial_objective = regularized_loss(train, A, B, C, lambda_reg)
+    initial_losses = current_losses()
+    initial_objective = initial_losses.total
     initial_objective_time = time.perf_counter() - objective_start
     outer_history.append(
         {
             "rank": rank,
             "iteration": 0,
-            "objective": initial_objective,
-            "normalized_objective": 1.0,
-            "objective_reduction_pct": 0.0,
+            **trace_payload(initial_losses),
             "iteration_time_seconds": 0.0,
             "objective_compute_seconds": initial_objective_time,
         }
     )
 
     final_objective = initial_objective
+    final_losses = initial_losses
     objective_time_total = initial_objective_time
     objective_count = 1
     normalization_time_total = 0.0
@@ -466,16 +808,31 @@ def fit_nonnegative_cp(
     for iteration in range(1, iterations + 1):
         outer_start = time.perf_counter()
         global_inner_offset = (iteration - 1) * 3
+        previous_A = A.copy()
+        previous_B = B.copy()
+        previous_C = C.copy()
+        previous_losses = final_losses
 
         update_start = time.perf_counter()
-        numerator = mttkrp(train, A, B, C, mode=0)
-        denominator = A @ ((B.T @ B) * (C.T @ C)) + lambda_reg * A + eps
+        numerator = rec_update_weight * mttkrp(train, A, B, C, mode=0)
+        denominator = rec_update_weight * (
+            A @ ((B.T @ B) * (C[TRAINING_TIME].T @ C[TRAINING_TIME]))
+        )
+        if spatial_graph is not None and spatial_update_weight:
+            numerator = numerator + 2.0 * spatial_update_weight * (spatial_graph.adjacency @ A)
+            denominator = denominator + 2.0 * spatial_update_weight * (
+                spatial_graph.degree[:, None] * A
+            )
+        if lambda_reg:
+            denominator = denominator + lambda_reg * A
+        denominator = denominator + eps
         A *= numerator / denominator
+        A = np.maximum(A, eps)
         elapsed = time.perf_counter() - update_start
         factor_time_totals["pickup"] += elapsed
         factor_counts["pickup"] += 1
         objective_start = time.perf_counter()
-        inner_objective = regularized_loss(train, A, B, C, lambda_reg)
+        inner_losses = current_losses()
         objective_elapsed = time.perf_counter() - objective_start
         objective_time_total += objective_elapsed
         objective_count += 1
@@ -486,25 +843,32 @@ def fit_nonnegative_cp(
                 "factor_update_step": 1,
                 "global_inner_step": global_inner_offset + 1,
                 "factor": "pickup",
-                "objective": inner_objective,
-                "normalized_objective": inner_objective / initial_objective,
-                "objective_reduction_pct": safe_pct(
-                    initial_objective - inner_objective, initial_objective
-                ),
+                **trace_payload(inner_losses),
                 "update_time_seconds": elapsed,
                 "objective_compute_seconds": objective_elapsed,
             }
         )
 
         update_start = time.perf_counter()
-        numerator = mttkrp(train, A, B, C, mode=1)
-        denominator = B @ ((A.T @ A) * (C.T @ C)) + lambda_reg * B + eps
+        numerator = rec_update_weight * mttkrp(train, A, B, C, mode=1)
+        denominator = rec_update_weight * (
+            B @ ((A.T @ A) * (C[TRAINING_TIME].T @ C[TRAINING_TIME]))
+        )
+        if spatial_graph is not None and spatial_update_weight:
+            numerator = numerator + 2.0 * spatial_update_weight * (spatial_graph.adjacency @ B)
+            denominator = denominator + 2.0 * spatial_update_weight * (
+                spatial_graph.degree[:, None] * B
+            )
+        if lambda_reg:
+            denominator = denominator + lambda_reg * B
+        denominator = denominator + eps
         B *= numerator / denominator
+        B = np.maximum(B, eps)
         elapsed = time.perf_counter() - update_start
         factor_time_totals["dropoff"] += elapsed
         factor_counts["dropoff"] += 1
         objective_start = time.perf_counter()
-        inner_objective = regularized_loss(train, A, B, C, lambda_reg)
+        inner_losses = current_losses()
         objective_elapsed = time.perf_counter() - objective_start
         objective_time_total += objective_elapsed
         objective_count += 1
@@ -515,30 +879,84 @@ def fit_nonnegative_cp(
                 "factor_update_step": 2,
                 "global_inner_step": global_inner_offset + 2,
                 "factor": "dropoff",
-                "objective": inner_objective,
-                "normalized_objective": inner_objective / initial_objective,
-                "objective_reduction_pct": safe_pct(
-                    initial_objective - inner_objective, initial_objective
-                ),
+                **trace_payload(inner_losses),
                 "update_time_seconds": elapsed,
                 "objective_compute_seconds": objective_elapsed,
             }
         )
 
         update_start = time.perf_counter()
-        numerator = mttkrp(train, A, B, C, mode=2)
-        denominator = C @ ((A.T @ A) * (B.T @ B)) + lambda_reg * C + eps
+        numerator = rec_update_weight * mttkrp(train, A, B, C, mode=2)
+        time_gram = (A.T @ A) * (B.T @ B)
+        denominator = np.zeros_like(C, dtype=np.float64)
+        denominator[TRAINING_TIME] = rec_update_weight * (C[TRAINING_TIME] @ time_gram)
+        if temporal_regularization_enabled and temporal_update_weight:
+            temporal = estimate_temporal_ar(
+                C, temporal_lag_order, differencing_lag, FEBRUARY_START_INDEX, temporal_ridge
+            )
+            _, temporal_half_gradient = temporal_raw_loss_and_half_gradient(
+                C, temporal, apply_end=FEBRUARY_START_INDEX, compute_gradient=True
+            )
+            numerator = numerator + 2.0 * temporal_update_weight * np.maximum(
+                -temporal_half_gradient, 0.0
+            )
+            denominator = denominator + 2.0 * temporal_update_weight * np.maximum(
+                temporal_half_gradient, 0.0
+            )
+        if lambda_reg:
+            denominator = denominator + lambda_reg * C
+        denominator = denominator + eps
         C *= numerator / denominator
+        C = np.maximum(C, eps)
         elapsed = time.perf_counter() - update_start
         factor_time_totals["time"] += elapsed
         factor_counts["time"] += 1
 
         normalize_start = time.perf_counter()
-        A, B, C = normalize_cp(A, B, C)
+        A, B, C = normalize_cp(A, B, C, TRAINING_TIME)
+        if temporal_regularization_enabled:
+            C = forecast_temporal_factor(
+                C,
+                temporal_lag_order,
+                differencing_lag,
+                FEBRUARY_START_INDEX,
+                N_TIME,
+                temporal_ridge,
+            )
         normalization_time_total += time.perf_counter() - normalize_start
 
         objective_start = time.perf_counter()
-        final_objective = regularized_loss(train, A, B, C, lambda_reg)
+        final_losses = current_losses()
+        if final_losses.total > previous_losses.total:
+            candidate_A = A.copy()
+            candidate_B = B.copy()
+            candidate_C = C.copy()
+            accepted = False
+            for step in (0.5, 0.25, 0.125, 0.0625, 0.03125, 0.015625, 0.0078125):
+                A = np.maximum(previous_A + step * (candidate_A - previous_A), eps)
+                B = np.maximum(previous_B + step * (candidate_B - previous_B), eps)
+                C = np.maximum(previous_C + step * (candidate_C - previous_C), eps)
+                A, B, C = normalize_cp(A, B, C, TRAINING_TIME)
+                if temporal_regularization_enabled:
+                    C = forecast_temporal_factor(
+                        C,
+                        temporal_lag_order,
+                        differencing_lag,
+                        FEBRUARY_START_INDEX,
+                        N_TIME,
+                        temporal_ridge,
+                    )
+                trial_losses = current_losses()
+                if trial_losses.total <= previous_losses.total:
+                    final_losses = trial_losses
+                    accepted = True
+                    break
+            if not accepted:
+                A = previous_A
+                B = previous_B
+                C = previous_C
+                final_losses = previous_losses
+        final_objective = final_losses.total
         objective_elapsed = time.perf_counter() - objective_start
         objective_time_total += objective_elapsed
         objective_count += 1
@@ -549,11 +967,7 @@ def fit_nonnegative_cp(
                 "factor_update_step": 3,
                 "global_inner_step": global_inner_offset + 3,
                 "factor": "time",
-                "objective": final_objective,
-                "normalized_objective": final_objective / initial_objective,
-                "objective_reduction_pct": safe_pct(
-                    initial_objective - final_objective, initial_objective
-                ),
+                **trace_payload(final_losses),
                 "update_time_seconds": elapsed,
                 "objective_compute_seconds": objective_elapsed,
             }
@@ -563,11 +977,7 @@ def fit_nonnegative_cp(
             {
                 "rank": rank,
                 "iteration": iteration,
-                "objective": final_objective,
-                "normalized_objective": final_objective / initial_objective,
-                "objective_reduction_pct": safe_pct(
-                    initial_objective - final_objective, initial_objective
-                ),
+                **trace_payload(final_losses),
                 "iteration_time_seconds": outer_elapsed,
                 "objective_compute_seconds": objective_elapsed,
             }
@@ -602,10 +1012,21 @@ def fit_nonnegative_cp(
         time_factor=C,
         rank=rank,
         iterations=iterations,
+        gamma=gamma,
+        spatial_regularization_enabled=spatial_regularization_enabled,
+        temporal_regularization_enabled=temporal_regularization_enabled,
+        temporal_lag_order=temporal_lag_order,
+        differencing_lag=differencing_lag,
+        alpha_rec=alpha_rec,
+        alpha_spatial=alpha_spatial,
+        alpha_temporal=alpha_temporal,
+        loss_scales=loss_scales,
         lambda_reg=lambda_reg,
         initial_objective=initial_objective,
         final_objective=final_objective,
         objective_reduction_pct=safe_pct(initial_objective - final_objective, initial_objective),
+        initial_losses=initial_losses,
+        final_losses=final_losses,
         outer_history=outer_history,
         inner_history=inner_history,
         runtime=runtime,
@@ -680,7 +1101,12 @@ def plot_outer_loss(model: CPModel, output_dir: Path) -> None:
     ax.set_ylabel("Objective")
     ax.grid(True, alpha=0.3)
     fig.tight_layout()
-    fig.savefig(output_dir / f"outer_loop_loss_rank{model.rank}.png", dpi=200)
+    filename = (
+        f"outer_loop_loss_rank{model.rank}_spatial_temporal.png"
+        if model.spatial_regularization_enabled and model.temporal_regularization_enabled
+        else f"outer_loop_loss_rank{model.rank}.png"
+    )
+    fig.savefig(output_dir / filename, dpi=200)
     plt.close(fig)
 
 
@@ -690,10 +1116,128 @@ def plot_inner_loss(model: CPModel, output_dir: Path) -> None:
     ax.plot(df["global_inner_step"], df["objective"], linewidth=1.8)
     ax.set_title(f"Inner-loop objective decrease, rank {model.rank}")
     ax.set_xlabel("Cumulative factor-update step")
-    ax.set_ylabel("Objective after outer-loop")
+    ax.set_ylabel("Objective after factor update")
     ax.grid(True, alpha=0.3)
     fig.tight_layout()
-    fig.savefig(output_dir / f"inner_loop_loss_rank{model.rank}.png", dpi=200)
+    filename = (
+        f"inner_loop_loss_rank{model.rank}_spatial_temporal.png"
+        if model.spatial_regularization_enabled and model.temporal_regularization_enabled
+        else f"inner_loop_loss_rank{model.rank}.png"
+    )
+    fig.savefig(output_dir / filename, dpi=200)
+    plt.close(fig)
+
+
+def plot_regularized_loss_components(model: CPModel, output_dir: Path) -> None:
+    df = pd.DataFrame(model.outer_history)
+    trace = df[
+        [
+            "iteration",
+            "raw_reconstruction_loss",
+            "raw_spatial_regularization",
+            "raw_temporal_regularization",
+            "normalized_reconstruction_loss",
+            "normalized_spatial_regularization_loss",
+            "normalized_temporal_regularization_loss",
+            "balanced_total_objective",
+        ]
+    ].rename(
+        columns={
+            "raw_spatial_regularization": "raw_spatial_regularization_loss",
+            "raw_temporal_regularization": "raw_temporal_regularization_loss",
+        }
+    )
+    trace["combined_normalized_total_loss"] = (
+        trace["normalized_reconstruction_loss"]
+        + trace["normalized_spatial_regularization_loss"]
+        + trace["normalized_temporal_regularization_loss"]
+    )
+    trace.to_csv(
+        output_dir / f"regularized_reweighted_loss_trace_rank{model.rank}.csv", index=False
+    )
+    trace.to_csv(output_dir / f"regularized_loss_trace_rank{model.rank}.csv", index=False)
+
+    plot_specs = [
+        (
+            "raw_reconstruction_loss",
+            "Raw reconstruction loss",
+            f"raw_reconstruction_loss_rank{model.rank}.png",
+        ),
+        (
+            "raw_spatial_regularization_loss",
+            "Raw spatial regularization loss",
+            f"raw_spatial_regularization_loss_rank{model.rank}.png",
+        ),
+        (
+            "raw_temporal_regularization_loss",
+            "Raw temporal regularization loss",
+            f"raw_temporal_regularization_loss_rank{model.rank}.png",
+        ),
+        (
+            "normalized_reconstruction_loss",
+            "Normalized reconstruction loss",
+            f"normalized_reconstruction_loss_rank{model.rank}.png",
+        ),
+        (
+            "normalized_spatial_regularization_loss",
+            "Normalized spatial regularization loss",
+            f"normalized_spatial_regularization_loss_rank{model.rank}.png",
+        ),
+        (
+            "normalized_temporal_regularization_loss",
+            "Normalized temporal regularization loss",
+            f"normalized_temporal_regularization_loss_rank{model.rank}.png",
+        ),
+        (
+            "balanced_total_objective",
+            "Balanced total objective",
+            f"balanced_total_objective_rank{model.rank}.png",
+        ),
+    ]
+    for column, title, filename in plot_specs:
+        values = trace[column].astype(float)
+        fig, ax = plt.subplots(figsize=(8, 5))
+        ax.plot(trace["iteration"], values, linewidth=1.8)
+        ax.set_title(title)
+        ax.set_xlabel("Outer-loop iteration")
+        ax.set_ylabel("Loss / objective value")
+        positive = values[values > 0]
+        if positive.size and positive.max() / positive.min() > 100.0:
+            ax.set_yscale("log")
+        ax.grid(True, alpha=0.3)
+        fig.tight_layout()
+        fig.savefig(output_dir / filename, dpi=200)
+        plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+    ax.plot(
+        trace["iteration"],
+        trace["combined_normalized_total_loss"].astype(float),
+        linewidth=1.8,
+    )
+    ax.set_title("Combined Normalized Total Loss")
+    ax.set_xlabel("Outer-loop iteration")
+    ax.set_ylabel("Combined normalized total loss")
+    ax.grid(True, alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(output_dir / f"combined_normalized_total_loss_rank{model.rank}.png", dpi=200)
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+    for column, label in [
+        ("raw_reconstruction_loss", "Reconstruction"),
+        ("raw_spatial_regularization_loss", "Spatial"),
+        ("raw_temporal_regularization_loss", "Temporal"),
+    ]:
+        ax.plot(trace["iteration"], trace[column].astype(float), linewidth=1.8, label=label)
+    ax.set_title("Raw component losses")
+    ax.set_xlabel("Outer-loop iteration")
+    ax.set_ylabel("Raw loss")
+    ax.set_yscale("log")
+    ax.grid(True, alpha=0.3)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(output_dir / f"raw_all_three_losses_logscale_rank{model.rank}.png", dpi=200)
     plt.close(fig)
 
 
@@ -729,9 +1273,9 @@ def write_summary(output_dir: Path, comparison: pd.DataFrame, block_df: pd.DataF
         "  Time dimension: 2160 = 744 December + 744 January + 672 February.",
         "",
         "Counterfactual design:",
-        "  Training period: December 2024 pre-policy baseline.",
+        "  Training period: December 2024 and January 2025 pre-policy baseline.",
         "  Prediction period: February 2025.",
-        "  February counterfactual uses the first 672 learned December hourly factors as the no-pricing baseline.",
+        "  February counterfactual uses the learned regularized February temporal factors.",
         "",
         "Rank comparison:",
         comparison.to_string(index=False),
@@ -755,24 +1299,56 @@ def run_rank(
         rank=rank,
         iterations=args.iterations,
         lambda_reg=args.lambda_reg,
+        gamma=args.gamma,
+        spatial_regularization_enabled=args.enable_spatial_regularization,
+        temporal_regularization_enabled=args.enable_temporal_regularization,
+        temporal_lag_order=args.temporal_lag_order,
+        differencing_lag=args.differencing_lag,
+        temporal_ridge=args.temporal_ridge,
+        alpha_rec=args.alpha_rec,
+        alpha_spatial=args.alpha_spatial,
+        alpha_temporal=args.alpha_temporal,
         seed=args.seed,
     )
-    predicted_total = zone_time_prediction_total(
-        model, FEBRUARY_BASELINE_DECEMBER_TIME, train.value_scale
+    predicted_total = factor_total(
+        model.pickup, model.dropoff, model.time_factor[FEBRUARY_TIME], train.value_scale
     )
     observed_total = february.total_trips
     difference = predicted_total - observed_total
     row = {
-        "CP rank": rank,
+        "rank": rank,
         "Tensor shape": str(TENSOR_SHAPE),
         "Time dimension": N_TIME,
         "Training period": TRAINING_PERIOD,
         "Prediction period": PREDICTION_PERIOD,
         "Outer-loop iterations": args.iterations,
         "Inner-loop factor updates": model.runtime["inner_loop_factor_updates"],
-        "Initial objective": model.initial_objective,
-        "Final objective": model.final_objective,
-        "Objective reduction %": model.objective_reduction_pct,
+        "gamma value": args.gamma,
+        "Spatial regularization enabled": bool(args.enable_spatial_regularization),
+        "Temporal regularization enabled": bool(args.enable_temporal_regularization),
+        "Temporal lag order (d)": args.temporal_lag_order,
+        "Differencing lag (m)": args.differencing_lag,
+        "alpha_rec": args.alpha_rec,
+        "alpha_spatial": args.alpha_spatial,
+        "alpha_temporal": args.alpha_temporal,
+        "Reconstruction scale": model.loss_scales.reconstruction,
+        "Spatial scale": model.loss_scales.spatial,
+        "Temporal scale": model.loss_scales.temporal,
+        "Initial total objective": model.initial_objective,
+        "Final total objective": model.final_objective,
+        "Total objective reduction %": model.objective_reduction_pct,
+        "Initial reconstruction loss": model.initial_losses.raw_reconstruction,
+        "Final reconstruction loss": model.final_losses.raw_reconstruction,
+        "Initial spatial regularization loss": model.initial_losses.raw_spatial,
+        "Final spatial regularization loss": model.final_losses.raw_spatial,
+        "Initial temporal regularization loss": model.initial_losses.raw_temporal,
+        "Final temporal regularization loss": model.final_losses.raw_temporal,
+        "Initial normalized reconstruction loss": model.initial_losses.normalized_reconstruction,
+        "Final normalized reconstruction loss": model.final_losses.normalized_reconstruction,
+        "Initial normalized spatial regularization loss": model.initial_losses.normalized_spatial,
+        "Final normalized spatial regularization loss": model.final_losses.normalized_spatial,
+        "Initial normalized temporal regularization loss": model.initial_losses.normalized_temporal,
+        "Final normalized temporal regularization loss": model.final_losses.normalized_temporal,
         "Total outer-loop runtime": model.runtime["total_outer_loop_runtime_seconds"],
         "Average outer-loop runtime": model.runtime["average_outer_loop_runtime_seconds"],
         "Total inner-loop runtime": model.runtime["total_inner_loop_runtime_seconds"],
@@ -785,13 +1361,19 @@ def run_rank(
     }
     block_rows = []
     for block_name, block_info in BLOCKS.items():
-        predicted = block_predicted_total(
-            model, FEBRUARY_BASELINE_DECEMBER_TIME, train.value_scale, block_name
+        block = BLOCKS[block_name]
+        p_idx = block["pickup_ids"] - 1
+        d_idx = block["dropoff_ids"] - 1
+        weights = (
+            model.pickup[p_idx].sum(axis=0)
+            * model.dropoff[d_idx].sum(axis=0)
+            * model.time_factor[FEBRUARY_TIME].sum(axis=0)
         )
+        predicted = float(weights.sum() * train.value_scale)
         observed = actual_block_total(february, block_name)
         block_rows.append(
             {
-                "CP rank": rank,
+                "rank": rank,
                 "block": block_name,
                 "block_label": block_info["label"],
                 "predicted": predicted,
@@ -824,7 +1406,9 @@ def main() -> None:
     continuous_tensor = concatenate_sparse(
         [tensors[m] for m in ["2024-12", "2025-01", "2025-02"]]
     )
-    train = build_training_tensor(tensors["2024-12"])
+    train = build_training_tensor(
+        concatenate_sparse([tensors[m] for m in ["2024-12", "2025-01"]])
+    )
     february = tensors["2025-02"]
     tensor_construction_time = time.perf_counter() - tensor_start
 
@@ -866,6 +1450,7 @@ def main() -> None:
     )
     plot_outer_loss(model, output_dir)
     plot_inner_loss(model, output_dir)
+    plot_regularized_loss_components(model, output_dir)
     plot_export_time += time.perf_counter() - export_start
 
     export_start = time.perf_counter()
@@ -885,7 +1470,7 @@ def main() -> None:
     comparison.to_csv(output_dir / f"final_result_rank{rank}.csv", index=False)
     comparison[
         [
-            "CP rank",
+            "rank",
             "Full script runtime",
             "Data loading time",
             "Tensor construction time",
@@ -901,6 +1486,13 @@ def main() -> None:
         f"rank: {rank}",
         f"tensor_shape: {TENSOR_SHAPE}",
         f"time_dimension: {N_TIME}",
+        f"outer_loop_iterations: {args.iterations}",
+        f"inner_loop_factor_updates: {model.runtime['inner_loop_factor_updates']}",
+        f"gamma_value: {args.gamma}",
+        f"spatial_regularization_enabled: {bool(args.enable_spatial_regularization)}",
+        f"temporal_regularization_enabled: {bool(args.enable_temporal_regularization)}",
+        f"temporal_lag_order_d: {args.temporal_lag_order}",
+        f"differencing_lag_m: {args.differencing_lag}",
         f"predicted_february_without_congestion_pricing: {row['Predicted February 2025 without congestion pricing']}",
         f"observed_february_with_congestion_pricing: {row['Observed February 2025 with congestion pricing']}",
         f"difference_predicted_minus_observed: {row['Difference = Predicted - Observed']}",
@@ -912,14 +1504,16 @@ def main() -> None:
 
     concise = comparison[
         [
-            "CP rank",
+            "rank",
             "Tensor shape",
             "Time dimension",
             "Outer-loop iterations",
             "Inner-loop factor updates",
-            "Initial objective",
-            "Final objective",
-            "Objective reduction %",
+            "gamma value",
+            "Spatial regularization enabled",
+            "Temporal regularization enabled",
+            "Temporal lag order (d)",
+            "Differencing lag (m)",
             "Full script runtime",
             "Data loading time",
             "Tensor construction time",
@@ -929,6 +1523,15 @@ def main() -> None:
             "Average outer-loop runtime",
             "Total inner-loop runtime",
             "Average inner-loop runtime",
+            "Initial total objective",
+            "Final total objective",
+            "Total objective reduction %",
+            "Initial reconstruction loss",
+            "Final reconstruction loss",
+            "Initial spatial regularization loss",
+            "Final spatial regularization loss",
+            "Initial temporal regularization loss",
+            "Final temporal regularization loss",
             "Predicted February 2025 without congestion pricing",
             "Observed February 2025 with congestion pricing",
             "Difference = Predicted - Observed",

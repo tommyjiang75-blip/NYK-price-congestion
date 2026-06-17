@@ -1,8 +1,9 @@
 __pycache__/
 .matplotlib_cache/
 _tmp_tensor_completion_smoke/
+outputs/_tmp*/
+outputs/**/*.npz
 *.pyc
 *.pyo
 *.parquet
 .DS_Store
-
