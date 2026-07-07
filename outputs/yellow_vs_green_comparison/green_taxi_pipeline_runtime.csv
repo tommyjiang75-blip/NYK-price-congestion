@@ -1,0 +1,2 @@
+data_loading_seconds,tensor_construction_seconds,baseline_model_seconds,regularized_model_seconds,full_script_seconds
+0.004237957997247577,0.04807737498776987,10.916167667019181,77.00850266698399,89.50357212501694

@@ -1,0 +1,4 @@
+month,raw_trip_count_before_tensor,tensor_trip_count,nonzero_entries,active_hours,time_index_min,time_index_max,dropped_rows
+2024-12,53994,53976.0,41005,744,0,743,18
+2025-01,48326,48283.0,36860,743,744,1487,43
+2025-02,46621,46602.0,35448,672,1488,2159,19

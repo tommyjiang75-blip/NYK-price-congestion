@@ -1,0 +1,15 @@
+metric,yellow taxi,green taxi
+tensor shape,"(265, 265, 2160)","(265, 265, 2160)"
+rank,12,12
+outer-loop iterations,200,200
+inner-loop tensor factor updates,600,600
+observed December trips,3668337.0,53976.0
+observed January trips,3475204.0,48283.0
+observed February trips,3577512.0,46602.0
+predicted February without congestion pricing,3364960.5625,46092.55564853549
+observed February with congestion pricing,3577512.0,46602.0
+difference = predicted - observed,-212551.4375,-509.4443514645099
+percent difference,-5.9413200430914,-1.093181304374297
+tensor sparsity,0.9748920071727121,0.9992529765436494
+number of nonzero OD-hour entries,3808531,113313
+average trips per nonzero entry,2.815010039303868,1.313715107710501

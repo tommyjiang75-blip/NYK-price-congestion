@@ -1,0 +1,25 @@
+coarse_tensor_shape: (265, 265, 90)
+fine_tensor_shape: (265, 265, 2160)
+coarse_unit: day
+number_of_coarse_periods: 90
+number_of_complete_coarse_periods: 90
+number_of_incomplete_coarse_periods: 0
+incomplete_periods_handled: False
+number_of_fine_hourly_steps: 2160
+hours_per_coarse_period: 24
+od_specific_distribution_count: 9118
+pickup_fallback_distribution_count: 50772
+dropoff_fallback_distribution_count: 9399
+global_fallback_distribution_count: 936
+maximum_probability_sum_error: 1.1920928955078125e-07
+maximum_coarse_to_fine_reconstruction_error: 0.03125
+predicted_february_without_congestion_pricing: 3193520.25
+observed_february_with_congestion_pricing: 3577512.0
+difference_predicted_minus_observed: -383991.75
+percent_difference: -10.733486009271248
+rank: 12
+outer_loop_iterations: 200
+inner_loop_tensor_factor_updates: 600
+fine_initial_balanced_objective: 2.9999999999775286
+fine_final_balanced_objective: 0.017414105832474488
+script_runtime_seconds: 648.1435105830024

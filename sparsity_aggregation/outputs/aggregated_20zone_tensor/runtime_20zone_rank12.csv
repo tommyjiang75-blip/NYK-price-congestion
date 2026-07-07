@@ -1,0 +1,2 @@
+total_training_time_seconds,total_outer_loop_runtime_seconds,average_outer_loop_runtime_seconds,total_inner_loop_runtime_seconds,average_inner_loop_runtime_seconds,inner_loop_factor_updates
+152.6831201670284,152.67666182931862,0.7633833091465931,115.9151997048757,0.19319199950812618,600

@@ -1,0 +1,14 @@
+rank: 12
+tensor_shape: (265, 265, 2160)
+time_dimension: 2160
+outer_loop_iterations: 200
+inner_loop_factor_updates: 600
+gamma_value: 0.001
+spatial_regularization_enabled: True
+temporal_regularization_enabled: True
+temporal_lag_order_d: 3
+differencing_lag_m: 24
+predicted_february_without_congestion_pricing: 3820187.203125
+observed_february_with_congestion_pricing: 3577512.0
+difference_predicted_minus_observed: 242675.203125
+percent_difference: 6.783351198402689

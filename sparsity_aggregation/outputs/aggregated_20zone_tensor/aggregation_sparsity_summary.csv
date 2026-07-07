@@ -1,0 +1,2 @@
+original_tensor_shape,aggregated_tensor_shape,original_total_entries,aggregated_total_entries,original_nonzero_entries,aggregated_nonzero_entries,original_sparsity_ratio,aggregated_sparsity_ratio,original_average_trips_per_nonzero_entry,aggregated_average_trips_per_nonzero_entry,sparsity_improvement,sparsity_improvement_percent_of_original
+"(265, 265, 2160)","(20, 20, 2160)",151686000,864000,3808531,376106,0.9748920071727121,0.5646921296296297,2.815010039303868,28.505402732208474,0.4101998775430824,42.07644277777029

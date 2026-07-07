@@ -1,0 +1,24 @@
+Yellow vs green taxi continuous-time tensor comparison
+
+Monthly observed totals:
+  month taxi_type  observed_trips
+2024-12    yellow       3668337.0
+2024-12     green         53976.0
+2025-01    yellow       3475204.0
+2025-01     green         48283.0
+2025-02    yellow       3577512.0
+2025-02     green         46602.0
+
+Counterfactual comparison:
+taxi_type                              model  observed_december_trips  observed_january_trips  observed_february_trips  predicted_february_without_congestion_pricing  observed_february_with_congestion_pricing  difference_predicted_minus_observed  percent_difference  tensor_sparsity  nonzero_od_hour_entries  average_trips_per_nonzero_entry
+   yellow                    baseline_rank12                3668337.0               3475204.0                3577512.0                                   3.364961e+06                                  3577512.0                        -2.125514e+05           -5.941320         0.974892                  3808531                         2.815010
+    green                    baseline_rank12                  53976.0                 48283.0                  46602.0                                   2.596344e+00                                    46602.0                        -4.659940e+04          -99.994429         0.999253                   113313                         1.313715
+   yellow spatial_temporal_reweighted_rank12                3668337.0               3475204.0                3577512.0                                   1.206283e+08                                  3577512.0                         1.170508e+08         3271.849249         0.974892                  3808531                         2.815010
+    green spatial_temporal_reweighted_rank12                  53976.0                 48283.0                  46602.0                                   2.580369e+07                                    46602.0                         2.575709e+07        55270.343547         0.999253                   113313                         1.313715
+
+Sparsity summary:
+taxi_type                              model  tensor_sparsity  nonzero_od_hour_entries  average_trips_per_nonzero_entry
+   yellow                    baseline_rank12         0.974892                  3808531                         2.815010
+    green                    baseline_rank12         0.999253                   113313                         1.313715
+   yellow spatial_temporal_reweighted_rank12         0.974892                  3808531                         2.815010
+    green spatial_temporal_reweighted_rank12         0.999253                   113313                         1.313715

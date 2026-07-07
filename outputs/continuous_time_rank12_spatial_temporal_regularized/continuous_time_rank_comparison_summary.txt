@@ -1,0 +1,23 @@
+Continuous-time NYC congestion-pricing tensor rank comparison
+
+Tensor design:
+  X(i,j,t) = trips from pickup TLC LocationID i to dropoff TLC LocationID j during continuous hour t.
+  Tensor shape: (265, 265, 2160)
+  Time range: 2024-12-01 00:00 through 2025-02-28 23:00.
+  Time dimension: 2160 = 744 December + 744 January + 672 February.
+
+Counterfactual design:
+  Training period: December 2024 and January 2025 pre-policy baseline.
+  Prediction period: February 2025.
+  February counterfactual uses the learned regularized February temporal factors.
+
+Rank comparison:
+ rank     Tensor shape  Time dimension                Training period Prediction period  Outer-loop iterations  Inner-loop factor updates  gamma value  Spatial regularization enabled  Temporal regularization enabled  Temporal lag order (d)  Differencing lag (m)  Initial total objective  Final total objective  Total objective reduction %  Initial reconstruction loss  Final reconstruction loss  Initial spatial regularization loss  Final spatial regularization loss  Initial temporal regularization loss  Final temporal regularization loss  Total outer-loop runtime  Average outer-loop runtime  Total inner-loop runtime  Average inner-loop runtime  Total training time  Predicted February 2025 without congestion pricing  Observed February 2025 with congestion pricing  Difference = Predicted - Observed  Percent difference
+   12 (265, 265, 2160)            2160 December 2024 and January 2025     February 2025                    200                        600        0.001                            True                             True                       3                    24             2.265322e+08           16114.740806                    99.992886                 2.265322e+08               16114.494584                             0.437964                           0.239745                              0.452292                            0.006477                357.735447                    1.788677                195.323299                    0.325539           358.063411                                        3.820187e+06                                       3577512.0                      242675.203125            6.783351
+
+Block-level impact:
+ rank block        block_label    predicted  observed    difference
+   12     A   Inside -> Inside 1.754352e+06 1541265.0 213087.382812
+   12     B  Outside -> Inside 5.071529e+05  484837.0  22315.861328
+   12     C  Inside -> Outside 6.501588e+05  554766.0  95392.847656
+   12     D Outside -> Outside 9.085236e+05  996644.0 -88120.406250

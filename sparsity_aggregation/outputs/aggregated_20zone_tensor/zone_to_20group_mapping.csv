@@ -1,0 +1,266 @@
+LocationID,zone_name,borough,crz_label,aggregated_group_id,aggregated_group_name,assignment_method,is_inside_crz
+1,Newark Airport,EWR,outside_crz,20,Airport_EWR_Unknown_Other,borough_unknown_ewr_other,False
+2,Jamaica Bay,Queens,outside_crz,13,Queens_Central,borough_zone_name_queens_central,False
+3,Allerton/Pelham Gardens,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+4,Alphabet City,Manhattan,inside_crz,3,CRZ_Manhattan_Midtown_East,borough_zone_name_crz_midtown_east,True
+5,Arden Heights,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+6,Arrochar/Fort Wadsworth,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+7,Astoria,Queens,outside_crz,12,Queens_West,borough_zone_name_queens_west,False
+8,Astoria Park,Queens,outside_crz,12,Queens_West,borough_zone_name_queens_west,False
+9,Auburndale,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+10,Baisley Park,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+11,Bath Beach,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+12,Battery Park,Manhattan,inside_crz,1,CRZ_Manhattan_Lower,borough_zone_name_crz_lower,True
+13,Battery Park City,Manhattan,inside_crz,1,CRZ_Manhattan_Lower,borough_zone_name_crz_lower,True
+14,Bay Ridge,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+15,Bay Terrace/Fort Totten,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+16,Bayside,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+17,Bedford,Brooklyn,outside_crz,8,Brooklyn_North,borough_zone_name_brooklyn_north,False
+18,Bedford Park,Bronx,outside_crz,17,Bronx_Central,borough_zone_name_bronx_central,False
+19,Bellerose,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+20,Belmont,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+21,Bensonhurst East,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+22,Bensonhurst West,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+23,Bloomfield/Emerson Hill,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+24,Bloomingdale,Manhattan,outside_crz,7,Manhattan_Outside_CRZ_North,borough_zone_name_manhattan_outside_north,False
+25,Boerum Hill,Brooklyn,outside_crz,9,Brooklyn_West,borough_zone_name_brooklyn_west,False
+26,Borough Park,Brooklyn,outside_crz,10,Brooklyn_Central,borough_zone_name_brooklyn_central,False
+27,Breezy Point/Fort Tilden/Riis Beach,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+28,Briarwood/Jamaica Hills,Queens,outside_crz,13,Queens_Central,borough_zone_name_queens_central,False
+29,Brighton Beach,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+30,Broad Channel,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+31,Bronx Park,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+32,Bronxdale,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+33,Brooklyn Heights,Brooklyn,outside_crz,9,Brooklyn_West,borough_zone_name_brooklyn_west,False
+34,Brooklyn Navy Yard,Brooklyn,outside_crz,8,Brooklyn_North,borough_zone_name_brooklyn_north,False
+35,Brownsville,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+36,Bushwick North,Brooklyn,outside_crz,8,Brooklyn_North,borough_zone_name_brooklyn_north,False
+37,Bushwick South,Brooklyn,outside_crz,8,Brooklyn_North,borough_zone_name_brooklyn_north,False
+38,Cambria Heights,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+39,Canarsie,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+40,Carroll Gardens,Brooklyn,outside_crz,9,Brooklyn_West,borough_zone_name_brooklyn_west,False
+41,Central Harlem,Manhattan,outside_crz,7,Manhattan_Outside_CRZ_North,borough_zone_name_manhattan_outside_north,False
+42,Central Harlem North,Manhattan,outside_crz,7,Manhattan_Outside_CRZ_North,borough_zone_name_manhattan_outside_north,False
+43,Central Park,Manhattan,outside_crz,6,Manhattan_Outside_CRZ_Central,borough_zone_name_manhattan_outside_central,False
+44,Charleston/Tottenville,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+45,Chinatown,Manhattan,inside_crz,1,CRZ_Manhattan_Lower,borough_zone_name_crz_lower,True
+46,City Island,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+47,Claremont/Bathgate,Bronx,outside_crz,17,Bronx_Central,borough_zone_name_bronx_central,False
+48,Clinton East,Manhattan,inside_crz,2,CRZ_Manhattan_Midtown_West,borough_zone_name_crz_midtown_west,True
+49,Clinton Hill,Brooklyn,outside_crz,8,Brooklyn_North,borough_zone_name_brooklyn_north,False
+50,Clinton West,Manhattan,inside_crz,2,CRZ_Manhattan_Midtown_West,borough_zone_name_crz_midtown_west,True
+51,Co-Op City,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+52,Cobble Hill,Brooklyn,outside_crz,9,Brooklyn_West,borough_zone_name_brooklyn_west,False
+53,College Point,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+54,Columbia Street,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+55,Coney Island,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+56,Corona,Queens,outside_crz,12,Queens_West,borough_zone_name_queens_west,False
+57,Corona,Queens,outside_crz,12,Queens_West,borough_zone_name_queens_west,False
+58,Country Club,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+59,Crotona Park,Bronx,outside_crz,17,Bronx_Central,borough_zone_name_bronx_central,False
+60,Crotona Park East,Bronx,outside_crz,17,Bronx_Central,borough_zone_name_bronx_central,False
+61,Crown Heights North,Brooklyn,outside_crz,10,Brooklyn_Central,borough_zone_name_brooklyn_central,False
+62,Crown Heights South,Brooklyn,outside_crz,10,Brooklyn_Central,borough_zone_name_brooklyn_central,False
+63,Cypress Hills,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+64,Douglaston,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+65,Downtown Brooklyn/MetroTech,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+66,DUMBO/Vinegar Hill,Brooklyn,outside_crz,8,Brooklyn_North,borough_zone_name_brooklyn_north,False
+67,Dyker Heights,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+68,East Chelsea,Manhattan,inside_crz,2,CRZ_Manhattan_Midtown_West,borough_zone_name_crz_midtown_west,True
+69,East Concourse/Concourse Village,Bronx,outside_crz,17,Bronx_Central,borough_zone_name_bronx_central,False
+70,East Elmhurst,Queens,outside_crz,12,Queens_West,borough_zone_name_queens_west,False
+71,East Flatbush/Farragut,Brooklyn,outside_crz,10,Brooklyn_Central,borough_zone_name_brooklyn_central,False
+72,East Flatbush/Remsen Village,Brooklyn,outside_crz,10,Brooklyn_Central,borough_zone_name_brooklyn_central,False
+73,East Flushing,Queens,outside_crz,13,Queens_Central,borough_zone_name_queens_central,False
+74,East Harlem North,Manhattan,outside_crz,7,Manhattan_Outside_CRZ_North,borough_zone_name_manhattan_outside_north,False
+75,East Harlem South,Manhattan,outside_crz,7,Manhattan_Outside_CRZ_North,borough_zone_name_manhattan_outside_north,False
+76,East New York,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+77,East New York/Pennsylvania Avenue,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+78,East Tremont,Bronx,outside_crz,17,Bronx_Central,borough_zone_name_bronx_central,False
+79,East Village,Manhattan,inside_crz,3,CRZ_Manhattan_Midtown_East,borough_zone_name_crz_midtown_east,True
+80,East Williamsburg,Brooklyn,outside_crz,8,Brooklyn_North,borough_zone_name_brooklyn_north,False
+81,Eastchester,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+82,Elmhurst,Queens,outside_crz,12,Queens_West,borough_zone_name_queens_west,False
+83,Elmhurst/Maspeth,Queens,outside_crz,12,Queens_West,borough_zone_name_queens_west,False
+84,Eltingville/Annadale/Prince's Bay,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+85,Erasmus,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+86,Far Rockaway,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+87,Financial District North,Manhattan,inside_crz,1,CRZ_Manhattan_Lower,borough_zone_name_crz_lower,True
+88,Financial District South,Manhattan,inside_crz,1,CRZ_Manhattan_Lower,borough_zone_name_crz_lower,True
+89,Flatbush/Ditmas Park,Brooklyn,outside_crz,10,Brooklyn_Central,borough_zone_name_brooklyn_central,False
+90,Flatiron,Manhattan,inside_crz,2,CRZ_Manhattan_Midtown_West,borough_zone_name_crz_midtown_west,True
+91,Flatlands,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+92,Flushing,Queens,outside_crz,13,Queens_Central,borough_zone_name_queens_central,False
+93,Flushing Meadows-Corona Park,Queens,outside_crz,12,Queens_West,borough_zone_name_queens_west,False
+94,Fordham South,Bronx,outside_crz,16,Bronx_West,borough_zone_name_bronx_west,False
+95,Forest Hills,Queens,outside_crz,13,Queens_Central,borough_zone_name_queens_central,False
+96,Forest Park/Highland Park,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+97,Fort Greene,Brooklyn,outside_crz,8,Brooklyn_North,borough_zone_name_brooklyn_north,False
+98,Fresh Meadows,Queens,outside_crz,13,Queens_Central,borough_zone_name_queens_central,False
+99,Freshkills Park,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+100,Garment District,Manhattan,inside_crz,2,CRZ_Manhattan_Midtown_West,borough_zone_name_crz_midtown_west,True
+101,Glen Oaks,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+102,Glendale,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+103,Governor's Island/Ellis Island/Liberty Island,Manhattan,outside_crz,5,Manhattan_Outside_CRZ_South,borough_zone_name_manhattan_outside_south,False
+104,Governor's Island/Ellis Island/Liberty Island,Manhattan,outside_crz,5,Manhattan_Outside_CRZ_South,borough_zone_name_manhattan_outside_south,False
+105,Governor's Island/Ellis Island/Liberty Island,Manhattan,outside_crz,5,Manhattan_Outside_CRZ_South,borough_zone_name_manhattan_outside_south,False
+106,Gowanus,Brooklyn,outside_crz,9,Brooklyn_West,borough_zone_name_brooklyn_west,False
+107,Gramercy,Manhattan,inside_crz,3,CRZ_Manhattan_Midtown_East,borough_zone_name_crz_midtown_east,True
+108,Gravesend,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+109,Great Kills,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+110,Great Kills Park,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+111,Green-Wood Cemetery,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+112,Greenpoint,Brooklyn,outside_crz,8,Brooklyn_North,borough_zone_name_brooklyn_north,False
+113,Greenwich Village North,Manhattan,inside_crz,4,CRZ_Manhattan_Other,borough_zone_name_crz_other,True
+114,Greenwich Village South,Manhattan,inside_crz,4,CRZ_Manhattan_Other,borough_zone_name_crz_other,True
+115,Grymes Hill/Clifton,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+116,Hamilton Heights,Manhattan,outside_crz,7,Manhattan_Outside_CRZ_North,borough_zone_name_manhattan_outside_north,False
+117,Hammels/Arverne,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+118,Heartland Village/Todt Hill,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+119,Highbridge,Bronx,outside_crz,16,Bronx_West,borough_zone_name_bronx_west,False
+120,Highbridge Park,Manhattan,outside_crz,7,Manhattan_Outside_CRZ_North,borough_zone_name_manhattan_outside_north,False
+121,Hillcrest/Pomonok,Queens,outside_crz,13,Queens_Central,borough_zone_name_queens_central,False
+122,Hollis,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+123,Homecrest,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+124,Howard Beach,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+125,Hudson Sq,Manhattan,inside_crz,1,CRZ_Manhattan_Lower,borough_zone_name_crz_lower,True
+126,Hunts Point,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+127,Inwood,Manhattan,outside_crz,7,Manhattan_Outside_CRZ_North,borough_zone_name_manhattan_outside_north,False
+128,Inwood Hill Park,Manhattan,outside_crz,7,Manhattan_Outside_CRZ_North,borough_zone_name_manhattan_outside_north,False
+129,Jackson Heights,Queens,outside_crz,12,Queens_West,borough_zone_name_queens_west,False
+130,Jamaica,Queens,outside_crz,13,Queens_Central,borough_zone_name_queens_central,False
+131,Jamaica Estates,Queens,outside_crz,13,Queens_Central,borough_zone_name_queens_central,False
+132,JFK Airport,Queens,outside_crz,15,Queens_Airport_JFK_LGA,borough_zone_name_queens_airport,False
+133,Kensington,Brooklyn,outside_crz,10,Brooklyn_Central,borough_zone_name_brooklyn_central,False
+134,Kew Gardens,Queens,outside_crz,13,Queens_Central,borough_zone_name_queens_central,False
+135,Kew Gardens Hills,Queens,outside_crz,13,Queens_Central,borough_zone_name_queens_central,False
+136,Kingsbridge Heights,Bronx,outside_crz,16,Bronx_West,borough_zone_name_bronx_west,False
+137,Kips Bay,Manhattan,inside_crz,3,CRZ_Manhattan_Midtown_East,borough_zone_name_crz_midtown_east,True
+138,LaGuardia Airport,Queens,outside_crz,15,Queens_Airport_JFK_LGA,borough_zone_name_queens_airport,False
+139,Laurelton,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+140,Lenox Hill East,Manhattan,outside_crz,6,Manhattan_Outside_CRZ_Central,borough_zone_name_manhattan_outside_central,False
+141,Lenox Hill West,Manhattan,outside_crz,6,Manhattan_Outside_CRZ_Central,borough_zone_name_manhattan_outside_central,False
+142,Lincoln Square East,Manhattan,outside_crz,6,Manhattan_Outside_CRZ_Central,borough_zone_name_manhattan_outside_central,False
+143,Lincoln Square West,Manhattan,outside_crz,6,Manhattan_Outside_CRZ_Central,borough_zone_name_manhattan_outside_central,False
+144,Little Italy/NoLiTa,Manhattan,inside_crz,1,CRZ_Manhattan_Lower,borough_zone_name_crz_lower,True
+145,Long Island City/Hunters Point,Queens,outside_crz,12,Queens_West,borough_zone_name_queens_west,False
+146,Long Island City/Queens Plaza,Queens,outside_crz,12,Queens_West,borough_zone_name_queens_west,False
+147,Longwood,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+148,Lower East Side,Manhattan,inside_crz,1,CRZ_Manhattan_Lower,borough_zone_name_crz_lower,True
+149,Madison,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+150,Manhattan Beach,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+151,Manhattan Valley,Manhattan,outside_crz,6,Manhattan_Outside_CRZ_Central,borough_zone_name_manhattan_outside_central,False
+152,Manhattanville,Manhattan,outside_crz,7,Manhattan_Outside_CRZ_North,borough_zone_name_manhattan_outside_north,False
+153,Marble Hill,Manhattan,outside_crz,5,Manhattan_Outside_CRZ_South,borough_zone_name_manhattan_outside_south,False
+154,Marine Park/Floyd Bennett Field,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+155,Marine Park/Mill Basin,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+156,Mariners Harbor,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+157,Maspeth,Queens,outside_crz,12,Queens_West,borough_zone_name_queens_west,False
+158,Meatpacking/West Village West,Manhattan,inside_crz,4,CRZ_Manhattan_Other,borough_zone_name_crz_other,True
+159,Melrose South,Bronx,outside_crz,17,Bronx_Central,borough_zone_name_bronx_central,False
+160,Middle Village,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+161,Midtown Center,Manhattan,inside_crz,2,CRZ_Manhattan_Midtown_West,borough_zone_name_crz_midtown_west,True
+162,Midtown East,Manhattan,inside_crz,3,CRZ_Manhattan_Midtown_East,borough_zone_name_crz_midtown_east,True
+163,Midtown North,Manhattan,inside_crz,4,CRZ_Manhattan_Other,borough_zone_name_crz_other,True
+164,Midtown South,Manhattan,inside_crz,4,CRZ_Manhattan_Other,borough_zone_name_crz_other,True
+165,Midwood,Brooklyn,outside_crz,10,Brooklyn_Central,borough_zone_name_brooklyn_central,False
+166,Morningside Heights,Manhattan,outside_crz,7,Manhattan_Outside_CRZ_North,borough_zone_name_manhattan_outside_north,False
+167,Morrisania/Melrose,Bronx,outside_crz,17,Bronx_Central,borough_zone_name_bronx_central,False
+168,Mott Haven/Port Morris,Bronx,outside_crz,17,Bronx_Central,borough_zone_name_bronx_central,False
+169,Mount Hope,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+170,Murray Hill,Manhattan,inside_crz,3,CRZ_Manhattan_Midtown_East,borough_zone_name_crz_midtown_east,True
+171,Murray Hill-Queens,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+172,New Dorp/Midland Beach,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+173,North Corona,Queens,outside_crz,12,Queens_West,borough_zone_name_queens_west,False
+174,Norwood,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+175,Oakland Gardens,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+176,Oakwood,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+177,Ocean Hill,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+178,Ocean Parkway South,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+179,Old Astoria,Queens,outside_crz,12,Queens_West,borough_zone_name_queens_west,False
+180,Ozone Park,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+181,Park Slope,Brooklyn,outside_crz,9,Brooklyn_West,borough_zone_name_brooklyn_west,False
+182,Parkchester,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+183,Pelham Bay,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+184,Pelham Bay Park,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+185,Pelham Parkway,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+186,Penn Station/Madison Sq West,Manhattan,inside_crz,2,CRZ_Manhattan_Midtown_West,borough_zone_name_crz_midtown_west,True
+187,Port Richmond,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+188,Prospect-Lefferts Gardens,Brooklyn,outside_crz,10,Brooklyn_Central,borough_zone_name_brooklyn_central,False
+189,Prospect Heights,Brooklyn,outside_crz,10,Brooklyn_Central,borough_zone_name_brooklyn_central,False
+190,Prospect Park,Brooklyn,outside_crz,10,Brooklyn_Central,borough_zone_name_brooklyn_central,False
+191,Queens Village,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+192,Queensboro Hill,Queens,outside_crz,13,Queens_Central,borough_zone_name_queens_central,False
+193,Queensbridge/Ravenswood,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+194,Randalls Island,Manhattan,outside_crz,5,Manhattan_Outside_CRZ_South,borough_zone_name_manhattan_outside_south,False
+195,Red Hook,Brooklyn,outside_crz,9,Brooklyn_West,borough_zone_name_brooklyn_west,False
+196,Rego Park,Queens,outside_crz,13,Queens_Central,borough_zone_name_queens_central,False
+197,Richmond Hill,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+198,Ridgewood,Queens,outside_crz,12,Queens_West,borough_zone_name_queens_west,False
+199,Rikers Island,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+200,Riverdale/North Riverdale/Fieldston,Bronx,outside_crz,16,Bronx_West,borough_zone_name_bronx_west,False
+201,Rockaway Park,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+202,Roosevelt Island,Manhattan,outside_crz,5,Manhattan_Outside_CRZ_South,borough_zone_name_manhattan_outside_south,False
+203,Rosedale,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+204,Rossville/Woodrow,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+205,Saint Albans,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+206,Saint George/New Brighton,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+207,Saint Michaels Cemetery/Woodside,Queens,outside_crz,12,Queens_West,borough_zone_name_queens_west,False
+208,Schuylerville/Edgewater Park,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+209,Seaport,Manhattan,inside_crz,1,CRZ_Manhattan_Lower,borough_zone_name_crz_lower,True
+210,Sheepshead Bay,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+211,SoHo,Manhattan,inside_crz,4,CRZ_Manhattan_Other,borough_zone_name_crz_other,True
+212,Soundview/Bruckner,Bronx,outside_crz,17,Bronx_Central,borough_zone_name_bronx_central,False
+213,Soundview/Castle Hill,Bronx,outside_crz,17,Bronx_Central,borough_zone_name_bronx_central,False
+214,South Beach/Dongan Hills,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+215,South Jamaica,Queens,outside_crz,13,Queens_Central,borough_zone_name_queens_central,False
+216,South Ozone Park,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+217,South Williamsburg,Brooklyn,outside_crz,8,Brooklyn_North,borough_zone_name_brooklyn_north,False
+218,Springfield Gardens North,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+219,Springfield Gardens South,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+220,Spuyten Duyvil/Kingsbridge,Bronx,outside_crz,16,Bronx_West,borough_zone_name_bronx_west,False
+221,Stapleton,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+222,Starrett City,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+223,Steinway,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+224,Stuy Town/Peter Cooper Village,Manhattan,inside_crz,4,CRZ_Manhattan_Other,borough_zone_name_crz_other,True
+225,Stuyvesant Heights,Brooklyn,outside_crz,11,Brooklyn_South_East,borough_zone_name_brooklyn_south_east,False
+226,Sunnyside,Queens,outside_crz,12,Queens_West,borough_zone_name_queens_west,False
+227,Sunset Park East,Brooklyn,outside_crz,9,Brooklyn_West,borough_zone_name_brooklyn_west,False
+228,Sunset Park West,Brooklyn,outside_crz,9,Brooklyn_West,borough_zone_name_brooklyn_west,False
+229,Sutton Place/Turtle Bay North,Manhattan,inside_crz,3,CRZ_Manhattan_Midtown_East,borough_zone_name_crz_midtown_east,True
+230,Times Sq/Theatre District,Manhattan,inside_crz,2,CRZ_Manhattan_Midtown_West,borough_zone_name_crz_midtown_west,True
+231,TriBeCa/Civic Center,Manhattan,inside_crz,1,CRZ_Manhattan_Lower,borough_zone_name_crz_lower,True
+232,Two Bridges/Seward Park,Manhattan,inside_crz,1,CRZ_Manhattan_Lower,borough_zone_name_crz_lower,True
+233,UN/Turtle Bay South,Manhattan,inside_crz,3,CRZ_Manhattan_Midtown_East,borough_zone_name_crz_midtown_east,True
+234,Union Sq,Manhattan,inside_crz,4,CRZ_Manhattan_Other,borough_zone_name_crz_other,True
+235,University Heights/Morris Heights,Bronx,outside_crz,16,Bronx_West,borough_zone_name_bronx_west,False
+236,Upper East Side North,Manhattan,outside_crz,6,Manhattan_Outside_CRZ_Central,borough_zone_name_manhattan_outside_central,False
+237,Upper East Side South,Manhattan,outside_crz,6,Manhattan_Outside_CRZ_Central,borough_zone_name_manhattan_outside_central,False
+238,Upper West Side North,Manhattan,outside_crz,6,Manhattan_Outside_CRZ_Central,borough_zone_name_manhattan_outside_central,False
+239,Upper West Side South,Manhattan,outside_crz,6,Manhattan_Outside_CRZ_Central,borough_zone_name_manhattan_outside_central,False
+240,Van Cortlandt Park,Bronx,outside_crz,16,Bronx_West,borough_zone_name_bronx_west,False
+241,Van Cortlandt Village,Bronx,outside_crz,16,Bronx_West,borough_zone_name_bronx_west,False
+242,Van Nest/Morris Park,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+243,Washington Heights North,Manhattan,outside_crz,7,Manhattan_Outside_CRZ_North,borough_zone_name_manhattan_outside_north,False
+244,Washington Heights South,Manhattan,outside_crz,7,Manhattan_Outside_CRZ_North,borough_zone_name_manhattan_outside_north,False
+245,West Brighton,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+246,West Chelsea/Hudson Yards,Manhattan,inside_crz,2,CRZ_Manhattan_Midtown_West,borough_zone_name_crz_midtown_west,True
+247,West Concourse,Bronx,outside_crz,16,Bronx_West,borough_zone_name_bronx_west,False
+248,West Farms/Bronx River,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+249,West Village,Manhattan,inside_crz,4,CRZ_Manhattan_Other,borough_zone_name_crz_other,True
+250,Westchester Village/Unionport,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+251,Westerleigh,Staten Island,outside_crz,19,Staten_Island,borough_staten_island,False
+252,Whitestone,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+253,Willets Point,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+254,Williamsbridge/Olinville,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+255,Williamsburg (North Side),Brooklyn,outside_crz,8,Brooklyn_North,borough_zone_name_brooklyn_north,False
+256,Williamsburg (South Side),Brooklyn,outside_crz,8,Brooklyn_North,borough_zone_name_brooklyn_north,False
+257,Windsor Terrace,Brooklyn,outside_crz,9,Brooklyn_West,borough_zone_name_brooklyn_west,False
+258,Woodhaven,Queens,outside_crz,14,Queens_East,borough_zone_name_queens_east,False
+259,Woodlawn/Wakefield,Bronx,outside_crz,18,Bronx_East,borough_zone_name_bronx_east,False
+260,Woodside,Queens,outside_crz,12,Queens_West,borough_zone_name_queens_west,False
+261,World Trade Center,Manhattan,inside_crz,1,CRZ_Manhattan_Lower,borough_zone_name_crz_lower,True
+262,Yorkville East,Manhattan,outside_crz,6,Manhattan_Outside_CRZ_Central,borough_zone_name_manhattan_outside_central,False
+263,Yorkville West,Manhattan,outside_crz,6,Manhattan_Outside_CRZ_Central,borough_zone_name_manhattan_outside_central,False
+264,,Unknown,outside_crz,20,Airport_EWR_Unknown_Other,borough_unknown_ewr_other,False
+265,Outside of NYC,,outside_crz,20,Airport_EWR_Unknown_Other,borough_unknown_ewr_other,False

@@ -1,0 +1,13 @@
+month,block,block_label,observed_trips,nonzero_entries
+2024-12,A,Inside -> Inside,12.0,12
+2024-12,B,Outside -> Inside,4102.0,3964
+2024-12,C,Inside -> Outside,27.0,27
+2024-12,D,Outside -> Outside,49835.0,37002
+2025-01,A,Inside -> Inside,4.0,4
+2025-01,B,Outside -> Inside,3710.0,3608
+2025-01,C,Inside -> Outside,20.0,20
+2025-01,D,Outside -> Outside,44549.0,33228
+2025-02,A,Inside -> Inside,8.0,8
+2025-02,B,Outside -> Inside,3785.0,3662
+2025-02,C,Inside -> Outside,69.0,69
+2025-02,D,Outside -> Outside,42740.0,31709

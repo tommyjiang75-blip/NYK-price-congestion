@@ -1,0 +1,2 @@
+prediction_scope,number_of_entries,number_of_negative_entries,minimum_predicted_value,maximum_predicted_value,mean_predicted_value,median_predicted_value,total_predicted_value
+february_dense_20x20x672,268800,0,0.0005239843740127981,1733.2958984375,12.177322742766936,0.7911893129348755,3273264.3532557525

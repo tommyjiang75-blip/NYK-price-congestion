@@ -1,0 +1,4 @@
+method,predicted February,observed February,difference,percent difference,objective type,final objective,negative predicted entries,minimum predicted value/rate,interpretation
+standard 20-zone tensor completion,3273264.70703125,3577512.0,-304247.29296875,-8.504438083471138,squared error,51.71878407116285,0,0.0005239843740127981,Squared-error CP baseline on the aggregated 20-zone tensor.
+non-negative 20-zone tensor completion,3273264.3532557525,3577512.0,-304247.6467442475,-8.504447972340765,squared error with non-negative factors,51.71879602334206,0,0.0005239843740127,Explicitly non-negative squared-error CP model.
+Poisson 20-zone tensor completion,3230514.8333336916,3577512.0,-346997.1666663084,-9.69939909820871,Poisson negative log-likelihood,-28468327.80342298,0,5.1106748957145036e-05,Count-data CP model with non-negative Poisson rates.

@@ -6,6 +6,9 @@ This repository contains scripts and selected results for analyzing New York Cit
 - A-II temporal autoregressive regularization over the hourly time factor.
 - Loss reweighting/scaling so reconstruction, spatial, temporal, and total losses can be optimized and plotted on comparable scales.
 - A-III coarse-to-fine hierarchical forecasting with probability disaggregation.
+- A 20-zone sparsity aggregation experiment with CRZ/non-CRZ separation checks.
+- Non-negative and Poisson tensor completion variants for count-valued OD-hour tensors.
+- Yellow taxi and green taxi comparison workflows.
 
 Raw TLC parquet datasets are not included.
 
@@ -14,6 +17,7 @@ Raw TLC parquet datasets are not included.
 - `scripts/`: Python scripts for tensor construction, exploratory models, and the final continuous-time tensor completion experiment.
 - `outputs/`: selected CSV summaries, runtime summaries, counterfactual summaries, and optimization traces.
 - `figures/`: selected PNG loss curves and comparison figures.
+- `sparsity_aggregation/`: 20-zone aggregation, non-negative tensor completion, Poisson tensor completion, and related outputs.
 
 ## Tensor Design
 
@@ -38,7 +42,7 @@ where:
 The tensor entry is:
 
 ```text
-X(i, j, t) = number of yellow taxi trips from pickup TLC LocationID i
+X(i, j, t) = number of taxi trips from pickup TLC LocationID i
              to dropoff TLC LocationID j during chronological hour t
 ```
 
@@ -188,6 +192,131 @@ Key A-III outputs:
 - `disaggregation_validation_coarse_vs_hourly_sum.png`
 - `AIII_final_report.csv`
 
+## Green Taxi Extension
+
+Green taxi data can be processed with the same continuous-time tensor design as the yellow taxi analysis. The green parquet schema is checked before construction; the expected tensor columns are:
+
+- `lpep_pickup_datetime`
+- `lpep_dropoff_datetime`
+- `PULocationID`
+- `DOLocationID`
+
+Run the full green taxi workflow:
+
+```bash
+python scripts/nyc_congestion_pricing_green_taxi_analysis.py \
+  --data-dir ~/Downloads \
+  --rank 12 \
+  --iterations 200
+```
+
+The script builds the green taxi sparse OD-hour tensor, runs rank-12 baseline tensor completion, runs the rank-12 spatial/temporal reweighted RO-A model, and compares green outputs against the existing yellow taxi results.
+
+Green tensor outputs:
+
+- `outputs/green_taxi_continuous_time_tensor/green_taxi_tensor.npz`
+- `outputs/green_taxi_continuous_time_tensor/green_taxi_tensor_summary.csv`
+- `outputs/green_taxi_continuous_time_tensor/green_taxi_monthly_summary.csv`
+- `outputs/green_taxi_continuous_time_tensor/green_taxi_block_summary.csv`
+- `outputs/green_taxi_continuous_time_tensor/green_taxi_schema.csv`
+
+Green baseline outputs:
+
+- `outputs/green_taxi_rank12_baseline/green_final_result_rank12.csv`
+- `outputs/green_taxi_rank12_baseline/outer_loop_loss_rank12.png`
+- `outputs/green_taxi_rank12_baseline/inner_loop_loss_rank12.png`
+
+Green RO-A A-I/A-II outputs:
+
+- `outputs/green_taxi_rank12_spatial_temporal_reweighted/green_reconstruction_loss_scaled_rank12.png`
+- `outputs/green_taxi_rank12_spatial_temporal_reweighted/green_spatial_regularization_loss_scaled_rank12.png`
+- `outputs/green_taxi_rank12_spatial_temporal_reweighted/green_temporal_regularization_loss_scaled_rank12.png`
+- `outputs/green_taxi_rank12_spatial_temporal_reweighted/green_total_loss_scaled_rank12.png`
+- `outputs/green_taxi_rank12_spatial_temporal_reweighted/green_regularized_loss_trace_rank12.csv`
+
+Yellow-vs-green comparison outputs:
+
+- `outputs/yellow_vs_green_comparison/yellow_vs_green_counterfactual_comparison.csv`
+- `outputs/yellow_vs_green_comparison/yellow_vs_green_monthly_totals.csv`
+- `outputs/yellow_vs_green_comparison/yellow_vs_green_sparsity_summary.csv`
+- `outputs/yellow_vs_green_comparison/yellow_vs_green_summary.txt`
+- `outputs/yellow_vs_green_comparison/yellow_vs_green_monthly_totals.png`
+- `outputs/yellow_vs_green_comparison/yellow_vs_green_predicted_vs_observed_february.png`
+- `outputs/yellow_vs_green_comparison/yellow_vs_green_percent_difference.png`
+
+## 20-Zone Sparsity Aggregation
+
+The 20-zone experiment reduces the original 265-zone OD tensor to aggregated pickup and dropoff groups while preserving a separate congestion relief zone group. The mapping is written and validated before tensor construction so CRZ zones are not mixed with non-CRZ zones.
+
+Run the aggregation and standard rank-12 tensor completion:
+
+```bash
+python sparsity_aggregation/scripts/run_20zone_aggregation_experiment.py \
+  --data-dir ~/Downloads \
+  --rank 12 \
+  --iterations 200
+```
+
+Key aggregation outputs:
+
+- `sparsity_aggregation/outputs/aggregated_20zone_tensor/zone_to_20group_mapping.csv`
+- `sparsity_aggregation/outputs/aggregated_20zone_tensor/zone_to_20group_validation.csv`
+- `sparsity_aggregation/outputs/aggregated_20zone_tensor/aggregated_20zone_tensor.npz`
+- `sparsity_aggregation/outputs/aggregated_20zone_tensor/aggregation_sparsity_summary.csv`
+- `sparsity_aggregation/outputs/aggregated_20zone_tensor/original_vs_20zone_sparsity.png`
+- `sparsity_aggregation/outputs/aggregated_20zone_tensor/tensor_completion_loss_20zone.png`
+- `sparsity_aggregation/outputs/aggregated_20zone_tensor/aggregated_20zone_final_result.csv`
+
+## Non-Negative Tensor Completion
+
+The non-negative tensor completion variant uses the 20-zone aggregated tensor and projects factor updates/predictions onto the non-negative orthant so completed trip counts remain feasible.
+
+Run the non-negative completion workflow:
+
+```bash
+python sparsity_aggregation/scripts/run_20zone_nonnegative_tensor_completion.py \
+  --rank 12 \
+  --iterations 200
+```
+
+The debug rerun scripts in `sparsity_aggregation/scripts/` compare the standard ALS objective against projected non-negative variants:
+
+- `run_20zone_ntc_rerun_debug.py`
+- `run_20zone_ntc_rerun_debug_dense.py`
+- `run_20zone_ntc_rerun_debug_fastals.py`
+
+Key non-negative outputs:
+
+- `sparsity_aggregation/outputs/20zone_nonnegative_tensor_completion/ntc_20zone_loss.png`
+- `sparsity_aggregation/outputs/20zone_nonnegative_tensor_completion/ntc_20zone_loss_trace.csv`
+- `sparsity_aggregation/outputs/20zone_nonnegative_tensor_completion/ntc_20zone_counterfactual_summary.csv`
+- `sparsity_aggregation/outputs/20zone_nonnegative_tensor_completion/ntc_20zone_prediction_diagnostics.csv`
+- `sparsity_aggregation/outputs/20zone_nonnegative_tensor_completion/standard_vs_ntc_20zone_comparison.csv`
+
+## Poisson Tensor Completion
+
+The Poisson tensor completion variant treats the 20-zone OD-hour entries as count data. It fits non-negative Poisson rates and optimizes the observed-entry negative log-likelihood:
+
+```text
+sum_observed lambda_hat - x * log(lambda_hat)
+```
+
+Run the Poisson completion workflow:
+
+```bash
+python sparsity_aggregation/scripts/run_20zone_poisson_tensor_completion.py \
+  --rank 12 \
+  --iterations 200
+```
+
+Key Poisson outputs:
+
+- `sparsity_aggregation/outputs/20zone_poisson_tensor_completion/poisson_20zone_loss.png`
+- `sparsity_aggregation/outputs/20zone_poisson_tensor_completion/poisson_20zone_loss_trace.csv`
+- `sparsity_aggregation/outputs/20zone_poisson_tensor_completion/poisson_20zone_counterfactual_summary.csv`
+- `sparsity_aggregation/outputs/20zone_poisson_tensor_completion/poisson_20zone_prediction_diagnostics.csv`
+- `sparsity_aggregation/outputs/20zone_poisson_tensor_completion/standard_vs_ntc_vs_poisson_20zone_comparison.csv`
+
 ## Results
 
 Independent one-rank-at-a-time results are stored in:
@@ -197,6 +326,13 @@ Independent one-rank-at-a-time results are stored in:
 - `outputs/continuous_time_final_comparison/`
 - `outputs/continuous_time_rank12_spatial_temporal_reweighted/`
 - `outputs/continuous_time_rank12_coarse_to_fine_AIII_debug_corrected/`
+- `outputs/green_taxi_continuous_time_tensor/`
+- `outputs/green_taxi_rank12_baseline/`
+- `outputs/green_taxi_rank12_spatial_temporal_reweighted/`
+- `outputs/yellow_vs_green_comparison/`
+- `sparsity_aggregation/outputs/aggregated_20zone_tensor/`
+- `sparsity_aggregation/outputs/20zone_nonnegative_tensor_completion/`
+- `sparsity_aggregation/outputs/20zone_poisson_tensor_completion/`
 
 Selected final figures are stored in:
 
@@ -228,6 +364,12 @@ Download the NYC TLC yellow taxi parquet files separately. The final continuous-
 - `yellow_tripdata_2024-12.parquet`
 - `yellow_tripdata_2025-01.parquet`
 - `yellow_tripdata_2025-02.parquet`
+
+The green taxi workflow expects matching green taxi parquet files for the same months:
+
+- `green_tripdata_2024-12.parquet`
+- `green_tripdata_2025-01.parquet`
+- `green_tripdata_2025-02.parquet`
 
 The `.gitignore` excludes raw parquet files, Python caches, matplotlib caches, and temporary smoke-test folders.
 

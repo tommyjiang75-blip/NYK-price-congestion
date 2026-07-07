@@ -1,0 +1,3 @@
+method,predicted February,observed February,difference,percent difference,final objective,number of negative predicted entries,minimum predicted value
+standard 20-zone tensor completion,3273264.70703125,3577512.0,-304247.29296875,-8.504438083471138,51.71878407116285,0,0.0005239843740127981
+non-negative 20-zone tensor completion,3273264.3532557525,3577512.0,-304247.6467442475,-8.504447972340765,51.71879602334206,0,0.0005239843740127981

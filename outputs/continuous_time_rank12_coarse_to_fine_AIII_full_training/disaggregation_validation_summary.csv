@@ -1,0 +1,2 @@
+od_specific,pickup_fallback,dropoff_fallback,global_fallback,max_probability_sum_error,has_nan_probability,has_inf_probability,has_negative_probability,has_negative_hourly_prediction,has_nan_hourly_prediction,has_inf_hourly_prediction,max_coarse_to_fine_reconstruction_error,february_disaggregated_total,february_coarse_total,february_total_error,smoothing_lambda,min_od_count,min_pickup_count,min_dropoff_count
+9118,50772,9399,936,1.1920928955078125e-07,False,False,False,False,False,False,0.03125,3193520.25,3193523.75,3.5,10.0,20.0,100.0,100.0

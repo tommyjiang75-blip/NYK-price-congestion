@@ -1,0 +1,2 @@
+taxi_type,tensor_shape,time_dimension,time_start,time_end_exclusive,nonzero_od_hour_entries,total_trips,tensor_sparsity,average_trips_per_nonzero_entry,raw_rows,valid_rows,dropped_rows
+green,"(265, 265, 2160)",2160,2024-12-01 00:00:00,2025-03-01 00:00:00,113313,148861.0,0.9992529765436494,1.313715107710501,148941,148861,80

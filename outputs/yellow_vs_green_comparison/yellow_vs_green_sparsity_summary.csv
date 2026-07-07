@@ -1,0 +1,5 @@
+taxi_type,model,tensor_sparsity,nonzero_od_hour_entries,average_trips_per_nonzero_entry
+yellow,baseline_rank12,0.9748920071727121,3808531,2.815010039303868
+green,baseline_rank12,0.9992529765436494,113313,1.313715107710501
+yellow,spatial_temporal_reweighted_rank12,0.9748920071727121,3808531,2.815010039303868
+green,spatial_temporal_reweighted_rank12,0.9992529765436494,113313,1.313715107710501
