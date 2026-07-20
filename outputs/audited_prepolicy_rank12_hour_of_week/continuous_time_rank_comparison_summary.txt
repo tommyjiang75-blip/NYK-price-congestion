@@ -1,0 +1,24 @@
+Continuous-time NYC congestion-pricing tensor rank comparison
+
+Tensor design:
+  X(i,j,t) = trips from pickup TLC LocationID i to dropoff TLC LocationID j during continuous hour t.
+  Tensor shape: (265, 265, 2160)
+  Time range: 2024-12-01 00:00 through 2025-02-28 23:00.
+  Time dimension: 2160 = 744 December + 744 January + 672 February.
+
+Counterfactual design:
+  Training period: December 1, 2024 through January 4, 2025 (pre-policy only).
+  Policy start: 2025-01-05 00:00:00.
+  Prediction period: February 2025.
+  February temporal factors are forecast using pre-policy observations only.
+
+Rank comparison:
+ rank     Tensor shape  Time dimension                                            Training period Prediction period  Outer-loop iterations  Inner-loop factor updates  gamma value  Spatial regularization enabled  Temporal regularization enabled Forecast method  Temporal lag order (d)  Differencing lag (m)  alpha_rec  alpha_spatial  alpha_temporal  Reconstruction scale  Spatial scale  Temporal scale  Initial total objective  Final total objective  Total objective reduction %  Initial reconstruction loss  Final reconstruction loss  Initial spatial regularization loss  Final spatial regularization loss  Initial temporal regularization loss  Final temporal regularization loss  Initial normalized reconstruction loss  Final normalized reconstruction loss  Initial normalized spatial regularization loss  Final normalized spatial regularization loss  Initial normalized temporal regularization loss  Final normalized temporal regularization loss  Total outer-loop runtime  Average outer-loop runtime  Total inner-loop runtime  Average inner-loop runtime  Total training time  Predicted February 2025 without congestion pricing  Observed February 2025 with congestion pricing  Difference = Predicted - Observed  Percent difference
+   12 (265, 265, 2160)            2160 December 1, 2024 through January 4, 2025 (pre-policy only)     February 2025                    200                        600          0.0                           False                            False    hour-of-week                       3                    24        1.0            1.0             1.0          1.287218e+08   1.000000e-08    1.000000e-08                      1.0                0.00007                    99.993024                 1.287218e+08                8979.867167                                  0.0                                0.0                                   0.0                                 0.0                                     1.0                               0.00007                                             0.0                                           0.0                                              0.0                                            0.0                164.464451                    0.822322                 89.725133                    0.149542           164.625695                                           2985924.0                                       3577512.0                          -591588.0          -16.536297
+
+Block-level impact:
+ rank block        block_label    predicted  observed    difference
+   12     A   Inside -> Inside 1.284202e+06 1541265.0 -257063.25000
+   12     B  Outside -> Inside 4.477634e+05  484837.0  -37073.56250
+   12     C  Inside -> Outside 4.979471e+05  554766.0  -56818.90625
+   12     D Outside -> Outside 7.560119e+05  996644.0 -240632.06250

@@ -1,0 +1,8 @@
+model,status,training_period,uses_post_policy_training_data,predicted_february_trips,observed_february_trips,difference_predicted_minus_observed,percent_difference,validation
+seasonal_ratio,primary benchmark,historical seasonal baseline; December 2024 calibration,False,3267432.3888137625,3577512.0,-310079.61118623754,-8.667465299522057,11 placebo months; MAPE=4.404%
+regularized_cp_rank12_alpha_1e-4,numerically screened sensitivity; backtest pending,"December 1, 2024 through January 4, 2025 (pre-policy only)",False,3365253.25,3577512.0,-212258.75,-5.933138728814886,stable finite fit; historical tensor backtest pending
+nonnegative_cp_rank12,diagnostic; backtest pending,"December 1, 2024 through January 4, 2025 (pre-policy only)",False,2985924.0,3577512.0,-591588.0,-16.53629673359586,optimization converged; historical tensor backtest pending
+daily_coarse_to_fine_cp_rank12,primary model; backtest pending,"December 1, 2024 through January 4, 2025",False,3206689.701605095,3577512.0,-370822.29839490494,-10.365368401137577,mass conserved; historical tensor backtest pending
+aggregated_20zone_cp_rank12,sensitivity,"December 1, 2024 through January 4, 2025",False,3260237.25,3577512.0,-317274.75,-8.868586604321663,nonnegative finite prediction; historical tensor backtest pending
+aggregated_20zone_ntc_rank12,sensitivity,"December 1, 2024 through January 4, 2025",False,3260099.2908975007,3577512.0,-317412.7091024993,-8.872442890547937,nonnegative finite prediction; historical tensor backtest pending
+aggregated_20zone_poisson_rank12,sensitivity,"December 1, 2024 through January 4, 2025",False,3225928.80000032,3577512.0,-351583.1999996803,-9.827589676839107,nonnegative finite prediction; historical tensor backtest pending

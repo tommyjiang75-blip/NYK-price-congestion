@@ -83,14 +83,14 @@ class AggregatedModel:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run the 20-zone aggregation experiment.")
-    parser.add_argument("--data-dir", type=Path, default=Path.home() / "Downloads")
+    parser.add_argument("--data-dir", type=Path, default=REPO_DIR / "data" / "raw")
     parser.add_argument(
         "--output-dir",
         type=Path,
         default=REPO_DIR
         / "sparsity_aggregation"
         / "outputs"
-        / "aggregated_20zone_tensor",
+        / "audited_aggregated_20zone_tensor",
     )
     parser.add_argument("--rank", type=int, default=12)
     parser.add_argument("--iterations", type=int, default=200)
@@ -476,9 +476,9 @@ def normalize_cp(A: np.ndarray, B: np.ndarray, C: np.ndarray) -> tuple[np.ndarra
 def same_hour_of_week_forecast(C: np.ndarray) -> np.ndarray:
     forecast = C.astype(np.float64).copy()
     timestamps = pd.date_range(ct.TENSOR_START, periods=ct.N_TIME, freq="h")
-    train_ts = timestamps[: ct.FEBRUARY_START_INDEX]
+    train_ts = timestamps[: ct.POLICY_START_INDEX]
     train_codes = train_ts.dayofweek.to_numpy() * 24 + train_ts.hour.to_numpy()
-    global_mean = np.maximum(forecast[: ct.FEBRUARY_START_INDEX].mean(axis=0), 1e-8)
+    global_mean = np.maximum(forecast[: ct.POLICY_START_INDEX].mean(axis=0), 1e-8)
     for t in ct.FEBRUARY_TIME:
         code = timestamps[t].dayofweek * 24 + timestamps[t].hour
         matches = np.flatnonzero(train_codes == code)

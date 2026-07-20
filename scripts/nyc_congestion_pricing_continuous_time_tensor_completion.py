@@ -12,9 +12,9 @@ Tensor shape:
     265 x 265 x 2160
 
 Counterfactual design:
-    Train nonnegative CP models on the December 2024 and January 2025
-    pre-policy baseline slices. Predict February 2025 without congestion
-    pricing from the learned full continuous-time temporal factor.
+    Train nonnegative CP models only on observations before congestion
+    pricing began at 2025-01-05 00:00. Predict February 2025 without
+    congestion pricing by forecasting the temporal factor beyond that cutoff.
 
 Run one rank at a time:
     python scripts/nyc_congestion_pricing_continuous_time_tensor_completion.py \
@@ -26,8 +26,12 @@ Run one rank at a time:
 from __future__ import annotations
 
 import argparse
+import json
 import os
+import platform
+import sys
 import time
+from datetime import datetime, timezone
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -68,11 +72,14 @@ N_TIME = 2160
 TENSOR_SHAPE = (N_ZONES, N_ZONES, N_TIME)
 DECEMBER_TIME = np.arange(0, 744, dtype=np.int64)
 JANUARY_TIME = np.arange(744, 1488, dtype=np.int64)
-TRAINING_TIME = np.arange(0, 1488, dtype=np.int64)
+POLICY_START = pd.Timestamp("2025-01-05 00:00:00")
+POLICY_START_INDEX = int((POLICY_START - TENSOR_START).total_seconds() // 3600)
+TRAINING_TIME = np.arange(0, POLICY_START_INDEX, dtype=np.int64)
+FORECAST_TIME = np.arange(POLICY_START_INDEX, N_TIME, dtype=np.int64)
 FEBRUARY_TIME = np.arange(1488, 2160, dtype=np.int64)
 FEBRUARY_START_INDEX = int(FEBRUARY_TIME.min())
 
-TRAINING_PERIOD = "December 2024 and January 2025"
+TRAINING_PERIOD = "December 1, 2024 through January 4, 2025 (pre-policy only)"
 PREDICTION_PERIOD = "February 2025"
 
 REQUIRED_COLUMNS = ["tpep_pickup_datetime", "PULocationID", "DOLocationID"]
@@ -259,13 +266,22 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--temporal-lag-order", type=int, default=3)
     parser.add_argument("--differencing-lag", type=int, default=24)
     parser.add_argument("--temporal-ridge", type=float, default=1e-3)
+    parser.add_argument(
+        "--forecast-method",
+        choices=("hour-of-week", "var"),
+        default="hour-of-week",
+        help="How to extrapolate time factors beyond the policy cutoff.",
+    )
     parser.add_argument("--alpha-rec", type=float, default=1.0)
-    parser.add_argument("--alpha-spatial", type=float, default=1.0)
-    parser.add_argument("--alpha-temporal", type=float, default=1.0)
+    parser.add_argument("--alpha-spatial", type=float, default=1e-4)
+    parser.add_argument("--alpha-temporal", type=float, default=1e-4)
     parser.add_argument("--seed", type=int, default=123)
     args = parser.parse_args()
     if args.output_dir is None:
-        args.output_dir = script_dir.parent / "outputs" / f"continuous_time_rank{args.rank}_only"
+        method = args.forecast_method.replace("-", "_")
+        args.output_dir = (
+            script_dir.parent / "outputs" / f"audited_prepolicy_rank{args.rank}_{method}"
+        )
     return args
 
 
@@ -368,6 +384,20 @@ def concatenate_sparse(parts: list[SparseTensor]) -> SparseTensor:
         raw_rows=sum(part.raw_rows for part in parts),
         valid_rows=sum(part.valid_rows for part in parts),
         dropped_rows=sum(part.dropped_rows for part in parts),
+    )
+
+
+def subset_sparse_time(tensor: SparseTensor, time_indices: np.ndarray) -> SparseTensor:
+    """Select sparse entries by chronological time index."""
+    mask = np.isin(tensor.time_index, time_indices)
+    return SparseTensor(
+        pickup=tensor.pickup[mask].astype(np.int64),
+        dropoff=tensor.dropoff[mask].astype(np.int64),
+        time_index=tensor.time_index[mask].astype(np.int64),
+        values=tensor.values[mask].astype(np.float32),
+        raw_rows=tensor.raw_rows,
+        valid_rows=int(tensor.values[mask].sum()),
+        dropped_rows=tensor.dropped_rows,
     )
 
 
@@ -562,6 +592,53 @@ def forecast_temporal_factor(
     return forecast.astype(C.dtype, copy=False)
 
 
+def forecast_hour_of_week_factor(
+    C: np.ndarray, fit_end: int, forecast_end: int
+) -> np.ndarray:
+    """Forecast with pre-policy means for matching weekday/hour cells."""
+    forecast = C.astype(np.float64).copy()
+    timestamps = pd.date_range(TENSOR_START, periods=C.shape[0], freq="h")
+    row_indices = np.arange(C.shape[0])
+    train_codes = (
+        timestamps[:fit_end].dayofweek.to_numpy() * 24
+        + timestamps[:fit_end].hour.to_numpy()
+    )
+    all_codes = timestamps.dayofweek.to_numpy() * 24 + timestamps.hour.to_numpy()
+    global_mean = np.maximum(forecast[:fit_end].mean(axis=0), 1e-8)
+    for code in range(7 * 24):
+        training_rows = np.flatnonzero(train_codes == code)
+        profile = (
+            forecast[training_rows].mean(axis=0)
+            if training_rows.size
+            else global_mean
+        )
+        target_rows = np.flatnonzero(
+            (all_codes == code)
+            & (row_indices >= fit_end)
+            & (row_indices < forecast_end)
+        )
+        forecast[target_rows] = np.maximum(profile, 1e-8)
+    return forecast.astype(C.dtype, copy=False)
+
+
+def forecast_time_factor(
+    C: np.ndarray,
+    method: str,
+    lag_order: int,
+    differencing_lag: int,
+    fit_end: int,
+    forecast_end: int,
+    ridge: float,
+) -> np.ndarray:
+    if method == "hour-of-week":
+        return forecast_hour_of_week_factor(C, fit_end, forecast_end)
+    if method == "var":
+        return forecast_temporal_factor(
+            C, lag_order, differencing_lag, fit_end, forecast_end, ridge
+        )
+    raise ValueError(f"Unknown forecast method: {method}")
+
+
 def raw_loss_values(
     train: TrainingTensor,
     A: np.ndarray,
@@ -585,9 +662,11 @@ def raw_loss_values(
     raw_temporal = 0.0
     if temporal_enabled:
         temporal = estimate_temporal_ar(
-            C, temporal_lag_order, differencing_lag, FEBRUARY_START_INDEX, temporal_ridge
+            C, temporal_lag_order, differencing_lag, POLICY_START_INDEX, temporal_ridge
         )
-        raw_temporal, _ = temporal_raw_loss_and_half_gradient(C, temporal)
+        raw_temporal, _ = temporal_raw_loss_and_half_gradient(
+            C, temporal, apply_end=POLICY_START_INDEX
+        )
     return raw_reconstruction, raw_spatial, raw_temporal
 
 
@@ -617,9 +696,11 @@ def loss_components(
     raw_temporal = 0.0
     if temporal_enabled:
         temporal = estimate_temporal_ar(
-            C, temporal_lag_order, differencing_lag, FEBRUARY_START_INDEX, temporal_ridge
+            C, temporal_lag_order, differencing_lag, POLICY_START_INDEX, temporal_ridge
         )
-        raw_temporal, _ = temporal_raw_loss_and_half_gradient(C, temporal)
+        raw_temporal, _ = temporal_raw_loss_and_half_gradient(
+            C, temporal, apply_end=POLICY_START_INDEX
+        )
     normalized_reconstruction = raw_reconstruction / loss_scales.reconstruction
     normalized_spatial = raw_spatial / loss_scales.spatial if spatial_enabled else 0.0
     normalized_temporal = raw_temporal / loss_scales.temporal if temporal_enabled else 0.0
@@ -692,6 +773,7 @@ def fit_nonnegative_cp(
     alpha_spatial: float,
     alpha_temporal: float,
     seed: int,
+    forecast_method: str = "hour-of-week",
 ) -> CPModel:
     rng = np.random.default_rng(seed + rank)
     I, J, K = train.shape
@@ -699,10 +781,17 @@ def fit_nonnegative_cp(
     B = rng.random((J, rank), dtype=np.float32) + 0.05
     C = rng.random((K, rank), dtype=np.float32) + 0.05
     A, B, C = normalize_cp(A, B, C, TRAINING_TIME)
-    if temporal_regularization_enabled:
-        C = forecast_temporal_factor(
-            C, temporal_lag_order, differencing_lag, FEBRUARY_START_INDEX, N_TIME, temporal_ridge
-        )
+    # Target rows receive no reconstruction updates. Forecast them explicitly
+    # for every model variant so they cannot collapse to epsilon.
+    C = forecast_time_factor(
+        C,
+        forecast_method,
+        temporal_lag_order,
+        differencing_lag,
+        POLICY_START_INDEX,
+        N_TIME,
+        temporal_ridge,
+    )
 
     eps = 1e-8
     outer_history = []
@@ -892,10 +981,10 @@ def fit_nonnegative_cp(
         denominator[TRAINING_TIME] = rec_update_weight * (C[TRAINING_TIME] @ time_gram)
         if temporal_regularization_enabled and temporal_update_weight:
             temporal = estimate_temporal_ar(
-                C, temporal_lag_order, differencing_lag, FEBRUARY_START_INDEX, temporal_ridge
+            C, temporal_lag_order, differencing_lag, POLICY_START_INDEX, temporal_ridge
             )
             _, temporal_half_gradient = temporal_raw_loss_and_half_gradient(
-                C, temporal, apply_end=FEBRUARY_START_INDEX, compute_gradient=True
+                C, temporal, apply_end=POLICY_START_INDEX, compute_gradient=True
             )
             numerator = numerator + 2.0 * temporal_update_weight * np.maximum(
                 -temporal_half_gradient, 0.0
@@ -914,15 +1003,15 @@ def fit_nonnegative_cp(
 
         normalize_start = time.perf_counter()
         A, B, C = normalize_cp(A, B, C, TRAINING_TIME)
-        if temporal_regularization_enabled:
-            C = forecast_temporal_factor(
-                C,
-                temporal_lag_order,
-                differencing_lag,
-                FEBRUARY_START_INDEX,
-                N_TIME,
-                temporal_ridge,
-            )
+        C = forecast_time_factor(
+            C,
+            forecast_method,
+            temporal_lag_order,
+            differencing_lag,
+            POLICY_START_INDEX,
+            N_TIME,
+            temporal_ridge,
+        )
         normalization_time_total += time.perf_counter() - normalize_start
 
         objective_start = time.perf_counter()
@@ -937,15 +1026,15 @@ def fit_nonnegative_cp(
                 B = np.maximum(previous_B + step * (candidate_B - previous_B), eps)
                 C = np.maximum(previous_C + step * (candidate_C - previous_C), eps)
                 A, B, C = normalize_cp(A, B, C, TRAINING_TIME)
-                if temporal_regularization_enabled:
-                    C = forecast_temporal_factor(
-                        C,
-                        temporal_lag_order,
-                        differencing_lag,
-                        FEBRUARY_START_INDEX,
-                        N_TIME,
-                        temporal_ridge,
-                    )
+                C = forecast_time_factor(
+                    C,
+                    forecast_method,
+                    temporal_lag_order,
+                    differencing_lag,
+                    POLICY_START_INDEX,
+                    N_TIME,
+                    temporal_ridge,
+                )
                 trial_losses = current_losses()
                 if trial_losses.total <= previous_losses.total:
                     final_losses = trial_losses
@@ -1273,9 +1362,10 @@ def write_summary(output_dir: Path, comparison: pd.DataFrame, block_df: pd.DataF
         "  Time dimension: 2160 = 744 December + 744 January + 672 February.",
         "",
         "Counterfactual design:",
-        "  Training period: December 2024 and January 2025 pre-policy baseline.",
+        f"  Training period: {TRAINING_PERIOD}.",
+        f"  Policy start: {POLICY_START}.",
         "  Prediction period: February 2025.",
-        "  February counterfactual uses the learned regularized February temporal factors.",
+        "  February temporal factors are forecast using pre-policy observations only.",
         "",
         "Rank comparison:",
         comparison.to_string(index=False),
@@ -1309,6 +1399,7 @@ def run_rank(
         alpha_spatial=args.alpha_spatial,
         alpha_temporal=args.alpha_temporal,
         seed=args.seed,
+        forecast_method=args.forecast_method,
     )
     predicted_total = factor_total(
         model.pickup, model.dropoff, model.time_factor[FEBRUARY_TIME], train.value_scale
@@ -1326,6 +1417,7 @@ def run_rank(
         "gamma value": args.gamma,
         "Spatial regularization enabled": bool(args.enable_spatial_regularization),
         "Temporal regularization enabled": bool(args.enable_temporal_regularization),
+        "Forecast method": args.forecast_method,
         "Temporal lag order (d)": args.temporal_lag_order,
         "Differencing lag (m)": args.differencing_lag,
         "alpha_rec": args.alpha_rec,
@@ -1391,6 +1483,26 @@ def main() -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
 
     parquet_paths = resolve_parquet_paths(args.data_dir)
+    run_configuration = {
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "command_line": [sys.executable, *sys.argv],
+        "arguments": vars(args),
+        "policy_start": POLICY_START,
+        "training_period": TRAINING_PERIOD,
+        "prediction_period": PREDICTION_PERIOD,
+        "input_files": {
+            month: {"path": path, "bytes": path.stat().st_size}
+            for month, path in parquet_paths.items()
+        },
+        "python": sys.version,
+        "platform": platform.platform(),
+        "numpy": np.__version__,
+        "pandas": pd.__version__,
+        "matplotlib": matplotlib.__version__,
+    }
+    (output_dir / "run_configuration.json").write_text(
+        json.dumps(run_configuration, indent=2, default=str) + "\n", encoding="utf-8"
+    )
     data_load_start = time.perf_counter()
     raw_months = {
         month: load_month_dataframe(parquet_paths[month])
@@ -1426,6 +1538,7 @@ def main() -> None:
                 "nonzero_entries": continuous_tensor.nnz,
                 "total_trips": continuous_tensor.total_trips,
                 "training_period": TRAINING_PERIOD,
+                "policy_start": str(POLICY_START),
                 "prediction_period": PREDICTION_PERIOD,
                 "training_time_index_min": int(train.time_index.min()),
                 "training_time_index_max": int(train.time_index.max()),
@@ -1439,6 +1552,17 @@ def main() -> None:
     rank = args.rank
     model, row, block_rows = run_rank(rank, train, february, args)
     export_start = time.perf_counter()
+    np.savez_compressed(
+        output_dir / f"trained_factors_rank{rank}.npz",
+        pickup_factor=model.pickup,
+        dropoff_factor=model.dropoff,
+        time_factor=model.time_factor,
+        rank=rank,
+        iterations=args.iterations,
+        policy_start_index=POLICY_START_INDEX,
+        tensor_shape=np.asarray(TENSOR_SHAPE, dtype=np.int64),
+        value_scale=train.value_scale,
+    )
     pd.DataFrame(model.outer_history).to_csv(
         output_dir / f"outer_loop_trace_rank{rank}.csv", index=False
     )

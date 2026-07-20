@@ -1,0 +1,13 @@
+check,value,passed
+seasonal excludes post-policy training,False,True
+seasonal has 11 placebo months,11,True
+tensor uses stable forecast,hour-of-week,True
+tensor training ends pre-policy,"December 1, 2024 through January 4, 2025 (pre-policy only)",True
+tuned regularized forecast is finite,3365253.25,True
+tuned regularized weights are recorded,"0.0001, 0.0001",True
+AIII excludes post-policy distributions,True,True
+AIII conserves mass,4.656612873077393e-10,True
+20-zone groups do not mix CRZ status,False,True
+NTC has no negative predictions,0,True
+Poisson has no negative rates,0,True
+observed totals agree across models,0.0,True

@@ -36,6 +36,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--iterations", type=int, default=200)
     parser.add_argument("--lambda-reg", type=float, default=1e-4)
     parser.add_argument("--seed", type=int, default=123)
+    parser.add_argument(
+        "--forecast-method", choices=("hour-of-week", "var"), default="hour-of-week"
+    )
     return parser.parse_args()
 
 
@@ -43,7 +46,8 @@ def run_one_rank(args: argparse.Namespace, rank: int) -> Path:
     script_path = Path(__file__).resolve().with_name(
         "nyc_congestion_pricing_continuous_time_tensor_completion.py"
     )
-    output_dir = args.output_root / f"continuous_time_rank{rank}_only"
+    method = args.forecast_method.replace("-", "_")
+    output_dir = args.output_root / f"audited_prepolicy_rank{rank}_{method}"
     command = [
         sys.executable,
         str(script_path),
@@ -55,6 +59,8 @@ def run_one_rank(args: argparse.Namespace, rank: int) -> Path:
         str(args.lambda_reg),
         "--seed",
         str(args.seed),
+        "--forecast-method",
+        args.forecast_method,
         "--output-dir",
         str(output_dir),
     ]
@@ -65,8 +71,9 @@ def run_one_rank(args: argparse.Namespace, rank: int) -> Path:
 
 
 def write_comparison(output_dirs: dict[int, Path], args: argparse.Namespace) -> None:
-    comparison_dir = args.output_root / "continuous_time_final_comparison"
-    figure_dir = args.figure_root / "continuous_time_final_comparison"
+    method = args.forecast_method.replace("-", "_")
+    comparison_dir = args.output_root / f"audited_final_comparison_{method}"
+    figure_dir = args.figure_root / f"audited_final_comparison_{method}"
     comparison_dir.mkdir(parents=True, exist_ok=True)
     figure_dir.mkdir(parents=True, exist_ok=True)
 
@@ -74,7 +81,7 @@ def write_comparison(output_dirs: dict[int, Path], args: argparse.Namespace) -> 
     for rank in RANKS:
         result = pd.read_csv(output_dirs[rank] / f"final_result_rank{rank}.csv")
         rows.append(result.iloc[0].to_dict())
-        rank_figure_dir = args.figure_root / f"continuous_time_rank{rank}_only"
+        rank_figure_dir = args.figure_root / f"audited_prepolicy_rank{rank}_{method}"
         rank_figure_dir.mkdir(parents=True, exist_ok=True)
         for filename in (
             f"outer_loop_loss_rank{rank}.png",

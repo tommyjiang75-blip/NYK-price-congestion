@@ -52,7 +52,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--aggregated-dir",
         type=Path,
-        default=REPO_DIR / "sparsity_aggregation" / "outputs" / "aggregated_20zone_tensor",
+        default=REPO_DIR / "sparsity_aggregation" / "outputs" / "audited_aggregated_20zone_tensor",
     )
     parser.add_argument(
         "--output-dir",
@@ -60,7 +60,15 @@ def parse_args() -> argparse.Namespace:
         default=REPO_DIR
         / "sparsity_aggregation"
         / "outputs"
-        / "20zone_poisson_tensor_completion",
+        / "audited_20zone_poisson_tensor_completion",
+    )
+    parser.add_argument(
+        "--ntc-dir",
+        type=Path,
+        default=REPO_DIR
+        / "sparsity_aggregation"
+        / "outputs"
+        / "audited_20zone_nonnegative_tensor_completion",
     )
     return parser.parse_args()
 
@@ -102,8 +110,8 @@ def same_hour_of_week_forecast(X_train: np.ndarray) -> np.ndarray:
     X[ct.TRAINING_TIME] = X_train
     timestamps = pd.date_range(ct.TENSOR_START, periods=ct.N_TIME, freq="h")
     train_codes = (
-        timestamps[: ct.FEBRUARY_START_INDEX].dayofweek.to_numpy() * 24
-        + timestamps[: ct.FEBRUARY_START_INDEX].hour.to_numpy()
+        timestamps[: ct.POLICY_START_INDEX].dayofweek.to_numpy() * 24
+        + timestamps[: ct.POLICY_START_INDEX].hour.to_numpy()
     )
     global_mean = np.maximum(X_train.mean(axis=0), EPS)
     for t in ct.FEBRUARY_TIME:
@@ -202,18 +210,7 @@ def method_row_from_standard(path: Path) -> dict:
             "minimum predicted value/rate": 0.0005239843740127981,
             "interpretation": "Squared-error CP baseline on the aggregated 20-zone tensor.",
         }
-    return {
-        "method": "standard 20-zone tensor completion",
-        "predicted February": 3273264.707031,
-        "observed February": 3577512.0,
-        "difference": -304247.292969,
-        "percent difference": -8.504438,
-        "objective type": "squared error",
-        "final objective": 51.718784,
-        "negative predicted entries": 0,
-        "minimum predicted value/rate": 0.000524,
-        "interpretation": "Squared-error CP baseline on the aggregated 20-zone tensor.",
-    }
+    raise FileNotFoundError(f"Missing audited standard result: {path}")
 
 
 def method_row_from_ntc(path: Path) -> dict:
@@ -231,18 +228,7 @@ def method_row_from_ntc(path: Path) -> dict:
             "minimum predicted value/rate": float(row["minimum_predicted_value"]),
             "interpretation": "Explicitly non-negative squared-error CP model.",
         }
-    return {
-        "method": "non-negative 20-zone tensor completion",
-        "predicted February": 3273264.353256,
-        "observed February": 3577512.0,
-        "difference": -304247.646744,
-        "percent difference": -8.504448,
-        "objective type": "squared error with non-negative factors",
-        "final objective": 51.718796,
-        "negative predicted entries": 0,
-        "minimum predicted value/rate": 0.000524,
-        "interpretation": "Explicitly non-negative squared-error CP model.",
-    }
+    raise FileNotFoundError(f"Missing audited non-negative result: {path}")
 
 
 def main() -> None:
@@ -307,18 +293,10 @@ def main() -> None:
     plot_loss(history, output_dir)
 
     standard_path = (
-        REPO_DIR
-        / "sparsity_aggregation"
-        / "outputs"
-        / "aggregated_20zone_tensor"
-        / "aggregated_20zone_final_result.csv"
+        args.aggregated_dir.expanduser().resolve() / "aggregated_20zone_final_result.csv"
     )
     ntc_path = (
-        REPO_DIR
-        / "sparsity_aggregation"
-        / "outputs"
-        / "20zone_nonnegative_tensor_completion"
-        / "ntc_20zone_counterfactual_summary.csv"
+        args.ntc_dir.expanduser().resolve() / "ntc_20zone_counterfactual_summary.csv"
     )
     comparison = pd.DataFrame(
         [

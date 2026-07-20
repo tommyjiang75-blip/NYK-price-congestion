@@ -42,7 +42,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--aggregated-dir",
         type=Path,
-        default=REPO_DIR / "sparsity_aggregation" / "outputs" / "aggregated_20zone_tensor",
+        default=REPO_DIR / "sparsity_aggregation" / "outputs" / "audited_aggregated_20zone_tensor",
     )
     parser.add_argument(
         "--output-dir",
@@ -50,7 +50,7 @@ def parse_args() -> argparse.Namespace:
         default=REPO_DIR
         / "sparsity_aggregation"
         / "outputs"
-        / "20zone_nonnegative_tensor_completion",
+        / "audited_20zone_nonnegative_tensor_completion",
     )
     return parser.parse_args()
 
@@ -227,25 +227,10 @@ def plot_loss(model: agg.AggregatedModel, output_dir: Path) -> None:
     plt.close(fig)
 
 
-def standard_comparison_row(output_dir: Path, ntc_prediction: np.ndarray) -> dict:
-    standard_path = (
-        REPO_DIR
-        / "sparsity_aggregation"
-        / "outputs"
-        / "aggregated_20zone_tensor"
-        / "aggregated_20zone_final_result.csv"
-    )
+def standard_comparison_row(aggregated_dir: Path, ntc_prediction: np.ndarray) -> dict:
+    standard_path = aggregated_dir / "aggregated_20zone_final_result.csv"
     if not standard_path.exists():
-        return {
-            "method": "standard 20-zone tensor completion",
-            "predicted February": 3273264.7070,
-            "observed February": 3577512.0,
-            "difference": -304247.2930,
-            "percent difference": -8.5044,
-            "final objective": 51.7188,
-            "number of negative predicted entries": 0,
-            "minimum predicted value": 0.0,
-        }
+        raise FileNotFoundError(f"Missing audited standard result: {standard_path}")
     standard = pd.read_csv(standard_path).iloc[0]
     # The previous 20-zone implementation used positive initialization and
     # multiplicative updates, so predictions are non-negative by construction.
@@ -312,7 +297,7 @@ def main() -> None:
 
     comparison = pd.DataFrame(
         [
-            standard_comparison_row(output_dir, prediction),
+            standard_comparison_row(args.aggregated_dir.expanduser().resolve(), prediction),
             {
                 "method": "non-negative 20-zone tensor completion",
                 "predicted February": predicted,

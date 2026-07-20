@@ -1,0 +1,4 @@
+month,tensor_shape,time_index_min,time_index_max,hours_in_month,nonzero_entries,total_trips,active_pickup_zones,active_dropoff_zones,active_time_steps,raw_rows,valid_rows,dropped_rows
+2024-12,"(265, 265, 2160)",0,743,744,1274325,3668337.0,258,260,744,3668371,3668337,34
+2025-01,"(265, 265, 2160)",744,1487,744,1246393,3475204.0,261,260,744,3475226,3475204,22
+2025-02,"(265, 265, 2160)",1488,2159,672,1287813,3577512.0,257,260,672,3577543,3577512,31

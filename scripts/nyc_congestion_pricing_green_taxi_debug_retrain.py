@@ -2,10 +2,10 @@
 """
 Debug retrain for the green taxi rank-12 continuous-time tensor completion model.
 
-The model is trained from scratch on December 2024 and January 2025 only. Because
-February entries are held out, the February time-factor rows are not directly
-observed by tensor completion. This debug run fills those February rows using a
-seasonal same-hour-of-week average from the trained Dec-Jan temporal factors,
+The model is trained from scratch on observations before January 5, 2025. Because
+later entries are held out, their time-factor rows are not directly observed by
+tensor completion. This debug run fills those rows using a seasonal
+same-hour-of-week average from the pre-policy temporal factors,
 then reports dense February prediction diagnostics.
 """
 
@@ -225,11 +225,11 @@ def fit_observed_only_cp(
 def parse_args() -> argparse.Namespace:
     repo_dir = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description="Debug and retrain green taxi rank-12 baseline.")
-    parser.add_argument("--data-dir", type=Path, default=Path.home() / "Downloads")
+    parser.add_argument("--data-dir", type=Path, default=repo_dir / "data" / "raw")
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=repo_dir / "outputs" / "green_taxi_rank12_baseline_debug_retrained",
+        default=repo_dir / "outputs" / "audited_green_taxi_rank12_debug_retrained",
     )
     parser.add_argument("--rank", type=int, default=12)
     parser.add_argument("--iterations", type=int, default=200)
@@ -241,19 +241,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def same_hour_of_week_forecast(C: np.ndarray) -> np.ndarray:
-    forecast = C.astype(np.float64).copy()
-    timestamps = pd.date_range(ct.TENSOR_START, periods=ct.N_TIME, freq="h")
-    train_timestamps = timestamps[: ct.FEBRUARY_START_INDEX]
-    train_codes = train_timestamps.dayofweek.to_numpy() * 24 + train_timestamps.hour.to_numpy()
-    global_mean = np.maximum(forecast[: ct.FEBRUARY_START_INDEX].mean(axis=0), 1e-8)
-    for t in ct.FEBRUARY_TIME:
-        code = timestamps[t].dayofweek * 24 + timestamps[t].hour
-        matches = np.flatnonzero(train_codes == code)
-        if matches.size:
-            forecast[t] = np.maximum(forecast[matches].mean(axis=0), 1e-8)
-        else:
-            forecast[t] = global_mean
-    return forecast.astype(C.dtype, copy=False)
+    return ct.forecast_hour_of_week_factor(C, ct.POLICY_START_INDEX, ct.N_TIME)
 
 
 def plot_loss(model: ct.CPModel, output_dir: Path) -> None:
@@ -311,15 +299,15 @@ def fallback_aggregate_disaggregation_stats(
     total_entries = entries_per_hour * len(ct.FEBRUARY_TIME)
     timestamps = pd.date_range(ct.TENSOR_START, periods=ct.N_TIME, freq="h")
     train_codes = (
-        timestamps[: ct.FEBRUARY_START_INDEX].dayofweek.to_numpy() * 24
-        + timestamps[: ct.FEBRUARY_START_INDEX].hour.to_numpy()
+        timestamps[: ct.POLICY_START_INDEX].dayofweek.to_numpy() * 24
+        + timestamps[: ct.POLICY_START_INDEX].hour.to_numpy()
     )
     feb_codes = (
         timestamps[ct.FEBRUARY_TIME].dayofweek.to_numpy() * 24
         + timestamps[ct.FEBRUARY_TIME].hour.to_numpy()
     )
 
-    hourly_train_totals = np.zeros(ct.FEBRUARY_START_INDEX, dtype=np.float64)
+    hourly_train_totals = np.zeros(ct.POLICY_START_INDEX, dtype=np.float64)
     np.add.at(hourly_train_totals, train_sparse.time_index, train_sparse.values)
     od_index = train_sparse.pickup * ct.N_ZONES + train_sparse.dropoff
     how_by_observation = train_codes[train_sparse.time_index]
@@ -374,7 +362,10 @@ def main() -> None:
         for month in ["2024-12", "2025-01", "2025-02"]
     }
     continuous = ct.concatenate_sparse([tensors[m] for m in ["2024-12", "2025-01", "2025-02"]])
-    train_sparse = ct.concatenate_sparse([tensors["2024-12"], tensors["2025-01"]])
+    train_sparse = ct.subset_sparse_time(
+        ct.concatenate_sparse([tensors["2024-12"], tensors["2025-01"]]),
+        ct.TRAINING_TIME,
+    )
     train = ct.build_training_tensor(train_sparse)
     february = tensors["2025-02"]
 

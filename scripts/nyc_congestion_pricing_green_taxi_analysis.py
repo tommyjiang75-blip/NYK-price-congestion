@@ -57,36 +57,36 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Run green taxi tensor completion and compare against yellow taxi outputs."
     )
-    parser.add_argument("--data-dir", type=Path, default=Path.home() / "Downloads")
+    parser.add_argument("--data-dir", type=Path, default=repo_dir / "data" / "raw")
     parser.add_argument(
         "--tensor-output-dir",
         type=Path,
-        default=repo_dir / "outputs" / "green_taxi_continuous_time_tensor",
+        default=repo_dir / "outputs" / "audited_green_taxi_continuous_time_tensor",
     )
     parser.add_argument(
         "--baseline-output-dir",
         type=Path,
-        default=repo_dir / "outputs" / "green_taxi_rank12_baseline",
+        default=repo_dir / "outputs" / "audited_green_taxi_rank12_baseline",
     )
     parser.add_argument(
         "--regularized-output-dir",
         type=Path,
-        default=repo_dir / "outputs" / "green_taxi_rank12_spatial_temporal_reweighted",
+        default=repo_dir / "outputs" / "audited_green_taxi_rank12_regularized",
     )
     parser.add_argument(
         "--comparison-output-dir",
         type=Path,
-        default=repo_dir / "outputs" / "yellow_vs_green_comparison",
+        default=repo_dir / "outputs" / "audited_yellow_vs_green_comparison",
     )
     parser.add_argument(
         "--yellow-baseline-dir",
         type=Path,
-        default=repo_dir / "outputs" / "continuous_time_rank12_only",
+        default=repo_dir / "outputs" / "audited_prepolicy_rank12_hour_of_week",
     )
     parser.add_argument(
         "--yellow-regularized-dir",
         type=Path,
-        default=repo_dir / "outputs" / "continuous_time_rank12_spatial_temporal_reweighted",
+        default=repo_dir / "outputs" / "audited_prepolicy_rank12_regularized_tuned",
     )
     parser.add_argument("--rank", type=int, default=12)
     parser.add_argument("--iterations", type=int, default=200)
@@ -95,9 +95,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--temporal-lag-order", type=int, default=3)
     parser.add_argument("--differencing-lag", type=int, default=24)
     parser.add_argument("--temporal-ridge", type=float, default=1e-3)
+    parser.add_argument(
+        "--forecast-method", choices=("hour-of-week", "var"), default="hour-of-week"
+    )
     parser.add_argument("--alpha-rec", type=float, default=1.0)
-    parser.add_argument("--alpha-spatial", type=float, default=1.0)
-    parser.add_argument("--alpha-temporal", type=float, default=1.0)
+    parser.add_argument("--alpha-spatial", type=float, default=1e-4)
+    parser.add_argument("--alpha-temporal", type=float, default=1e-4)
     parser.add_argument("--seed", type=int, default=456)
     return parser.parse_args()
 
@@ -343,17 +346,7 @@ def run_green_model(
         alpha_spatial=args.alpha_spatial,
         alpha_temporal=args.alpha_temporal,
         seed=args.seed + (1000 if spatial or temporal else 0),
-    )
-    # The tensor completion model is trained only on Dec-Jan observed entries.
-    # Forecast the learned Dec-Jan time factors into February before computing
-    # the counterfactual so unobserved February slices are not treated as zero.
-    model.time_factor = ct.forecast_temporal_factor(
-        model.time_factor,
-        args.temporal_lag_order,
-        args.differencing_lag,
-        ct.FEBRUARY_START_INDEX,
-        ct.N_TIME,
-        args.temporal_ridge,
+        forecast_method=args.forecast_method,
     )
     outer = pd.DataFrame(model.outer_history)
     inner = pd.DataFrame(model.inner_history)

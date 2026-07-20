@@ -1,0 +1,71 @@
+{
+  "generated_at_utc": "2026-07-20T18:27:54.153381+00:00",
+  "command_line": [
+    "/home/chonghej/miniconda3/bin/python",
+    "scripts/nyc_congestion_pricing_continuous_time_tensor_completion.py",
+    "--data-dir",
+    "data/raw",
+    "--rank",
+    "12",
+    "--iterations",
+    "200",
+    "--forecast-method",
+    "hour-of-week",
+    "--enable-spatial-regularization",
+    "--enable-temporal-regularization",
+    "--temporal-lag-order",
+    "3",
+    "--differencing-lag",
+    "24",
+    "--temporal-ridge",
+    "1.0",
+    "--alpha-rec",
+    "1.0",
+    "--alpha-spatial",
+    "1e-4",
+    "--alpha-temporal",
+    "1e-4",
+    "--output-dir",
+    "outputs/audited_prepolicy_rank12_regularized_tuned"
+  ],
+  "arguments": {
+    "data_dir": "data/raw",
+    "output_dir": "outputs/audited_prepolicy_rank12_regularized_tuned",
+    "rank": 12,
+    "iterations": 200,
+    "lambda_reg": 0.0,
+    "gamma": 0.0,
+    "enable_spatial_regularization": true,
+    "enable_temporal_regularization": true,
+    "temporal_lag_order": 3,
+    "differencing_lag": 24,
+    "temporal_ridge": 1.0,
+    "forecast_method": "hour-of-week",
+    "alpha_rec": 1.0,
+    "alpha_spatial": 0.0001,
+    "alpha_temporal": 0.0001,
+    "seed": 123
+  },
+  "policy_start": "2025-01-05 00:00:00",
+  "training_period": "December 1, 2024 through January 4, 2025 (pre-policy only)",
+  "prediction_period": "February 2025",
+  "input_files": {
+    "2024-12": {
+      "path": "/scratch/chonghej/tommy/code/data/raw/yellow_tripdata_2024-12.parquet",
+      "bytes": 61524085
+    },
+    "2025-01": {
+      "path": "/scratch/chonghej/tommy/code/data/raw/yellow_tripdata_2025-01.parquet",
+      "bytes": 59158238
+    },
+    "2025-02": {
+      "path": "/scratch/chonghej/tommy/code/data/raw/yellow_tripdata_2025-02.parquet",
+      "bytes": 60343086
+    }
+  },
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:13:31) [GCC 14.3.0]",
+  "platform": "Linux-6.8.0-79-generic-x86_64-with-glibc2.39",
+  "numpy": "2.3.4",
+  "pandas": "3.0.2",
+  "matplotlib": "3.10.8"
+}

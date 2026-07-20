@@ -67,7 +67,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=script_dir.parent / "outputs" / "continuous_time_rank12_coarse_to_fine_AIII",
+        default=script_dir.parent / "outputs" / "audited_prepolicy_aiii_rank12",
     )
     parser.add_argument("--coarse-unit", choices=["day", "week"], default="day")
     parser.add_argument("--rank", type=int, default=12)
@@ -76,9 +76,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--temporal-lag-order", type=int, default=3)
     parser.add_argument("--differencing-lag", type=int, default=24)
     parser.add_argument("--temporal-ridge", type=float, default=1.0)
+    parser.add_argument(
+        "--forecast-method", choices=("hour-of-week", "var"), default="hour-of-week"
+    )
     parser.add_argument("--alpha-rec", type=float, default=1.0)
-    parser.add_argument("--alpha-spatial", type=float, default=1.0)
-    parser.add_argument("--alpha-temporal", type=float, default=1.0)
+    parser.add_argument("--alpha-spatial", type=float, default=1e-4)
+    parser.add_argument("--alpha-temporal", type=float, default=1e-4)
     parser.add_argument("--smoothing-lambda", type=float, default=10.0)
     parser.add_argument("--min-od-count", type=float, default=20.0)
     parser.add_argument("--min-pickup-count", type=float, default=100.0)
@@ -103,7 +106,7 @@ def build_coarse_period_mapping(coarse_unit: str) -> tuple[pd.DataFrame, pd.Data
             "hour_in_coarse": hour_in_coarse,
         }
     )
-    hourly["is_training_hour"] = hourly["timestamp"] < FEBRUARY_START
+    hourly["is_training_hour"] = hourly["timestamp"] < base.POLICY_START
     hourly["is_february_hour"] = (
         (hourly["timestamp"] >= FEBRUARY_START) & (hourly["timestamp"] < FEBRUARY_END)
     )
@@ -556,7 +559,10 @@ def main() -> None:
         for month in ["2024-12", "2025-01", "2025-02"]
     }
     continuous = base.concatenate_sparse([tensors[m] for m in ["2024-12", "2025-01", "2025-02"]])
-    train_sparse = base.concatenate_sparse([tensors[m] for m in ["2024-12", "2025-01"]])
+    train_sparse = base.subset_sparse_time(
+        base.concatenate_sparse([tensors[m] for m in ["2024-12", "2025-01"]]),
+        base.TRAINING_TIME,
+    )
     february = tensors["2025-02"]
 
     hourly_map, periods = build_coarse_period_mapping(args.coarse_unit)
@@ -632,6 +638,7 @@ def main() -> None:
         alpha_spatial=args.alpha_spatial,
         alpha_temporal=args.alpha_temporal,
         seed=args.seed,
+        forecast_method=args.forecast_method,
     )
     np.savez_compressed(
         output_dir / "fine_trained_factors.npz",
@@ -749,6 +756,7 @@ def main() -> None:
         "fine_final_factors_saved": True,
         "spatial_regularization_enabled": True,
         "temporal_regularization_enabled": True,
+        "fine_forecast_method": args.forecast_method,
         "scaled_losses_recorded": all(
             col in fine_loss.columns
             for col in [

@@ -3,7 +3,12 @@ __pycache__/
 _tmp_tensor_completion_smoke/
 outputs/_tmp*/
 outputs/**/*.npz
+**/outputs/**/*.npz
+outputs/audited_rejected*/
+outputs/audited_sensitivity_var*/
 *.pyc
 *.pyo
 *.parquet
+data/raw/
+logs/
 .DS_Store

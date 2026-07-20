@@ -3,7 +3,7 @@
 Fast dense debug rerun for unconstrained standard CP vs projected non-negative CP.
 
 Uses the existing 20-zone aggregated tensor and trains on the full dense
-Dec-Jan 20 x 20 x 1488 training tensor, so zero OD-hour cells are part of the
+pre-policy 20 x 20 x 840 training tensor, so zero OD-hour cells are part of the
 objective in this diagnostic rerun.
 """
 
@@ -81,10 +81,10 @@ def same_hour_forecast(X: np.ndarray, constrained: bool) -> np.ndarray:
     forecast = X.copy()
     timestamps = pd.date_range(ct.TENSOR_START, periods=ct.N_TIME, freq="h")
     train_codes = (
-        timestamps[: ct.FEBRUARY_START_INDEX].dayofweek.to_numpy() * 24
-        + timestamps[: ct.FEBRUARY_START_INDEX].hour.to_numpy()
+        timestamps[: ct.POLICY_START_INDEX].dayofweek.to_numpy() * 24
+        + timestamps[: ct.POLICY_START_INDEX].hour.to_numpy()
     )
-    global_mean = forecast[: ct.FEBRUARY_START_INDEX].mean(axis=0)
+    global_mean = forecast[: ct.POLICY_START_INDEX].mean(axis=0)
     for t in ct.FEBRUARY_TIME:
         code = timestamps[t].dayofweek * 24 + timestamps[t].hour
         matches = np.flatnonzero(train_codes == code)
