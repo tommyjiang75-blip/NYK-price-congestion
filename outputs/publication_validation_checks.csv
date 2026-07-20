@@ -1,0 +1,78 @@
+check,value,passed
+audited_rolling_evaluation_20zone: nonempty,473,True
+audited_rolling_evaluation_20zone: no target leakage flags,0,True
+audited_rolling_evaluation_20zone: finite metrics,True,True
+audited_rolling_evaluation_20zone: nonnegative totals,True,True
+audited_rolling_evaluation_20zone: policy-matched geometry,True,True
+audited_rolling_evaluation_20zone: exact holdout targets,"['2024-02', '2024-03', '2024-04', '2024-05', '2024-06', '2024-07', '2024-08', '2024-09', '2024-10', '2024-11', '2024-12']",True
+20-zone cp_r12_s0.1_t1_w365: 11 folds x 5 seeds,55,True
+20-zone hiercal365_cp_r12_s0.1_t1_w365: 11 folds x 5 seeds,55,True
+20-zone cp_r12_s0_t0_w365: 11 folds x 5 seeds,55,True
+20-zone hiercal365_cp_r12_s0_t0_w365: 11 folds x 5 seeds,55,True
+20-zone cp_r12_s0.1_t0_w365: 11 folds x 5 seeds,55,True
+20-zone hiercal365_cp_r12_s0.1_t0_w365: 11 folds x 5 seeds,55,True
+20-zone cp_r12_s0_t1_w365: 11 folds x 5 seeds,55,True
+20-zone hiercal365_cp_r12_s0_t1_w365: 11 folds x 5 seeds,55,True
+audited_share_tensor_evaluation_20zone: nonempty,220,True
+audited_share_tensor_evaluation_20zone: no target leakage flags,0,True
+audited_share_tensor_evaluation_20zone: finite metrics,True,True
+audited_share_tensor_evaluation_20zone: nonnegative totals,True,True
+audited_share_tensor_evaluation_20zone: policy-matched geometry,True,True
+audited_share_tensor_evaluation_20zone: exact holdout targets,"['2024-02', '2024-03', '2024-04', '2024-05', '2024-06', '2024-07', '2024-08', '2024-09', '2024-10', '2024-11', '2024-12']",True
+share sharecal365_cp_r12_s0.1_t1_w365: 11 folds x 5 seeds,55,True
+share sharecal365_cp_r12_s0_t0_w365: 11 folds x 5 seeds,55,True
+share sharecal365_cp_r12_s0.1_t0_w365: 11 folds x 5 seeds,55,True
+share sharecal365_cp_r12_s0_t1_w365: 11 folds x 5 seeds,55,True
+audited_graph_calendar_evaluation_20zone: nonempty,33,True
+audited_graph_calendar_evaluation_20zone: no target leakage flags,0,True
+audited_graph_calendar_evaluation_20zone: finite metrics,True,True
+audited_graph_calendar_evaluation_20zone: nonnegative totals,True,True
+audited_graph_calendar_evaluation_20zone: policy-matched geometry,True,True
+audited_graph_calendar_evaluation_20zone: exact holdout targets,"['2024-02', '2024-03', '2024-04', '2024-05', '2024-06', '2024-07', '2024-08', '2024-09', '2024-10', '2024-11', '2024-12']",True
+audited_graph_calendar_evaluation_20zone graph_calendar_s1_w365: 11 folds,11,True
+audited_graph_calendar_evaluation_20zone graph_calendar_s0.1_w365: 11 folds,11,True
+audited_graph_calendar_evaluation_20zone graph_calendar_s0_w365: 11 folds,11,True
+audited_graph_calendar_selection: holdout unused,False,True
+audited_weather_graph_calendar_evaluation_20zone: nonempty,33,True
+audited_weather_graph_calendar_evaluation_20zone: no target leakage flags,0,True
+audited_weather_graph_calendar_evaluation_20zone: finite metrics,True,True
+audited_weather_graph_calendar_evaluation_20zone: nonnegative totals,True,True
+audited_weather_graph_calendar_evaluation_20zone: policy-matched geometry,True,True
+audited_weather_graph_calendar_evaluation_20zone: exact holdout targets,"['2024-02', '2024-03', '2024-04', '2024-05', '2024-06', '2024-07', '2024-08', '2024-09', '2024-10', '2024-11', '2024-12']",True
+audited_weather_graph_calendar_evaluation_20zone weather_graph_calendar_s1_w365: 11 folds,11,True
+audited_weather_graph_calendar_evaluation_20zone weather_graph_calendar_s0.1_w365: 11 folds,11,True
+audited_weather_graph_calendar_evaluation_20zone weather_graph_calendar_s0_w365: 11 folds,11,True
+audited_weather_graph_calendar_selection: holdout unused,False,True
+audited_seasonal_graph_evaluation_20zone: nonempty,55,True
+audited_seasonal_graph_evaluation_20zone: no target leakage flags,0,True
+audited_seasonal_graph_evaluation_20zone: finite metrics,True,True
+audited_seasonal_graph_evaluation_20zone: nonnegative totals,True,True
+audited_seasonal_graph_evaluation_20zone: policy-matched geometry,True,True
+audited_seasonal_graph_evaluation_20zone: exact holdout targets,"['2024-02', '2024-03', '2024-04', '2024-05', '2024-06', '2024-07', '2024-08', '2024-09', '2024-10', '2024-11', '2024-12']",True
+audited_seasonal_graph_evaluation_20zone seasonal_graph_s1_q0.1_w365: 11 folds,11,True
+audited_seasonal_graph_evaluation_20zone seasonal_graph_s0.1_q0.3_w365: 11 folds,11,True
+audited_seasonal_graph_evaluation_20zone seasonal_graph_s0_q1_w365: 11 folds,11,True
+audited_seasonal_graph_evaluation_20zone seasonal_graph_s1_q0_w365: 11 folds,11,True
+audited_seasonal_graph_evaluation_20zone seasonal_graph_s0.1_q0_w365: 11 folds,11,True
+audited_seasonal_graph_selection: holdout unused,False,True
+graph alpha zero matches calendar ridge,True,True
+"CP tuning has 4,400 frozen-search fits",4400,True
+seasonal--graph convex loss bound verified,True,True
+policy observed totals agree,[3577512.0],True
+principal policy intervals cover observed,True,True
+model property: nonnegative_factors_all_seeds,True,True
+model property: kruskal_sufficient_condition_all_seeds,True,True
+model property: share_cp_daily_mass_matches_calendar,True,True
+geographic Moran diagnostics complete,"[{'margin': 'pickup', 'permutations': 999, 'undirected_edges': 651, 'moran_i': 0.4633017549040189, 'permutation_p_two_sided': 0.001, 'null_mean': -0.0047329552884291, 'null_sd': 0.0387056425621363}, {'margin': 'dropoff', 'permutations': 999, 'undirected_edges': 651, 'moran_i': 0.5139835076579887, 'permutation_p_two_sided': 0.001, 'null_mean': -0.0043730444928927, 'null_sd': 0.0382341268952704}]",True
+audited_rolling_evaluation_265zone: nonempty,165,True
+audited_rolling_evaluation_265zone: no target leakage flags,0,True
+audited_rolling_evaluation_265zone: finite metrics,True,True
+audited_rolling_evaluation_265zone: nonnegative totals,True,True
+audited_rolling_evaluation_265zone: policy-matched geometry,True,True
+audited_rolling_evaluation_265zone: exact holdout targets,"['2024-02', '2024-03', '2024-04', '2024-05', '2024-06', '2024-07', '2024-08', '2024-09', '2024-10', '2024-11', '2024-12']",True
+265-zone cp_r12_s0.1_t1_w365: 11 folds x 3 seeds,33,True
+265-zone hiercal365_cp_r12_s0.1_t1_w365: 11 folds x 3 seeds,33,True
+265-zone cp_r12_s0_t0_w365: 11 folds x 3 seeds,33,True
+265-zone hiercal365_cp_r12_s0_t0_w365: 11 folds x 3 seeds,33,True
+20/265-zone robustness summary complete and finite,"[(20, 'cp_r12_s0.1_t1_w365'), (20, 'cp_r12_s0_t0_w365'), (265, 'cp_r12_s0.1_t1_w365'), (265, 'cp_r12_s0_t0_w365')]",True
+20/265-zone robustness audit complete,True,True

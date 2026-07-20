@@ -1,0 +1,24 @@
+{
+  "generated_at_utc": "2026-07-20T22:54:36.922074+00:00",
+  "data_cache": "/scratch/chonghej/tommy/code/data/processed/daily_od_20zone_2021_2025.parquet",
+  "data_min_date": "2021-01-01",
+  "data_max_date": "2025-02-28",
+  "target_months": [
+    "2023-02",
+    "2023-03",
+    "2023-04",
+    "2023-05",
+    "2023-06",
+    "2023-07",
+    "2023-08",
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2023-12"
+  ],
+  "selected_specs_input": null,
+  "fits": 341,
+  "leakage_flags": 0,
+  "convex_ensemble": true,
+  "selection_endpoint": "mean daily WAPE; OD WAPE tie breaker"
+}

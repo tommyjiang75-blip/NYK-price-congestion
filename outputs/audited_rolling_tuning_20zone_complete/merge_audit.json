@@ -1,0 +1,31 @@
+{
+  "merged_at_utc": "2026-07-20T22:34:01.208512+00:00",
+  "inputs": {
+    "/scratch/chonghej/tommy/code/outputs/audited_rolling_tuning_20zone/fold_results.csv": 812,
+    "/scratch/chonghej/tommy/code/outputs/audited_rolling_tuning_20zone_part2/fold_results.csv": 816,
+    "/scratch/chonghej/tommy/code/outputs/audited_rolling_tuning_20zone_part3/fold_results.csv": 816,
+    "/scratch/chonghej/tommy/code/outputs/audited_rolling_tuning_20zone_part4/fold_results.csv": 816,
+    "/scratch/chonghej/tommy/code/outputs/audited_rolling_tuning_20zone_part5/fold_results.csv": 816,
+    "/scratch/chonghej/tommy/code/outputs/audited_rolling_tuning_20zone_part6/fold_results.csv": 408,
+    "/scratch/chonghej/tommy/code/outputs/audited_rolling_tuning_baselines_20zone/fold_results.csv": 128
+  },
+  "input_rows": 4612,
+  "deduplicated_rows": 4528,
+  "duplicates_removed": 84,
+  "cp_fits": 4400,
+  "targets": 11,
+  "target_months": [
+    "2023-02",
+    "2023-03",
+    "2023-04",
+    "2023-05",
+    "2023-06",
+    "2023-07",
+    "2023-08",
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2023-12"
+  ],
+  "leakage_flags": 0
+}

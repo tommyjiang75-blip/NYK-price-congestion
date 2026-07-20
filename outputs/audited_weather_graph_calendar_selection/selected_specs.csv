@@ -1,0 +1,4 @@
+spec_label,model_spec,spatial_alpha,train_days,tuning_mean_daily_wape,tuning_mean_origin_wape,tuning_mean_destination_wape,tuning_mean_od_wape,selection_basis
+primary_daily_wape,weather_graph_calendar_s1_w365,1.0,365,0.0998096796659373,0.1309795908925138,0.1334064028571585,0.1676663357926322,lowest mean daily WAPE; OD WAPE and smaller alpha tie breakers
+balanced_pareto,weather_graph_calendar_s0.1_w365,0.1,365,0.102669563957669,0.1200432694196285,0.1152749222400266,0.1392627632764757,"nonzero alpha improving daily, origin, destination, and OD WAPE versus alpha=0; lowest OD WAPE"
+no_graph_ablation,weather_graph_calendar_s0_w365,0.0,365,0.1030718595784191,0.1202960414583267,0.1161379795455545,0.1401185910476076,alpha=0 reference

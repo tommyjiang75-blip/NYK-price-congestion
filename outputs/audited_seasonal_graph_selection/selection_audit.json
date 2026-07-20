@@ -1,0 +1,13 @@
+{
+  "generated_at_utc": "2026-07-20T22:55:45.941424+00:00",
+  "tuning_summary": "/scratch/chonghej/tommy/code/outputs/audited_seasonal_graph_tuning_20zone/configuration_summary.csv",
+  "holdout_results_used": false,
+  "selection_period": "2023-02 through 2023-12",
+  "selected_models": [
+    "seasonal_graph_s1_q0.1_w365",
+    "seasonal_graph_s0.1_q0.3_w365",
+    "seasonal_graph_s0_q1_w365",
+    "seasonal_graph_s1_q0_w365",
+    "seasonal_graph_s0.1_q0_w365"
+  ]
+}

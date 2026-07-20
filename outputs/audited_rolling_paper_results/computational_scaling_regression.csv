@@ -1,0 +1,2 @@
+intercept,rank_log_exponent,training_days_log_exponent,cells,interpretation
+-6.3300443665112684,0.9054678582633012,0.8401885645667483,16,empirical 20-zone runtime scaling; not an asymptotic complexity proof

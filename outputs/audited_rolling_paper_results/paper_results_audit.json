@@ -1,0 +1,18 @@
+{
+  "expected_folds": 11,
+  "expected_seeds": 5,
+  "tensor_specs": [
+    "cp_r12_s0.1_t1_w365",
+    "cp_r12_s0_t0_w365",
+    "cp_r12_s0.1_t0_w365",
+    "cp_r12_s0_t1_w365"
+  ],
+  "primary_spec": "cp_r12_s0.1_t1_w365",
+  "bootstrap_repetitions": 10000,
+  "paired_test": "exact fold-level sign-flip randomization test",
+  "weather_models_are_retrospective_conditional": true,
+  "seasonal_graph_convex_loss_bound_verified": true,
+  "all_evaluation_complete": true,
+  "empirical_rank_runtime_exponent": 0.9054678582633012,
+  "empirical_training_days_runtime_exponent": 0.8401885645667483
+}

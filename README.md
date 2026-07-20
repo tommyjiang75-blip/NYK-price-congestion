@@ -9,15 +9,18 @@
 > full-run results must be written to a new output directory so legacy and
 > corrected estimates cannot be confused.
 
-This repository contains scripts and selected results for analyzing New York City yellow taxi trips around the start of NYC congestion pricing. The project now includes the baseline continuous-time tensor completion model and the RO-A extensions:
+This repository contains the code and audited artifacts for a leakage-free,
+rolling-origin study of New York City yellow-taxi demand around congestion
+pricing. The publication pipeline now treats the original hourly tensor models
+as historical comparators and centers the methods that survive frozen
+out-of-sample evaluation:
 
-- A-I spatial regularization over pickup and dropoff latent factors.
-- A-II temporal autoregressive regularization over the hourly time factor.
-- Loss reweighting/scaling so reconstruction, spatial, temporal, and total losses can be optimized and plotted on comparable scales.
-- A-III coarse-to-fine hierarchical forecasting with probability disaggregation.
-- A 20-zone sparsity aggregation experiment with CRZ/non-CRZ separation checks.
-- Non-negative and Poisson tensor completion variants for count-valued OD-hour tensors.
-- Yellow taxi and green taxi comparison workflows.
+- A convex graph-calendar OD regression with two-sided mobility-Laplacian smoothing.
+- A weekday-aligned annual-seasonal benchmark and a frozen seasonal--graph ensemble.
+- Nonnegative graph-regularized CP, calibrated CP, and daily-share CP comparators.
+- Matched 27-day-gap/28-day-horizon rolling evaluation with separate 2023 tuning and 2024 holdout periods.
+- Weather-conditional, 265-zone, CRZ-flow, hourly, and geographic Moran sensitivities.
+- Exact paired sign-flip tests, fold bootstrap intervals, selection audits, and machine-readable leakage checks.
 
 Raw TLC parquet datasets are not included.
 
@@ -39,8 +42,8 @@ files and then run:
 python scripts/download_tlc_data.py \
   --output-dir data/raw \
   --taxi-types yellow \
-  --start-month 2023-01 \
-  --end-month 2024-11
+  --start-month 2021-01 \
+  --end-month 2025-02
 
 python scripts/seasonal_placebo_counterfactual.py \
   --data-dir data/raw \
@@ -50,6 +53,145 @@ python scripts/seasonal_placebo_counterfactual.py \
 The seasonal script uses February--December 2024 as eleven rolling placebo
 targets and writes a February 2025 forecast with a diagnostic empirical error
 interval. It never uses post-policy January data for calibration.
+
+## Leakage-Free Rolling Tensor Evaluation
+
+The publication-oriented evaluation mirrors the real February 2025 forecast
+geometry. For each historical target, outcomes are hidden at a cutoff 27 days
+before the target and the following 28 days are forecast. Calendar year 2023
+is used only for hyperparameter selection; February--December 2024 are frozen
+holdout targets.
+
+The daily OD model supports nonnegative CP factors, a pre-cutoff mobility-graph
+Laplacian penalty, a stable seven-day temporal-graph penalty, weekday-factor
+forecasting, multiple ranks, training windows, regularization weights, and
+random seeds. It reports city, daily, origin, destination, OD, count-deviance,
+runtime, and leakage diagnostics. All future factors depend only on pre-cutoff
+factor rows.
+
+Run the tuning screen:
+
+```bash
+python scripts/rolling_tensor_backtest.py \
+  --output-dir outputs/audited_rolling_tuning_20zone \
+  --target-start 2023-02 --target-end 2023-12 \
+  --ranks 4 8 12 16 \
+  --spatial-alphas 0 0.001 0.01 0.1 1 \
+  --temporal-alphas 0 0.001 0.01 0.1 1 \
+  --train-days 35 91 182 365 \
+  --seeds 101 --iterations 100
+```
+
+After all tuning shards are merged, freeze the primary configuration without
+reading holdout outcomes, then run five-seed holdout evaluation:
+
+```bash
+python scripts/select_tensor_backtest_specs.py
+python scripts/run_selected_tensor_evaluation.py
+python scripts/summarize_tensor_evaluation.py
+```
+
+The selection audit records the primary endpoint (daily WAPE), deterministic
+tie breakers, and the exact frozen specifications. The paper summary averages
+random seeds within each target month, bootstraps months for descriptive
+intervals, and uses an exact paired sign-flip test against the baselines.
+
+### Graph calendar, weather, and seasonal ensemble
+
+The main graph-calendar estimator is a deterministic convex OD regression.
+Graph spectral diagonalization reduces its two-sided pickup/drop-off
+Laplacian penalty to small frequency-specific ridge systems. The alpha-zero
+implementation is tested against independent calendar ridge to numerical
+tolerance.
+
+```bash
+python scripts/run_graph_calendar_evaluation.py
+python scripts/select_graph_calendar_specs.py
+python scripts/run_graph_calendar_evaluation.py \
+  --target-start 2024-02 --target-end 2024-12 \
+  --spatial-alphas 0 0.1 1 \
+  --output-dir outputs/audited_graph_calendar_evaluation_20zone
+```
+
+The weather sensitivity uses realized Central Park observations and is
+therefore retrospective conditional analysis, not a pure ex-ante forecast:
+
+```bash
+python scripts/download_noaa_weather.py
+python scripts/run_graph_calendar_evaluation.py \
+  --weather-csv data/weather/central_park_ghcn_daily.csv \
+  --output-dir outputs/audited_weather_graph_calendar_tuning_20zone
+python scripts/select_graph_calendar_specs.py \
+  --tuning-summary outputs/audited_weather_graph_calendar_tuning_20zone/configuration_summary.csv \
+  --output-dir outputs/audited_weather_graph_calendar_selection
+python scripts/run_graph_calendar_evaluation.py \
+  --target-start 2024-02 --target-end 2024-12 \
+  --spatial-alphas 0 0.1 1 \
+  --weather-csv data/weather/central_park_ghcn_daily.csv \
+  --output-dir outputs/audited_weather_graph_calendar_evaluation_20zone
+```
+
+The seasonal--graph ensemble needs 2021 data so its 2023 tuning folds can
+construct their prior-year scale without leakage. Build the extended daily
+cache, tune on 2023, freeze specifications, and evaluate once on 2024:
+
+```bash
+python scripts/rolling_tensor_backtest.py \
+  --data-start 2021-01-01 --data-end 2025-02-28 \
+  --cache-path data/processed/daily_od_20zone_2021_2025.parquet \
+  --rebuild-cache --baselines-only \
+  --target-start 2023-02 --target-end 2023-02 \
+  --output-dir outputs/cache_build_check_20zone_2021_2025
+python scripts/run_seasonal_graph_ensemble.py
+python scripts/select_seasonal_graph_spec.py
+python scripts/run_seasonal_graph_ensemble.py \
+  --target-start 2024-02 --target-end 2024-12 \
+  --selected-specs outputs/audited_seasonal_graph_selection/selected_specs.csv \
+  --output-dir outputs/audited_seasonal_graph_evaluation_20zone
+python scripts/summarize_tensor_evaluation.py
+python scripts/fit_selected_policy_tensor.py
+make paper-figures PAPER_DIR=../paper
+```
+
+The selection JSON explicitly records `holdout_results_used: false`. The final
+summary also verifies the convex-loss ensemble bound on every holdout fold.
+
+### Native-zone robustness
+
+The primary and unregularized CP specifications are also refit on the original
+265-by-265 daily OD support. This check uses the same frozen 2024 origins but
+three seeds because each native-zone fit is substantially more expensive:
+
+```bash
+python scripts/run_selected_tensor_evaluation.py \
+  --output-dir outputs/audited_rolling_evaluation_265zone \
+  --zone-level 265 \
+  --cache-path data/processed/daily_od_265zone_2022_2025.parquet \
+  --target-start 2024-02 --target-end 2024-12 \
+  --spec-labels primary_tuning_winner best_unregularized \
+  --seeds 101 202 303
+python scripts/summarize_zone_resolution_robustness.py
+```
+
+Daily-total errors can be compared across resolutions. Native-resolution
+pickup, drop-off, and OD WAPEs have finer supports and therefore should not be
+interpreted as like-for-like accuracy changes.
+
+## Spatial and Temporal Diagnostics
+
+Download the official TLC taxi-zone shapefile and generate the February
+diagnostics:
+
+```bash
+python scripts/download_taxi_zones.py
+python scripts/analyze_spatiotemporal_gaps.py
+```
+
+The analysis exports daily counterfactual curves, weekday-hour heatmaps,
+20-by-20 OD discrepancies, CRZ flow classes, pickup/drop-off group results,
+taxi-zone choropleths, and permutation Moran statistics under both geographic
+contiguity and the pre-policy mobility graph. Every output is labeled as a
+forecast discrepancy rather than an identified causal effect.
 
 ## Repository Structure
 
@@ -376,35 +518,53 @@ Key Poisson outputs:
 
 ## Audited Results (July 2026)
 
-All rows below exclude observations on and after January 5, 2025 from model
-training. Differences are forecast-minus-observed discrepancies, not identified
-causal effects.
+The publication results use eleven 2023 tuning origins and eleven untouched
+2024 holdout origins. Every origin has a 365-day training window, a 27-day
+unobserved gap, and a 28-day target.
 
-| Model | Predicted February trips | Difference | Percent |
-|---|---:|---:|---:|
-| Seasonal ratio (11 placebo months) | 3,267,432 | -310,080 | -8.67% |
-| Rank-12 265-zone CP, hour-of-week forecast | 2,985,924 | -591,588 | -16.54% |
-| Regularized rank-12 CP ($\alpha_s=\alpha_t=10^{-4}$) | 3,365,253 | -212,259 | -5.93% |
-| Daily coarse-to-fine CP | 3,206,690 | -370,822 | -10.37% |
-| 20-zone CP | 3,260,237 | -317,275 | -8.87% |
-| 20-zone nonnegative CP | 3,260,099 | -317,413 | -8.87% |
-| 20-zone Poisson CP | 3,225,929 | -351,583 | -9.83% |
+| Frozen model | Daily WAPE | Pickup WAPE | Drop-off WAPE | OD WAPE | Poisson dev./trip |
+|---|---:|---:|---:|---:|---:|
+| Seasonal YoY | **9.88%** | 12.96% | 11.77% | 15.15% | 0.156 |
+| Calendar ridge | 12.17% | 13.55% | 13.19% | 15.31% | 0.067 |
+| Strong graph calendar | 10.67% | 13.12% | 12.40% | 15.74% | 0.870 |
+| Seasonal--graph daily selection | 10.33% | 12.75% | 11.90% | 15.12% | 0.143 |
+| Seasonal--graph balanced selection | 10.70% | **12.22%** | **11.69%** | **13.76%** | **0.052** |
+| Graph CP, rank 12 | 12.88% | 14.91% | 14.29% | 18.45% | 0.105 |
 
-The seasonal benchmark's eleven pre-policy placebo months have 4.40% MAPE
-and produce a diagnostic empirical interval of 2,886,024 to 3,825,699 trips.
-The observed 3,577,512 trips lie inside that interval, so the current evidence
-does not distinguish the February discrepancy from historical forecast error.
+Relative to graph alpha zero, strong graph smoothing reduces daily WAPE by
+1.50 percentage points (`p=0.039`, exact paired sign-flip test) but worsens OD
+WAPE. The balanced seasonal--graph model reduces Poisson deviance from 0.156
+to 0.052 relative to pure seasonality, wins all eleven holdout months, and has
+`p=0.00098`. These results support a temporal--spatial smoothing trade-off,
+not a universal graph-model victory.
 
-Machine-readable consolidated results and invariant checks are in:
+The selected CP's native 265-zone daily WAPE is 12.98%, compared with 12.88%
+at 20 groups (paired difference 0.098 percentage points, 95% bootstrap CI
+[-0.011, 0.194], exact `p=0.108`). Its 59.7-second native-zone fit is 24.5
+times slower. Spatial WAPEs are reported at each native support but are not
+treated as directly comparable across resolutions.
 
-- `outputs/audited_results_summary.csv`
-- `outputs/audited_validation_checks.csv`
+For February 2025, the observed total is 3,577,512. Principal forecasts range
+from 3.07 to 3.24 million, but every model-specific empirical placebo-error
+interval includes the observation. Differences are predictive discrepancies,
+not identified causal effects.
 
-Regenerate and validate them with:
+Machine-readable publication outputs are in:
+
+- `outputs/audited_rolling_paper_results/`
+- `outputs/audited_zone_resolution_robustness/`
+- `outputs/audited_selected_policy_tensor/`
+- `outputs/audited_spatiotemporal_aiii/`
+- `outputs/audited_*_selection/selection_audit.json`
+
+Regenerate the current summaries and validate the repository with:
 
 ```bash
-make summarize
-make validate
+make rolling-summary
+make zone-robustness
+make policy-results
+make test
+make publication-validate
 ```
 
 ## Legacy Results (Pre-audit; Do Not Cite)
@@ -474,5 +634,5 @@ The `.gitignore` excludes raw parquet files, Python caches, matplotlib caches, a
 Install the pinned-compatible scientific Python stack:
 
 ```bash
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements.txt
 ```

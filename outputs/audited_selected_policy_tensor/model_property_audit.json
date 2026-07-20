@@ -1,0 +1,8 @@
+{
+  "nonnegative_factors_all_seeds": true,
+  "kruskal_sufficient_condition_all_seeds": true,
+  "uniqueness_scope": "sufficient exact-CP factor condition up to permutation and scaling; not a causal-identification claim",
+  "ensemble_total_standard_deviation": 6689.622264131254,
+  "ensemble_total_coefficient_of_variation": 0.0021296018017777645,
+  "share_cp_daily_mass_matches_calendar": true
+}

@@ -1,0 +1,5 @@
+spec_label,rank,spatial_alpha,temporal_alpha,train_days,iterations,recency_half_life_days,tuning_mean_daily_wape,tuning_mean_absolute_total_percent_error,tuning_mean_od_wape,selection_basis
+primary_tuning_winner,12,0.1,1.0,365,100,0.0,0.1107942942725846,7.176220328081416,0.1814155342045385,lowest mean daily WAPE on tuning folds; total-error and OD-WAPE tie breakers
+best_unregularized,12,0.0,0.0,365,100,0.0,0.110876192168712,7.182039972016636,0.1806494286336363,lowest mean daily WAPE among alpha_s=alpha_t=0 tuning configurations
+matched_spatial_only,12,0.1,0.0,365,100,0.0,0.1108017294325332,7.178484149523502,0.1825248326350623,matched ablation at the frozen rank and training window
+matched_temporal_only,12,0.0,1.0,365,100,0.0,0.1108560649746272,7.175905738514979,0.1796077606085105,matched ablation at the frozen rank and training window

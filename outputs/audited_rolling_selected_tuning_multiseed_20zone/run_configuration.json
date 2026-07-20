@@ -1,0 +1,88 @@
+{
+  "generated_at_utc": "2026-07-20T22:41:32.302588+00:00",
+  "command": [
+    "/scratch/chonghej/tommy/code/.venv/bin/python",
+    "/scratch/chonghej/tommy/code/scripts/rolling_tensor_backtest.py",
+    "--output-dir",
+    "outputs/audited_rolling_selected_tuning_multiseed_20zone",
+    "--target-start",
+    "2023-02",
+    "--target-end",
+    "2023-12",
+    "--zone-level",
+    "20",
+    "--ranks",
+    "12",
+    "--spatial-alphas",
+    "0.0",
+    "--temporal-alphas",
+    "1.0",
+    "--train-days",
+    "365",
+    "--seeds",
+    "101",
+    "202",
+    "303",
+    "404",
+    "505",
+    "--iterations",
+    "100",
+    "--recency-half-life-days",
+    "0.0",
+    "--checkpoint-every",
+    "10",
+    "--include-calibrated-cp",
+    "--no-include-baselines"
+  ],
+  "arguments": {
+    "data_dir": "/scratch/chonghej/tommy/code/data/raw",
+    "mapping": "/scratch/chonghej/tommy/code/sparsity_aggregation/outputs/audited_aggregated_20zone_tensor/zone_to_20group_mapping.csv",
+    "zone_level": "20",
+    "cache_path": "/scratch/chonghej/tommy/code/data/processed/daily_od_20zone_2022_2025.parquet",
+    "output_dir": "outputs/audited_rolling_selected_tuning_multiseed_20zone",
+    "data_start": "2022-01-01",
+    "data_end": "2025-02-28",
+    "target_start": "2023-02",
+    "target_end": "2023-12",
+    "gap_days": 27,
+    "horizon_days": 28,
+    "ranks": [
+      12
+    ],
+    "spatial_alphas": [
+      0.0
+    ],
+    "temporal_alphas": [
+      1.0
+    ],
+    "train_days": [
+      365
+    ],
+    "seeds": [
+      101,
+      202,
+      303,
+      404,
+      505
+    ],
+    "iterations": 100,
+    "recency_half_life_days": 0.0,
+    "include_baselines": false,
+    "baselines_only": false,
+    "calendar_ridge": 1.0,
+    "calibration_train_days": 365,
+    "include_calibrated_cp": true,
+    "max_runs": null,
+    "checkpoint_every": 10,
+    "rebuild_cache": false
+  },
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:13:31) [GCC 14.3.0]",
+  "platform": "Linux-6.8.0-79-generic-x86_64-with-glibc2.39",
+  "numpy": "2.5.1",
+  "pandas": "3.0.3",
+  "n_zones": 20,
+  "daily_cache_rows": 382910,
+  "daily_cache_min_date": "2022-01-01 00:00:00",
+  "daily_cache_max_date": "2025-02-28 00:00:00",
+  "planned_cp_fits": 55
+}

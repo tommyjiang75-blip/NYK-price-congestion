@@ -1,0 +1,20 @@
+{
+  "generated_at_utc": "2026-07-20T22:36:44.441941+00:00",
+  "selected_specs": "/scratch/chonghej/tommy/code/outputs/audited_rolling_model_selection/selected_specs.csv",
+  "target_start": "2023-02",
+  "target_end": "2023-12",
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "calibration_train_days": 365,
+  "planned_fits": 220,
+  "training_outcome": "daily OD shares summing to one",
+  "forecast_total": "365-day calendar ridge",
+  "selection_uses_only_2023_tuning_results": true,
+  "finished_at_utc": "2026-07-20T22:45:58.036438+00:00",
+  "completed_rows": 220
+}

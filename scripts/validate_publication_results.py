@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""Validate completeness, leakage invariants, and paper-result consistency."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+
+EXPECTED_TARGETS = [f"2024-{month:02d}" for month in range(2, 13)]
+METRICS = [
+    "actual_total",
+    "predicted_total",
+    "total_percent_error",
+    "daily_wape",
+    "origin_wape",
+    "destination_wape",
+    "od_wape",
+    "poisson_deviance_per_trip",
+]
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo-root", type=Path, default=Path.cwd())
+    parser.add_argument("--require-265", action="store_true")
+    return parser.parse_args()
+
+
+def cp_name(row: pd.Series) -> str:
+    return (
+        f"cp_r{int(row['rank'])}_s{float(row['spatial_alpha']):g}"
+        f"_t{float(row['temporal_alpha']):g}_w{int(row['train_days'])}"
+    )
+
+
+def main() -> None:
+    args = parse_args()
+    repo = args.repo_root.expanduser().resolve()
+    outputs = repo / "outputs"
+    checks: list[dict[str, object]] = []
+
+    def record(name: str, value: object, passed: bool) -> None:
+        checks.append({"check": name, "value": value, "passed": bool(passed)})
+
+    def load_results(relative: str) -> pd.DataFrame:
+        path = outputs / relative / "fold_results.csv"
+        frame = pd.read_csv(path)
+        record(f"{relative}: nonempty", len(frame), len(frame) > 0)
+        leakage = frame["uses_target_outcomes_for_training"].astype(str).str.lower()
+        record(f"{relative}: no target leakage flags", int(leakage.eq("true").sum()), not leakage.eq("true").any())
+        finite = np.isfinite(frame[METRICS].to_numpy(np.float64)).all()
+        record(f"{relative}: finite metrics", finite, finite)
+        nonnegative = bool((frame[["actual_total", "predicted_total"]] >= 0).all().all())
+        record(f"{relative}: nonnegative totals", nonnegative, nonnegative)
+        dates = frame[[
+            "cutoff",
+            "training_start",
+            "training_end_exclusive",
+            "target_start",
+            "target_end_exclusive",
+        ]].apply(lambda column: pd.to_datetime(column, format="mixed"))
+        gap = (dates["target_start"] - dates["cutoff"]).dt.days
+        horizon = (dates["target_end_exclusive"] - dates["target_start"]).dt.days
+        training_ends = dates["training_end_exclusive"].eq(dates["cutoff"])
+        geometry = bool(gap.eq(27).all() and horizon.eq(28).all() and training_ends.all())
+        record(f"{relative}: policy-matched geometry", geometry, geometry)
+        targets = sorted(frame["target_month"].unique().tolist())
+        record(f"{relative}: exact holdout targets", targets, targets == EXPECTED_TARGETS)
+        return frame
+
+    selected = pd.read_csv(
+        outputs / "audited_rolling_model_selection" / "selected_specs.csv"
+    )
+    cp_specs = selected.apply(cp_name, axis=1).tolist()
+    main_eval = load_results("audited_rolling_evaluation_20zone")
+    for spec in cp_specs:
+        for variant in (spec, f"hiercal365_{spec}"):
+            rows = main_eval[main_eval["model_spec"].eq(variant)]
+            complete = len(rows) == 55 and rows["target_month"].nunique() == 11 and rows["seed"].nunique() == 5
+            record(f"20-zone {variant}: 11 folds x 5 seeds", len(rows), complete)
+
+    share_eval = load_results("audited_share_tensor_evaluation_20zone")
+    for spec in cp_specs:
+        variant = f"sharecal365_{spec}"
+        rows = share_eval[share_eval["model_spec"].eq(variant)]
+        complete = len(rows) == 55 and rows["target_month"].nunique() == 11 and rows["seed"].nunique() == 5
+        record(f"share {variant}: 11 folds x 5 seeds", len(rows), complete)
+
+    deterministic_specs = [
+        (
+            "audited_graph_calendar_evaluation_20zone",
+            "audited_graph_calendar_selection",
+        ),
+        (
+            "audited_weather_graph_calendar_evaluation_20zone",
+            "audited_weather_graph_calendar_selection",
+        ),
+        (
+            "audited_seasonal_graph_evaluation_20zone",
+            "audited_seasonal_graph_selection",
+        ),
+    ]
+    deterministic_frames = {}
+    for result_dir, selection_dir in deterministic_specs:
+        frame = load_results(result_dir)
+        deterministic_frames[result_dir] = frame
+        frozen = pd.read_csv(outputs / selection_dir / "selected_specs.csv")
+        for spec in frozen["model_spec"].unique():
+            rows = frame[frame["model_spec"].eq(spec)]
+            complete = len(rows) == 11 and rows["target_month"].nunique() == 11
+            record(f"{result_dir} {spec}: 11 folds", len(rows), complete)
+        audit = json.loads(
+            (outputs / selection_dir / "selection_audit.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        holdout_used = bool(audit.get("holdout_results_used", False))
+        record(f"{selection_dir}: holdout unused", holdout_used, not holdout_used)
+
+    graph = deterministic_frames["audited_graph_calendar_evaluation_20zone"]
+    alpha_zero = graph[graph["model_spec"].eq("graph_calendar_s0_w365")].sort_values(
+        "target_month"
+    )
+    calendar = main_eval[main_eval["model_spec"].eq("calendar_ridge_w365")]
+    calendar = calendar.groupby("target_month", as_index=False)[METRICS].mean().sort_values(
+        "target_month"
+    )
+    graph_zero_matches = np.allclose(
+        alpha_zero[METRICS].to_numpy(np.float64),
+        calendar[METRICS].to_numpy(np.float64),
+        rtol=1e-9,
+        atol=1e-8,
+    )
+    record("graph alpha zero matches calendar ridge", graph_zero_matches, graph_zero_matches)
+
+    tuning = pd.read_csv(
+        outputs / "audited_rolling_tuning_20zone_complete" / "fold_results.csv"
+    )
+    cp_tuning = tuning[tuning["model_family"].eq("graph_cp")]
+    tuning_complete = len(cp_tuning) == 4400 and cp_tuning["target_month"].nunique() == 11
+    record("CP tuning has 4,400 frozen-search fits", len(cp_tuning), tuning_complete)
+
+    paper_audit = json.loads(
+        (
+            outputs
+            / "audited_rolling_paper_results"
+            / "paper_results_audit.json"
+        ).read_text(encoding="utf-8")
+    )
+    bound = bool(paper_audit.get("seasonal_graph_convex_loss_bound_verified"))
+    record("seasonal--graph convex loss bound verified", bound, bound)
+
+    policy = pd.read_csv(
+        outputs
+        / "audited_selected_policy_tensor"
+        / "policy_counterfactual_comparison.csv"
+    )
+    principal = policy[
+        policy["model_spec"].isin(
+            [
+                "seasonal_yoy_w365",
+                "seasonal_graph_s1_q0.1_w365",
+                "seasonal_graph_s0.1_q0.3_w365",
+                "graph_calendar_s1_w365",
+                "cp_r12_s0.1_t1_w365",
+            ]
+        )
+    ]
+    totals_agree = principal["actual_total"].nunique() == 1 and np.isclose(
+        principal["actual_total"].iloc[0], 3_577_512.0
+    )
+    record("policy observed totals agree", principal["actual_total"].unique().tolist(), totals_agree)
+    intervals_cover = bool(principal["observed_inside_empirical_interval"].all())
+    record("principal policy intervals cover observed", intervals_cover, intervals_cover)
+
+    properties = json.loads(
+        (
+            outputs
+            / "audited_selected_policy_tensor"
+            / "model_property_audit.json"
+        ).read_text(encoding="utf-8")
+    )
+    for key in (
+        "nonnegative_factors_all_seeds",
+        "kruskal_sufficient_condition_all_seeds",
+        "share_cp_daily_mass_matches_calendar",
+    ):
+        record(f"model property: {key}", properties.get(key), bool(properties.get(key)))
+
+    moran = pd.read_csv(
+        outputs
+        / "audited_spatiotemporal_aiii"
+        / "geographic_contiguity_moran.csv"
+    )
+    moran_complete = set(moran["margin"]) == {"pickup", "dropoff"} and bool(
+        (moran["permutation_p_two_sided"] <= 0.001).all()
+    )
+    record("geographic Moran diagnostics complete", moran.to_dict("records"), moran_complete)
+
+    if args.require_265:
+        zone_eval = load_results("audited_rolling_evaluation_265zone")
+        frozen_specs = cp_specs[:2]
+        for spec in frozen_specs:
+            for variant in (spec, f"hiercal365_{spec}"):
+                rows = zone_eval[zone_eval["model_spec"].eq(variant)]
+                complete = len(rows) == 33 and rows["target_month"].nunique() == 11 and rows["seed"].nunique() == 3
+                record(f"265-zone {variant}: 11 folds x 3 seeds", len(rows), complete)
+
+        robustness_dir = outputs / "audited_zone_resolution_robustness"
+        resolution_summary = pd.read_csv(robustness_dir / "model_summary.csv")
+        expected_pairs = {
+            (zone_level, spec)
+            for zone_level in (20, 265)
+            for spec in frozen_specs
+        }
+        observed_pairs = set(
+            resolution_summary[["zone_level", "model_spec"]]
+            .itertuples(index=False, name=None)
+        )
+        numeric = resolution_summary.select_dtypes(include=["number"])
+        record(
+            "20/265-zone robustness summary complete and finite",
+            sorted(observed_pairs),
+            observed_pairs == expected_pairs
+            and resolution_summary["folds"].eq(11).all()
+            and np.isfinite(numeric.to_numpy()).all(),
+        )
+        resolution_audit = json.loads(
+            (robustness_dir / "run_audit.json").read_text(encoding="utf-8")
+        )
+        record(
+            "20/265-zone robustness audit complete",
+            resolution_audit.get("complete"),
+            resolution_audit.get("complete") is True,
+        )
+
+    result = pd.DataFrame(checks)
+    destination = outputs / "publication_validation_checks.csv"
+    result.to_csv(destination, index=False)
+    print(result.to_string(index=False))
+    if not result["passed"].all():
+        failed = result[~result["passed"]][["check", "value"]]
+        raise SystemExit(f"publication validation failed\n{failed.to_string(index=False)}")
+
+
+if __name__ == "__main__":
+    main()

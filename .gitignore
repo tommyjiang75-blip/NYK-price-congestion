@@ -1,4 +1,5 @@
 __pycache__/
+.venv/
 .matplotlib_cache/
 _tmp_tensor_completion_smoke/
 outputs/_tmp*/
@@ -6,9 +7,15 @@ outputs/**/*.npz
 **/outputs/**/*.npz
 outputs/audited_rejected*/
 outputs/audited_sensitivity_var*/
+outputs/audited_rolling_tuning_20zone/
+outputs/audited_rolling_tuning_20zone_part*/
+outputs/audited_rolling_tuning_baselines_20zone/
+outputs/cache_build_check_20zone_2021_2025/
 *.pyc
 *.pyo
 *.parquet
 data/raw/
+data/spatial/
+data/weather/
 logs/
 .DS_Store

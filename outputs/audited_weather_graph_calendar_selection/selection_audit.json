@@ -1,0 +1,42 @@
+{
+  "selection_input": "/scratch/chonghej/tommy/code/outputs/audited_weather_graph_calendar_tuning_20zone/configuration_summary.csv",
+  "required_folds": 11,
+  "holdout_results_used": false,
+  "primary_endpoint": "mean_daily_wape",
+  "balanced_rule": "Pareto improvement over alpha=0 on daily, origin, destination, and OD WAPE",
+  "selected": [
+    {
+      "spec_label": "primary_daily_wape",
+      "model_spec": "weather_graph_calendar_s1_w365",
+      "spatial_alpha": 1.0,
+      "train_days": 365,
+      "tuning_mean_daily_wape": 0.0998096796659373,
+      "tuning_mean_origin_wape": 0.1309795908925138,
+      "tuning_mean_destination_wape": 0.1334064028571585,
+      "tuning_mean_od_wape": 0.1676663357926322,
+      "selection_basis": "lowest mean daily WAPE; OD WAPE and smaller alpha tie breakers"
+    },
+    {
+      "spec_label": "balanced_pareto",
+      "model_spec": "weather_graph_calendar_s0.1_w365",
+      "spatial_alpha": 0.1,
+      "train_days": 365,
+      "tuning_mean_daily_wape": 0.102669563957669,
+      "tuning_mean_origin_wape": 0.1200432694196285,
+      "tuning_mean_destination_wape": 0.1152749222400266,
+      "tuning_mean_od_wape": 0.1392627632764757,
+      "selection_basis": "nonzero alpha improving daily, origin, destination, and OD WAPE versus alpha=0; lowest OD WAPE"
+    },
+    {
+      "spec_label": "no_graph_ablation",
+      "model_spec": "weather_graph_calendar_s0_w365",
+      "spatial_alpha": 0.0,
+      "train_days": 365,
+      "tuning_mean_daily_wape": 0.1030718595784191,
+      "tuning_mean_origin_wape": 0.1202960414583267,
+      "tuning_mean_destination_wape": 0.1161379795455545,
+      "tuning_mean_od_wape": 0.1401185910476076,
+      "selection_basis": "alpha=0 reference"
+    }
+  ]
+}

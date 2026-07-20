@@ -1,0 +1,3 @@
+model_spec,folds,mean_daily_wape_difference_265_minus_20_percentage_points,bootstrap_95_ci_lower,bootstrap_95_ci_upper,months_265_lower_daily_wape,exact_sign_flip_pvalue
+cp_r12_s0.1_t1_w365,11,0.09794686710730088,-0.0106673476733158,0.19444350921732295,2,0.1083984375
+cp_r12_s0_t0_w365,11,-0.05869146154108324,-0.1341899399176371,0.016965407192140534,6,0.1865234375

@@ -1,0 +1,11 @@
+{
+  "raw_february_rows": 3577543,
+  "valid_february_rows": 3577512,
+  "observed_total": 3577512.0,
+  "predicted_counterfactual_total": 3206689.701605099,
+  "observed_minus_predicted": 370822.2983949012,
+  "gap_percent_of_observed": 10.365368401137474,
+  "prediction_hours": 672,
+  "mass_conservation_error": 3.725290298461914e-09,
+  "interpretation": "model discrepancy; not an identified causal effect"
+}

@@ -1,0 +1,43 @@
+{
+  "started_at_utc": "2026-07-20T22:34:38.796108+00:00",
+  "selected_specs_path": "/scratch/chonghej/tommy/code/outputs/audited_rolling_model_selection/selected_specs.csv",
+  "selected_specs_mtime_ns": 1784586851459843862,
+  "holdout_target_start": "2024-02",
+  "holdout_target_end": "2024-12",
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "zone_level": 265,
+  "specifications": [
+    {
+      "spec_label": "primary_tuning_winner",
+      "rank": 12,
+      "spatial_alpha": 0.1,
+      "temporal_alpha": 1.0,
+      "train_days": 365,
+      "iterations": 100,
+      "recency_half_life_days": 0.0,
+      "tuning_mean_daily_wape": 0.1107942942725846,
+      "tuning_mean_absolute_total_percent_error": 7.176220328081416,
+      "tuning_mean_od_wape": 0.1814155342045385,
+      "selection_basis": "lowest mean daily WAPE on tuning folds; total-error and OD-WAPE tie breakers"
+    },
+    {
+      "spec_label": "best_unregularized",
+      "rank": 12,
+      "spatial_alpha": 0.0,
+      "temporal_alpha": 0.0,
+      "train_days": 365,
+      "iterations": 100,
+      "recency_half_life_days": 0.0,
+      "tuning_mean_daily_wape": 0.110876192168712,
+      "tuning_mean_absolute_total_percent_error": 7.182039972016636,
+      "tuning_mean_od_wape": 0.1806494286336363,
+      "selection_basis": "lowest mean daily WAPE among alpha_s=alpha_t=0 tuning configurations"
+    }
+  ],
+  "selection_frozen_before_evaluation": true,
+  "finished_at_utc": "2026-07-20T23:41:07.773081+00:00"
+}

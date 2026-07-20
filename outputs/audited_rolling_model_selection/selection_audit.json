@@ -1,0 +1,24 @@
+{
+  "selection_data": "/scratch/chonghej/tommy/code/outputs/audited_rolling_tuning_20zone_complete/configuration_summary.csv",
+  "required_tuning_folds": 11,
+  "primary_endpoint": "mean_daily_wape",
+  "tie_breakers": [
+    "mean_absolute_total_percent_error",
+    "mean_od_wape"
+  ],
+  "holdout_results_used": false,
+  "primary_spec": {
+    "spec_label": "primary_tuning_winner",
+    "rank": 12,
+    "spatial_alpha": 0.1,
+    "temporal_alpha": 1.0,
+    "train_days": 365,
+    "iterations": 100,
+    "recency_half_life_days": 0.0,
+    "tuning_mean_daily_wape": 0.1107942942725846,
+    "tuning_mean_absolute_total_percent_error": 7.176220328081416,
+    "tuning_mean_od_wape": 0.1814155342045385,
+    "selection_basis": "lowest mean daily WAPE on tuning folds; total-error and OD-WAPE tie breakers"
+  },
+  "selected_specifications": 4
+}
