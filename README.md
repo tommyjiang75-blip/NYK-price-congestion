@@ -1,6 +1,6 @@
 # NYC Congestion Pricing Tensor Analysis
 
-This repository contains scripts and selected results for analyzing New York City yellow taxi trips around the start of NYC congestion pricing. The project now includes the baseline continuous-time tensor completion model and the RO-A extensions:
+This repository contains scripts and selected results for analyzing New York City yellow taxi trips around the start of NYC congestion pricing. The project now includes baseline forecasting comparisons, the continuous-time tensor completion model, and the RO-A extensions:
 
 - A-I spatial regularization over pickup and dropoff latent factors.
 - A-II temporal autoregressive regularization over the hourly time factor.
@@ -12,6 +12,40 @@ This repository contains scripts and selected results for analyzing New York Cit
 
 Raw TLC parquet datasets are not included.
 
+## Phase 1 Reporting Update
+
+Phase 1 of the forecasting improvement plan is reporting-only. It adds a weekday mean baseline to the validation reports and corrects the interpretation of the balanced seasonal-graph model. The corrected interpretation is:
+
+- Weekday mean performs best on some aggregate/count metrics.
+- Balanced seasonal-graph improves selected spatial forecasting metrics.
+- Model claims should be tied to the metric and validation fold being discussed.
+
+Run the Phase 1 evaluation:
+
+```bash
+python scripts/run_improvement_phase1_evaluation.py \
+  --data-dir ~/Downloads \
+  --output-dir outputs/improvement_phase1
+```
+
+If the TLC parquet files are not already present, the script can download the required validation files into the supplied data directory:
+
+```bash
+python scripts/run_improvement_phase1_evaluation.py \
+  --data-dir /private/tmp/nyc_taxi_phase1_data \
+  --download-missing \
+  --output-dir outputs/improvement_phase1
+```
+
+Phase 1 outputs are kept separate from prior benchmark artifacts:
+
+- `outputs/improvement_phase1/phase1_evaluation_metrics.csv`
+- `outputs/improvement_phase1/phase1_comparison_by_fold.csv`
+- `outputs/improvement_phase1/phase1_summary_statistics.csv`
+- `outputs/improvement_phase1/phase1_win_counts.csv`
+- `outputs/improvement_phase1/phase1_average_metric_comparison.png`
+- `outputs/improvement_phase1/summary_report.md`
+
 ## Repository Structure
 
 - `scripts/`: Python scripts for tensor construction, exploratory models, and the final continuous-time tensor completion experiment.
@@ -21,7 +55,7 @@ Raw TLC parquet datasets are not included.
 
 ## Tensor Design
 
-The main tensor is a 3-way continuous-time tensor:
+The main yellow taxi continuous-time and balanced seasonal-graph experiments use a 3-way 265-zone tensor:
 
 ```text
 Pickup x Dropoff x Continuous Time
@@ -246,7 +280,7 @@ Yellow-vs-green comparison outputs:
 
 ## 20-Zone Sparsity Aggregation
 
-The 20-zone experiment reduces the original 265-zone OD tensor to aggregated pickup and dropoff groups while preserving a separate congestion relief zone group. The mapping is written and validated before tensor construction so CRZ zones are not mixed with non-CRZ zones.
+The 20-zone experiment reduces the original 265-zone OD tensor to aggregated pickup and dropoff groups while preserving a separate congestion relief zone group. The mapping is written and validated before tensor construction so CRZ zones are not mixed with non-CRZ zones. These 20-zone runs are aggregated-resolution experiments; they are not 265-zone model results.
 
 Run the aggregation and standard rank-12 tensor completion:
 
@@ -269,7 +303,7 @@ Key aggregation outputs:
 
 ## Non-Negative Tensor Completion
 
-The non-negative tensor completion variant uses the 20-zone aggregated tensor and projects factor updates/predictions onto the non-negative orthant so completed trip counts remain feasible.
+The non-negative tensor completion variant uses the 20-zone aggregated tensor and projects factor updates/predictions onto the non-negative orthant so completed trip counts remain feasible. It was evaluated at aggregated 20-zone resolution, not as a full 265-zone experiment.
 
 Run the non-negative completion workflow:
 
@@ -295,7 +329,7 @@ Key non-negative outputs:
 
 ## Poisson Tensor Completion
 
-The Poisson tensor completion variant treats the 20-zone OD-hour entries as count data. It fits non-negative Poisson rates and optimizes the observed-entry negative log-likelihood:
+The Poisson tensor completion variant treats the 20-zone OD-hour entries as count data. It fits non-negative Poisson rates and optimizes the observed-entry negative log-likelihood. It was evaluated at aggregated 20-zone resolution, not as a full 265-zone experiment:
 
 ```text
 sum_observed lambda_hat - x * log(lambda_hat)
@@ -333,6 +367,17 @@ Independent one-rank-at-a-time results are stored in:
 - `sparsity_aggregation/outputs/aggregated_20zone_tensor/`
 - `sparsity_aggregation/outputs/20zone_nonnegative_tensor_completion/`
 - `sparsity_aggregation/outputs/20zone_poisson_tensor_completion/`
+
+Resolution coverage:
+
+- Full 265-zone experiments: yellow taxi continuous-time baseline rank 12/rank 48, balanced seasonal-graph rank 12, A-III coarse-to-fine disaggregated output, and green taxi continuous-time baseline/regularized comparisons.
+- Aggregated-resolution experiments: 20-zone standard tensor completion, 20-zone non-negative tensor completion, and 20-zone Poisson tensor completion.
+- Do not claim that every model has 265-zone results.
+
+Validation terminology:
+
+- Use "held-out 2024 benchmark" when discussing the 2024 holdout evaluation.
+- Reserve blinding language for workflows with evidence of analyst-level blinding.
 
 Selected final figures are stored in:
 

@@ -1,0 +1,11 @@
+metric,model,fold_wins,folds
+daily_wape,weekday_mean,2,2
+daily_wape,balanced_seasonal_graph,0,2
+pickup_wape,weekday_mean,2,2
+pickup_wape,balanced_seasonal_graph,0,2
+dropoff_wape,weekday_mean,2,2
+dropoff_wape,balanced_seasonal_graph,0,2
+od_wape,weekday_mean,2,2
+od_wape,balanced_seasonal_graph,0,2
+poisson_deviance,weekday_mean,2,2
+poisson_deviance,balanced_seasonal_graph,0,2

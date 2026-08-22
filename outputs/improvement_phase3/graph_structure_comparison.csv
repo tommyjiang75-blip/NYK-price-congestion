@@ -1,0 +1,10 @@
+graph_id,graph_type,description,parameter_name,parameter_value,available,unavailable_reason,number_of_nodes,number_of_edges,average_degree,max_degree,connected_components,largest_component_nodes,total_edge_weight,min_edge_weight,median_edge_weight,max_edge_weight
+no_graph,No Graph Baseline,Spatial graph regularization disabled.,,,True,,265,0,0.0,0,265,1,0.0,,,
+current_mobility,Current Mobility Graph,Existing binary mobility graph from observed training OD pairs.,,,True,,265,22252,167.93962264150943,258,4,262,22252.0,1.0,1.0,1.0
+knn_k3,k-Nearest Neighbor Graph,"Strongest 3 mobility links per node, symmetrized.",k,3.0,True,,265,755,5.69811320754717,195,4,262,2283877.0020751506,1.0000000074505806,254.00000104308128,99294.99999519438
+knn_k5,k-Nearest Neighbor Graph,"Strongest 5 mobility links per node, symmetrized.",k,5.0,True,,265,1224,9.237735849056603,199,4,262,3011820.002553314,1.0000000074505806,165.50000109151006,99294.99999519438
+knn_k10,k-Nearest Neighbor Graph,"Strongest 10 mobility links per node, symmetrized.",k,10.0,True,,265,2365,17.849056603773583,213,4,262,4325028.00215131,1.0000000074505806,89.00000066310167,99294.99999519438
+threshold_10,Threshold Graph,Mobility edges with training-period weight > 10.0.,threshold,10.0,True,,265,10106,76.27169811320755,252,13,253,6713753.002915792,10.000000074505806,35.00000026077032,99294.99999519438
+threshold_50,Threshold Graph,Mobility edges with training-period weight > 50.0.,threshold,50.0,True,,265,4270,32.22641509433962,224,39,227,6588038.001991458,50.000000230968,229.00000113993883,99294.99999519438
+threshold_100,Threshold Graph,Mobility edges with training-period weight > 100.0.,threshold,100.0,True,,265,3091,23.328301886792453,209,55,211,6505629.001416393,100.000000461936,473.0000021085143,99294.99999519438
+geographic_adjacency,Geographic Adjacency Graph,Taxi zones connected when their polygons touch.,,,False,No --geo-path was supplied and no local taxi-zone geometry file was found.,265,0,0.0,0,265,1,0.0,,,

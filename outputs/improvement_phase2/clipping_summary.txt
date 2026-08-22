@@ -1,0 +1,37 @@
+NYC Taxi Forecasting Improvement Plan - Phase 2 Clipping Diagnostic
+
+Scope:
+  Lightweight diagnostic only.
+  No models were retrained.
+  The full benchmark was not rerun.
+  The forecasting pipeline was not changed.
+
+Actuals used for metric calculation: /Users/tommy/Downloads/yellow_tripdata_2025-02.parquet
+
+Existing graph prediction outputs analyzed:
+  aIII_coarse_to_fine: /Users/tommy/Coding/NYK-price-congestion/outputs/continuous_time_rank12_coarse_to_fine_AIII/disaggregated_hourly_counterfactual_february.npz
+  aIII_debug_corrected: /Users/tommy/Coding/NYK-price-congestion/outputs/continuous_time_rank12_coarse_to_fine_AIII_debug_corrected/disaggregated_hourly_counterfactual_february.npz
+  aIII_full_training: /Users/tommy/Coding/NYK-price-congestion/outputs/continuous_time_rank12_coarse_to_fine_AIII_full_training/disaggregated_hourly_counterfactual_february.npz
+
+Graph model output directories without saved cell-level prediction arrays:
+  outputs/continuous_time_rank12_spatial_temporal_regularized
+  outputs/continuous_time_rank12_spatial_temporal_reweighted
+  outputs/green_taxi_rank12_spatial_temporal_reweighted
+
+Model | Before clipping | After clipping:
+               model  negative_count_before_clipping  negative_percentage_before_clipping  minimum_prediction_before_clipping  maximum_prediction_before_clipping  total_predicted_demand_before_clipping  total_predicted_demand_after_clipping  total_predicted_demand_change_after_clipping
+ aIII_coarse_to_fine                               0                                  0.0                        3.619761e-16                           95.596748                            3.193525e+06                           3.193525e+06                                           0.0
+aIII_debug_corrected                               0                                  0.0                        3.619761e-16                           95.596741                            3.193525e+06                           3.193525e+06                                           0.0
+  aIII_full_training                               0                                  0.0                        3.619761e-16                           95.596748                            3.193525e+06                           3.193525e+06                                           0.0
+
+Metrics:
+               model  daily_wape_before_clipping  daily_wape_after_clipping  pickup_wape_before_clipping  pickup_wape_after_clipping  dropoff_wape_before_clipping  dropoff_wape_after_clipping  od_wape_before_clipping  od_wape_after_clipping  poisson_deviance_before_clipping  poisson_deviance_after_clipping
+ aIII_coarse_to_fine                   10.999716                  10.999716                    12.972957                   12.972957                     12.092304                    12.092304                22.103998               22.103998                          0.119098                         0.119098
+aIII_debug_corrected                   10.999716                  10.999716                    12.972956                   12.972956                     12.092304                    12.092304                22.103998               22.103998                          0.119098                         0.119098
+  aIII_full_training                   10.999716                  10.999716                    12.972957                   12.972957                     12.092304                    12.092304                22.103998               22.103998                          0.119098                         0.119098
+
+Conclusion:
+  For the cached graph prediction arrays available in this repository, clipping is a no-op.
+  Negative prediction count is zero, total predicted demand is unchanged, and before/after metrics are identical.
+  Therefore, the current improvement visible in these cached graph outputs is not mainly caused by clipping negative predictions.
+  The remaining evidence points to the graph/forecasting procedure itself, subject to the limitation that some graph runs saved only aggregate summaries rather than cell-level predictions.

@@ -1,0 +1,6 @@
+month,parquet_path,hours,raw_rows,valid_rows,dropped_rows,nonzero_od_hours,total_trips
+2024-09,/Users/tommy/Downloads/yellow_tripdata_2024-09.parquet,720,3633030,3632981,49,1316694,3632981.0
+2024-10,/Users/tommy/Downloads/yellow_tripdata_2024-10.parquet,744,3833771,3833731,40,1340905,3833731.0
+2024-11,/Users/tommy/Downloads/yellow_tripdata_2024-11.parquet,720,3646369,3646319,50,1281312,3646319.0
+2024-12,/Users/tommy/Downloads/yellow_tripdata_2024-12.parquet,744,3668371,3668337,34,1274325,3668337.0
+2025-01,/Users/tommy/Downloads/yellow_tripdata_2025-01.parquet,744,3475226,3475204,22,1246393,3475204.0
