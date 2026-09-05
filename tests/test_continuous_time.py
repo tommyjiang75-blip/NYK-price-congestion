@@ -17,6 +17,7 @@ import rolling_tensor_backtest as rolling  # noqa: E402
 import summarize_tensor_evaluation as evaluation  # noqa: E402
 import summarize_zone_resolution_robustness as zone_robustness  # noqa: E402
 import fit_selected_policy_tensor as policy_fit  # noqa: E402
+import analyze_policy_mechanisms as mechanisms  # noqa: E402
 
 
 def test_policy_cutoff_excludes_post_policy_january() -> None:
@@ -200,6 +201,27 @@ def test_empirical_actual_interval_inverts_signed_forecast_errors() -> None:
     assert lower < 100.0 < upper
     assert np.isclose(lower, 100.0 / 1.095)
     assert np.isclose(upper, 100.0 / 0.905)
+
+
+def test_policy_mechanism_flow_labels_separate_endpoint_exposure() -> None:
+    pickup_inside = np.array([True, True, False, False])
+    dropoff_inside = np.array([True, False, True, False])
+    labels = mechanisms.flow_labels(pickup_inside, dropoff_inside)
+    assert labels.tolist() == [
+        "inside_to_inside",
+        "cross_boundary",
+        "cross_boundary",
+        "outside_to_outside",
+    ]
+
+
+def test_policy_mechanism_rank_summary_includes_policy_origin() -> None:
+    summary = mechanisms.rank_summary(
+        "diagnostic", policy_value=-2.0, historical=pd.Series([-1.0, 0.0, 1.0])
+    )
+    assert summary["policy_rank_ascending"] == 1
+    assert summary["origins_including_policy"] == 4
+    assert summary["historical_origins"] == 3
 
 
 def test_calendar_ridge_baseline_uses_only_training_dates() -> None:

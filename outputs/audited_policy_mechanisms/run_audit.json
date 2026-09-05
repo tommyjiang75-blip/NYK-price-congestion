@@ -1,0 +1,91 @@
+{
+  "generated_at_utc": "2026-09-05T16:14:12.168706+00:00",
+  "source_months": [
+    "2022-01",
+    "2022-02",
+    "2022-03",
+    "2022-04",
+    "2022-05",
+    "2022-06",
+    "2022-07",
+    "2022-08",
+    "2022-09",
+    "2022-10",
+    "2022-11",
+    "2022-12",
+    "2023-01",
+    "2023-02",
+    "2023-03",
+    "2023-04",
+    "2023-05",
+    "2023-06",
+    "2023-07",
+    "2023-08",
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2023-12",
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-02"
+  ],
+  "target_months": [
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-02"
+  ],
+  "gap_days": 27,
+  "horizon_days": 28,
+  "distance_groups": {
+    "0_to_1_mile": "0 < trip_distance <= 1 mile",
+    "over_1_mile": "trip_distance > 1 mile",
+    "invalid_or_zero": "missing, nonfinite, or nonpositive trip_distance"
+  },
+  "speed_filters": {
+    "strict_120m_60mph": {
+      "minimum_duration_minutes": 1.0,
+      "maximum_duration_minutes": 120.0,
+      "maximum_implied_speed_mph": 60.0
+    },
+    "primary_180m_80mph": {
+      "minimum_duration_minutes": 1.0,
+      "maximum_duration_minutes": 180.0,
+      "maximum_implied_speed_mph": 80.0
+    },
+    "relaxed_240m_100mph": {
+      "minimum_duration_minutes": 0.5,
+      "maximum_duration_minutes": 240.0,
+      "maximum_implied_speed_mph": 100.0
+    }
+  },
+  "distance_series_use_group_specific_pre_cutoff_scale": true,
+  "travel_time_weighting": "total recorded minutes divided by total recorded miles",
+  "flow_model": "seasonal_graph_s0.1_q0.3_w365",
+  "flow_model_selected_on_2023": true,
+  "cache_totals_match_daily_od": true,
+  "raw_rows": 126188813,
+  "valid_rows": 126186146,
+  "february_2025_valid_rows": 3577512,
+  "february_2025_speed_rows": 3460108,
+  "interpretation": "descriptive forecast diagnostics; not identified causal effects"
+}

@@ -193,6 +193,24 @@ taxi-zone choropleths, and permutation Moran statistics under both geographic
 contiguity and the pre-policy mobility graph. Every output is labeled as a
 forecast discrepancy rather than an identified causal effect.
 
+## Policy mechanism diagnostics
+
+The policy-period comparison also checks whether the forecast discrepancies
+vary with CRZ endpoint exposure, trip distance, and recorded travel time. The
+script applies the same 27-day information gap and 28-day target to eleven
+2024 placebo months and February 2025:
+
+```bash
+python scripts/analyze_policy_mechanisms.py
+```
+
+Use `--rebuild-cache` after changing the raw-data filters. The script verifies
+that its daily counts match the main OD cache. It writes the February values,
+all placebo values, their ranks, and three travel-time filter sensitivities to
+`outputs/audited_policy_mechanisms/`. The outputs are descriptive forecast
+diagnostics. They do not separate passenger demand, taxi supply, traffic
+speed, or changes in trip-reporting arrangements.
+
 ## Repository Structure
 
 - `scripts/`: Python scripts for tensor construction, exploratory models, and the final continuous-time tensor completion experiment.

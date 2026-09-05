@@ -2,7 +2,7 @@ PYTHON ?= python
 DATA_DIR ?= data/raw
 PAPER_DIR ?= ../paper
 
-.PHONY: install data data-history taxi-zones weather test smoke seasonal audited-baseline aggregation-suite summarize validate publication-validate rolling-tune rolling-select rolling-evaluate graph-tune graph-select graph-evaluate weather-graph-tune weather-graph-select weather-graph-evaluate seasonal-graph-tune seasonal-graph-select seasonal-graph-evaluate rolling-summary zone-robustness policy-results spatiotemporal paper-figures
+.PHONY: install data data-history taxi-zones weather test smoke seasonal audited-baseline aggregation-suite summarize validate publication-validate rolling-tune rolling-select rolling-evaluate graph-tune graph-select graph-evaluate weather-graph-tune weather-graph-select weather-graph-evaluate seasonal-graph-tune seasonal-graph-select seasonal-graph-evaluate rolling-summary zone-robustness policy-results policy-mechanisms spatiotemporal paper-figures
 
 install:
 	$(PYTHON) -m pip install -r requirements-dev.txt
@@ -114,6 +114,9 @@ zone-robustness:
 
 policy-results:
 	$(PYTHON) scripts/fit_selected_policy_tensor.py
+
+policy-mechanisms:
+	$(PYTHON) scripts/analyze_policy_mechanisms.py
 
 spatiotemporal:
 	$(PYTHON) scripts/analyze_spatiotemporal_gaps.py

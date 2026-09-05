@@ -178,6 +178,45 @@ def main() -> None:
     intervals_cover = bool(principal["observed_inside_empirical_interval"].all())
     record("principal policy intervals cover observed", intervals_cover, intervals_cover)
 
+    mechanism_dir = outputs / "audited_policy_mechanisms"
+    mechanism_audit = json.loads(
+        (mechanism_dir / "run_audit.json").read_text(encoding="utf-8")
+    )
+    record(
+        "mechanism counts match daily OD cache",
+        mechanism_audit.get("cache_totals_match_daily_od"),
+        mechanism_audit.get("cache_totals_match_daily_od") is True,
+    )
+    record(
+        "mechanism February total agrees",
+        mechanism_audit.get("february_2025_valid_rows"),
+        mechanism_audit.get("february_2025_valid_rows") == 3_577_512,
+    )
+    mechanism_summary = pd.read_csv(mechanism_dir / "mechanism_summary.csv")
+    record(
+        "mechanism diagnostics use eleven historical origins",
+        mechanism_summary["historical_origins"].unique().tolist(),
+        bool(mechanism_summary["historical_origins"].eq(11).all()),
+    )
+    expected_mechanism_values = {
+        "endpoint_touches_minus_outside_gap_pp": -4.079031843885717,
+        "short_minus_long_gap_pp:all": -10.043022145632635,
+        "minutes_per_mile_gap_percent": -7.8408978809640875,
+    }
+    observed_mechanism_values = mechanism_summary.set_index("diagnostic")[
+        "policy_value"
+    ]
+    mechanism_values_match = all(
+        name in observed_mechanism_values
+        and np.isclose(observed_mechanism_values.loc[name], value, atol=1e-9)
+        for name, value in expected_mechanism_values.items()
+    )
+    record(
+        "mechanism summary matches paper values",
+        observed_mechanism_values.to_dict(),
+        mechanism_values_match,
+    )
+
     properties = json.loads(
         (
             outputs
