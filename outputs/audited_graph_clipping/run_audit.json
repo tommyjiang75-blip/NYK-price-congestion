@@ -1,0 +1,28 @@
+{
+  "diagnostic_only": true,
+  "models_retuned": false,
+  "historical_origins": [
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12"
+  ],
+  "policy_origin": "2025-02",
+  "ridge": 1.0,
+  "spatial_alphas": [
+    0.0,
+    0.1,
+    1.0
+  ],
+  "fits": 36,
+  "all_totals_match_frozen_predictions": true,
+  "all_raw_daily_totals_invariant_within_1e_minus_5_trips": true,
+  "identity": "clipped_total = raw_total + absolute_negative_mass"
+}

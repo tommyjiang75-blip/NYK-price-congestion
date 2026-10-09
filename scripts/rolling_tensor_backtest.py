@@ -829,6 +829,12 @@ def graph_calendar_ridge_baseline(
     )
     negative_fraction = float(np.mean(raw_prediction < 0))
     prediction = np.maximum(raw_prediction, 0.0)
+    # L 1 = 0: the two-sided graph penalty preserves the sum before clipping.
+    total_coefficients = np.linalg.solve(
+        gram + base_penalty, design.T @ outcomes.sum(axis=(1, 2))
+    )
+    reference_daily_totals = target_design @ total_coefficients
+    raw_daily_totals = raw_prediction.sum(axis=(1, 2))
     diagnostics = {
         "spatial_alpha": spatial_alpha,
         "ridge": ridge,
@@ -836,6 +842,11 @@ def graph_calendar_ridge_baseline(
         "graph_eigenvalue_min": float(eigenvalues.min()),
         "graph_eigenvalue_max": float(eigenvalues.max()),
         "raw_negative_prediction_fraction": negative_fraction,
+        "raw_prediction_total": float(raw_prediction.sum()),
+        "clipping_added_trips": float(-raw_prediction[raw_prediction < 0].sum()),
+        "raw_total_invariance_max_abs_error": float(
+            np.max(np.abs(raw_daily_totals - reference_daily_totals))
+        ),
         "strictly_convex_from_ridge": bool(ridge > 0),
         "weather_features": weather_features,
     }

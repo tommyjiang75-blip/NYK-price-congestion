@@ -64,6 +64,11 @@ mechanism counts match daily OD cache,True,True
 mechanism February total agrees,3577512,True
 mechanism diagnostics use eleven historical origins,[11],True
 mechanism summary matches paper values,"{'endpoint_touches_minus_outside_gap_pp': -4.079031843885607, 'short_minus_long_gap_pp:all': -10.043022145632635, 'short_minus_long_gap_pp:inside_to_inside': -9.757980798056314, 'short_minus_long_gap_pp:outside_to_outside': -14.820438668056788, 'minutes_per_mile_gap_percent': -7.840897880964087}",True
+graph clipping: 36 frozen specification fits,36,True
+graph clipping: raw daily totals invariant,6.3300831243395805e-09,True
+graph clipping: nonnegative mass identity,True,True
+graph clipping: matches frozen forecasts,True,True
+graph clipping: summary matches conference table,"{'raw_negative_prediction_fraction': {0.0: 0.0450243506493506, 0.1: 0.15735389610389608, 1.0: 0.5909172077922078}, 'clipping_percent_of_prediction': {0.0: 0.06911422318629813, 0.1: 0.16408621839112122, 1.0: 2.994550860313582}}",True
 model property: nonnegative_factors_all_seeds,True,True
 model property: kruskal_sufficient_condition_all_seeds,True,True
 model property: share_cp_daily_mass_matches_calendar,True,True

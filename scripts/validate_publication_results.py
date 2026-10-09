@@ -217,6 +217,62 @@ def main() -> None:
         mechanism_values_match,
     )
 
+    clipping = pd.read_csv(outputs / "audited_graph_clipping/fold_diagnostics.csv")
+    expected_clipping_pairs = {
+        (target, alpha)
+        for target in EXPECTED_TARGETS + ["2025-02"]
+        for alpha in (0.0, 0.1, 1.0)
+    }
+    clipping_pairs = set(
+        clipping[["target_month", "spatial_alpha"]].itertuples(index=False, name=None)
+    )
+    record(
+        "graph clipping: 36 frozen specification fits",
+        len(clipping),
+        len(clipping) == 36 and clipping_pairs == expected_clipping_pairs,
+    )
+    invariant_error = clipping["raw_total_invariance_max_abs_error"]
+    record(
+        "graph clipping: raw daily totals invariant",
+        float(invariant_error.max()),
+        bool(np.isfinite(invariant_error).all() and invariant_error.le(1e-5).all()),
+    )
+    identity = np.allclose(
+        clipping["predicted_total"],
+        clipping["raw_prediction_total"] + clipping["clipping_added_trips"],
+        rtol=1e-12, atol=1e-6,
+    )
+    record("graph clipping: nonnegative mass identity", identity, identity)
+    expected_clipped = pd.concat([
+        graph[["target_month", "model_spec", "predicted_total"]],
+        policy.assign(target_month="2025-02")[[
+            "target_month", "model_spec", "predicted_total"
+        ]],
+    ], ignore_index=True)
+    matched = clipping.merge(
+        expected_clipped, on=["target_month", "model_spec"],
+        suffixes=("", "_frozen"), validate="one_to_one",
+    )
+    frozen_match = len(matched) == 36 and np.allclose(
+        matched["predicted_total"], matched["predicted_total_frozen"],
+        rtol=1e-10, atol=1e-5,
+    )
+    record("graph clipping: matches frozen forecasts", frozen_match, frozen_match)
+    clipping_summary = clipping[clipping["target_month"].ne("2025-02")].groupby(
+        "spatial_alpha"
+    )[["raw_negative_prediction_fraction", "clipping_percent_of_prediction"]].mean()
+    summary_matches = np.allclose(
+        clipping_summary.loc[[0.0, 0.1, 1.0]].to_numpy(),
+        [[0.04502435064935065, 0.06911422318629815],
+         [0.1573538961038961, 0.16408621839112125],
+         [0.5909172077922078, 2.994550860313582]],
+        rtol=1e-9, atol=1e-9,
+    )
+    record(
+        "graph clipping: summary matches conference table",
+        clipping_summary.to_dict(), summary_matches,
+    )
+
     properties = json.loads(
         (
             outputs

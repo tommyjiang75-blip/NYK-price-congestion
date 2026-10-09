@@ -104,6 +104,19 @@ Laplacian penalty to small frequency-specific ridge systems. The alpha-zero
 implementation is tested against independent calendar ridge to numerical
 tolerance.
 
+The graph penalty preserves raw daily totals because the Laplacian has zero
+row sums. Zero clipping can change those totals. To check this property and
+compare the added mass with the frozen historical and February forecasts:
+
+```bash
+python scripts/audit_graph_clipping.py
+```
+
+The diagnostic writes `outputs/audited_graph_clipping/`. It does not select
+new models. Strong smoothing produces negative predictions in 59.09% of
+historical OD-day cells on average; setting them to zero adds 2.99% of the
+clipped total. Daily-error changes therefore depend on the clipping step.
+
 ```bash
 python scripts/run_graph_calendar_evaluation.py
 python scripts/select_graph_calendar_specs.py
