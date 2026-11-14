@@ -1,0 +1,3 @@
+contrast,policy_ratio,historical_min,historical_max,policy_rank_ascending,historical_months,policy_observed_share_percent,policy_predicted_share_percent
+crz_endpoint_relative_to_outside,0.9530493081392283,0.9664730061790001,1.0348348190602812,1,11,72.14142118880383,73.09752182543046
+short_relative_to_long,0.8984786143680449,0.9021204257032601,1.0733566180154646,1,11,23.758353482907438,25.751565214256438

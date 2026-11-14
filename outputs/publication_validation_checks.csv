@@ -68,7 +68,12 @@ graph clipping: 36 frozen specification fits,36,True
 graph clipping: raw daily totals invariant,6.3300831243395805e-09,True
 graph clipping: nonnegative mass identity,True,True
 graph clipping: matches frozen forecasts,True,True
-graph clipping: summary matches conference table,"{'raw_negative_prediction_fraction': {0.0: 0.0450243506493506, 0.1: 0.15735389610389608, 1.0: 0.5909172077922078}, 'clipping_percent_of_prediction': {0.0: 0.06911422318629813, 0.1: 0.16408621839112122, 1.0: 2.994550860313582}}",True
+graph clipping: summary matches reported results,"{'raw_negative_prediction_fraction': {0.0: 0.0450243506493506, 0.1: 0.15735389610389608, 1.0: 0.5909172077922078}, 'clipping_percent_of_prediction': {0.0: 0.06911422318629813, 0.1: 0.16408621839112122, 1.0: 2.994550860313582}}",True
+forecast structure: twelve targets and eight fixed specifications,96,True
+forecast structure: finite exact deviance decomposition,True,True
+forecast structure: conditional OD table agrees,"{'seasonal_yoy_w365': 10.19, 'graph_calendar_s0_w365': 8.84, 'graph_calendar_s1_w365': 11.84, 'seasonal_graph_s0.1_q0.3_w365': 8.22, 'diagnostic_seasonal_calendar_q0.3': 8.12}",True
+forecast structure: composition ratios agree,"{'crz_endpoint_relative_to_outside': 0.9530493081392284, 'short_relative_to_long': 0.8984786143680449}",True
+forecast structure: diagnostic interpretation documented,True,True
 model property: nonnegative_factors_all_seeds,True,True
 model property: kruskal_sufficient_condition_all_seeds,True,True
 model property: share_cp_daily_mass_matches_calendar,True,True

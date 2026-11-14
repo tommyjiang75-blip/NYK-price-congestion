@@ -1,0 +1,25 @@
+{
+  "diagnostic_only": true,
+  "hyperparameters_retuned": false,
+  "targets": [
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-02"
+  ],
+  "forecast_evaluations": 96,
+  "conditional_metric_is_not_an_ex_ante_forecast": true,
+  "non_graph_ensemble_is_post_benchmark_control": true,
+  "all_available_archived_metrics_match": true,
+  "poisson_prediction_floor": 1e-10,
+  "max_decomposition_error": 2.805609256029129e-08,
+  "composition_ratio_invariant_to_common_monthly_count_multiplier": true
+}

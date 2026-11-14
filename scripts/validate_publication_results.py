@@ -269,9 +269,68 @@ def main() -> None:
         rtol=1e-9, atol=1e-9,
     )
     record(
-        "graph clipping: summary matches conference table",
+        "graph clipping: summary matches reported results",
         clipping_summary.to_dict(), summary_matches,
     )
+
+    structure_dir = outputs / "audited_forecast_structure"
+    structure = pd.read_csv(structure_dir / "fold_error_components.csv")
+    expected_structure_specs = {
+        "seasonal_yoy_w365", "weekday_mean_w365", "graph_calendar_s0_w365",
+        "graph_calendar_s0.1_w365", "graph_calendar_s1_w365",
+        "seasonal_graph_s1_q0.1_w365", "seasonal_graph_s0.1_q0.3_w365",
+        "diagnostic_seasonal_calendar_q0.3",
+    }
+    expected_structure_pairs = {
+        (target, spec)
+        for target in EXPECTED_TARGETS + ["2025-02"]
+        for spec in expected_structure_specs
+    }
+    observed_structure_pairs = set(
+        structure[["target_month", "model_spec"]].itertuples(index=False, name=None)
+    )
+    record(
+        "forecast structure: twelve targets and eight fixed specifications",
+        len(structure),
+        len(structure) == 96 and observed_structure_pairs == expected_structure_pairs,
+    )
+    component_columns = [
+        "conditional_od_wape_percent", "volume_deviance_per_trip",
+        "allocation_deviance_per_trip", "total_deviance_per_trip",
+    ]
+    components_finite = np.isfinite(structure[component_columns].to_numpy()).all()
+    decomposition_ok = bool(
+        components_finite
+        and structure[component_columns].ge(-1e-9).all().all()
+        and structure["decomposition_absolute_error"].le(1e-6).all()
+    )
+    record("forecast structure: finite exact deviance decomposition", decomposition_ok, decomposition_ok)
+    structure_summary = pd.read_csv(structure_dir / "historical_error_components.csv").set_index("model_spec")
+    conditional_table = {
+        "seasonal_yoy_w365": 10.19, "graph_calendar_s0_w365": 8.84,
+        "graph_calendar_s1_w365": 11.84, "seasonal_graph_s0.1_q0.3_w365": 8.22,
+        "diagnostic_seasonal_calendar_q0.3": 8.12,
+    }
+    conditional_matches = all(
+        round(float(structure_summary.loc[name, "conditional_od_wape_percent"]), 2) == value
+        for name, value in conditional_table.items()
+    )
+    record("forecast structure: conditional OD table agrees", conditional_table, conditional_matches)
+    composition = pd.read_csv(structure_dir / "composition_summary.csv").set_index("contrast")
+    composition_values_match = bool(
+        set(composition.index) == {"short_relative_to_long", "crz_endpoint_relative_to_outside"}
+        and composition["historical_months"].eq(11).all()
+        and np.isclose(composition.loc["short_relative_to_long", "policy_ratio"], 0.8984786143680449, rtol=1e-9, atol=1e-9)
+        and np.isclose(composition.loc["crz_endpoint_relative_to_outside", "policy_ratio"], 0.9530493081392283, rtol=1e-9, atol=1e-9)
+    )
+    record("forecast structure: composition ratios agree", composition["policy_ratio"].to_dict(), composition_values_match)
+    structure_audit = json.loads((structure_dir / "run_audit.json").read_text())
+    diagnostic_flags = bool(
+        structure_audit.get("hyperparameters_retuned") is False
+        and structure_audit.get("conditional_metric_is_not_an_ex_ante_forecast") is True
+        and structure_audit.get("non_graph_ensemble_is_post_benchmark_control") is True
+    )
+    record("forecast structure: diagnostic interpretation documented", diagnostic_flags, diagnostic_flags)
 
     properties = json.loads(
         (

@@ -117,6 +117,20 @@ new models. Strong smoothing produces negative predictions in 59.09% of
 historical OD-day cells on average; setting them to zero adds 2.99% of the
 clipped total. Daily-error changes therefore depend on the clipping step.
 
+The forecast-structure audit separates Poisson deviance into daily volume
+and spatial allocation, reports OD error conditional on observed daily totals,
+and compares a fixed-weight ensemble with and without graph smoothing:
+
+```bash
+python scripts/analyze_forecast_structure.py
+```
+
+Results are in `outputs/audited_forecast_structure/`. The no-graph ensemble is
+a post-benchmark control. Conditional OD error uses observed totals for
+evaluation and is not an operational forecast. Group growth ratios distinguish
+composition discrepancies from a common monthly count adjustment; they do not
+identify a policy effect.
+
 ```bash
 python scripts/run_graph_calendar_evaluation.py
 python scripts/select_graph_calendar_specs.py
