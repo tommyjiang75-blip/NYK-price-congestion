@@ -1,0 +1,61 @@
+{
+  "input_sha256": {
+    "outputs/audited_transit_coverage/fold_share_gaps.csv": "329af0aa22abe83d957c80208384e924e3f8cf64e7bd00d122d6b525bfcc7c72",
+    "outputs/audited_transit_coverage/od_share_gaps.csv": "130fa62191ed196ab978ff9763ec179d5cc1c5e786b7041dd971fd318fd4658e",
+    "outputs/audited_transit_coverage/group_coverage.csv": "e9a47a065c56b9e974e63da115c113845006492ddeb752791ec4e0012a7afabd"
+  },
+  "historical_targets": [
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12"
+  ],
+  "policy_target": "2025-02",
+  "historical_metrics_exclude_policy": true,
+  "frozen_forecasts_only": true,
+  "hyperparameters_retuned": false,
+  "post_benchmark_supplementary_analysis": true,
+  "spatial_units": 495,
+  "monthly_records": 5940,
+  "count_mass_checks_passed": true,
+  "wape_definition": "sum over historical months of absolute monthly count error / sum observed",
+  "signed_gap_definition": "observed minus predicted; positive means underprediction",
+  "policy_effect_definition": "observed minus no-policy counterfactual",
+  "causal_interpretation": "conditional on the manuscript counterfactual assumptions",
+  "zero_observed_denominators": "undefined percentages remain missing, counts are retained",
+  "coverage_geography": "fixed August 2024 geography, not historical service reconstruction",
+  "supplementary_calibration": {
+    "minimum_complete_prior_targets": 5,
+    "rule": "per disjoint coverage class, sum prior actual / sum prior predicted",
+    "availability": "historical target end_exclusive <= prediction cutoff",
+    "validation_targets": [
+      "2024-08",
+      "2024-09",
+      "2024-10",
+      "2024-11",
+      "2024-12"
+    ],
+    "policy_calibration_targets": [
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-08",
+      "2024-09",
+      "2024-10",
+      "2024-11",
+      "2024-12"
+    ],
+    "primary_forecast_replaced": false,
+    "rule_selected_by_validation_or_policy_score": false
+  }
+}

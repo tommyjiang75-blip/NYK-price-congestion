@@ -74,6 +74,19 @@ forecast structure: finite exact deviance decomposition,True,True
 forecast structure: conditional OD table agrees,"{'seasonal_yoy_w365': 10.19, 'graph_calendar_s0_w365': 8.84, 'graph_calendar_s1_w365': 11.84, 'seasonal_graph_s0.1_q0.3_w365': 8.22, 'diagnostic_seasonal_calendar_q0.3': 8.12}",True
 forecast structure: composition ratios agree,"{'crz_endpoint_relative_to_outside': 0.9530493081392284, 'short_relative_to_long': 0.8984786143680449}",True
 forecast structure: diagnostic interpretation documented,True,True
+"transit coverage: all targets, models, radii and flow classes",972,True
+transit coverage: complete shares conserve mass,True,True
+transit coverage: reported lower-coverage endpoint shares,"[np.float64(2.16), np.float64(1.33), np.float64(0.84)]",True
+transit coverage: reported comparison across all nine specifications,9,True
+transit coverage: fixed geometry covers all model groups,60,True
+transit coverage: fixed forecasts and declared spatial scope,True,True
+spatial effects: complete frozen monthly spatial units,495,True
+spatial effects: validation WAPE excludes policy outcomes,True,True
+spatial effects: manuscript count-effect table agrees,"{'higher_to_higher': (3225209, 2725054, 500155), 'higher_to_lower': (28592, 18864, 9728), 'lower_to_higher': (21883, 9417, 12466), 'lower_to_lower': (20771, 8315, 12456), 'airport_or_other_endpoint': (281057, 305805, -24748)}",True
+spatial effects: count effects conserve citywide total,510056.7292111679,True
+spatial effects: rolling calibration respects cutoff and validation split,378,True
+spatial effects: reported supplementary calibration agrees,"[np.float64(23.1), np.float64(15.15), 22826]",True
+spatial effects: frozen primary model retained,True,True
 model property: nonnegative_factors_all_seeds,True,True
 model property: kruskal_sufficient_condition_all_seeds,True,True
 model property: share_cp_daily_mass_matches_calendar,True,True

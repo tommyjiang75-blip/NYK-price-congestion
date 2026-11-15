@@ -1,0 +1,39 @@
+{
+  "figure": "subway_coverage_share_gaps",
+  "claim": "Within the non-airport/other universe, OD share departures differ by subway coverage at the two endpoints.",
+  "archetype": "single quantitative panel",
+  "asset_route": "cross-type inheritance from BarComparison; source comparison bars are incompatible with monthly share-gap points",
+  "pass_0": {
+    "style_baselines": "verbatim typography, color and export blocks",
+    "palette": "blue February diamonds and gray historical circles",
+    "spines": "left and bottom only",
+    "legend": "outside data area",
+    "individual_points": "all 11 historical observations for each of four classes"
+  },
+  "pass_1": {
+    "font_floor_pt": 7,
+    "font": "Arial, Helvetica, Liberation Sans fallback",
+    "conference_width_mm": 160,
+    "dimension_exception": "conference text width replaces the journal-specific 183 mm standard",
+    "formats": ["vector PDF with embedded TrueType", "300 dpi PNG"],
+    "axes_linewidth_pt": 0.6
+  },
+  "pass_2": {
+    "all_endpoint_combinations": true,
+    "all_historical_targets": true,
+    "zero_reference_visible": true,
+    "color_redundancy": "diamond versus circle and direct numeric policy labels",
+    "statistical_claim": "descriptive differences and full historical range, no formal significance test",
+    "signal_filter_exception": "no data are removed or changed to pass a visual effect-size threshold",
+    "excluded_trip_scope": "281057 trips with airport/other endpoints; all-trip results remain in policy_summary.csv"
+  },
+  "pass_3": {
+    "rendered_png_inspected": true,
+    "occlusion": "none",
+    "labels": "readable; complete endpoint labels and units",
+    "bounds": "all historical and policy values within displayed axes",
+    "colors": "policy marker and historical observations distinguishable without color"
+  },
+  "statistics_report": "figure_statistics.json",
+  "verdict": "ready with documented conference-dimension exception"
+}

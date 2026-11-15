@@ -1,0 +1,27 @@
+{
+  "data_source": "fold_share_gaps.csv",
+  "filter": {
+    "model": "balanced_ensemble",
+    "radius_m": 800,
+    "universe": "non_airport_other"
+  },
+  "all_four_endpoint_combinations_shown": true,
+  "all_11_historical_months_shown": true,
+  "n_definition": "one dot per 28-day target, not one dot per trip",
+  "historical_line": "full observed minimum to maximum; not a confidence interval",
+  "vertical_offsets": "deterministic visual separation in calendar order",
+  "center_statistic": "no historical average plotted",
+  "test": null,
+  "multiple_comparison_adjustment": "not applicable; descriptive plot",
+  "policy_sample_non_airport_other_trips": 3296455,
+  "trips_excluded_from_conditional_universe": 281057,
+  "all_trip_analysis_available": "policy_summary.csv, universe=all_trips",
+  "models_tuned_on": "eleven 2023 origins",
+  "historical_evaluation": "eleven 2024 origins",
+  "forecast_gap_days": 27,
+  "target_days": 28,
+  "retuned_for_coverage": false,
+  "master_format": "vector PDF",
+  "preview_dpi": 300,
+  "figure_width_mm_before_tight_export": 160
+}

@@ -127,9 +127,52 @@ python scripts/analyze_forecast_structure.py
 
 Results are in `outputs/audited_forecast_structure/`. The no-graph ensemble is
 a post-benchmark control. Conditional OD error uses observed totals for
-evaluation and is not an operational forecast. Group growth ratios distinguish
-composition discrepancies from a common monthly count adjustment; they do not
-identify a policy effect.
+evaluation and is not an operational forecast. Group growth ratios measure
+changes in composition relative to counterfactual counts.
+Their policy interpretation requires the assumptions stated in the manuscript.
+
+The subway-coverage analysis links frozen OD forecasts to the MTA entrance
+snapshot for August 2024. It uses coordinates and entry permissions, not
+route labels or later service schedules. Higher-coverage groups have at
+least 50% of their area within 800 metres of a subway entry point.
+The 400-metre and 1,200-metre radii provide sensitivity checks.
+Airport and other-location groups remain separate.
+
+```bash
+python scripts/analyze_transit_coverage.py
+python scripts/plot_transit_coverage.py
+```
+
+Results and source hashes are in `outputs/audited_transit_coverage/`.
+The output includes all 12 targets, three models, and three radii.
+The `all_trips` universe retains every trip.
+The `non_airport_other` universe excludes pairs with an airport or
+other-location endpoint and uses separate denominators.
+The figure shows all four endpoint combinations and all eleven historical
+targets. Lines show the full historical range, not confidence intervals.
+
+The spatial count analysis validates monthly counts from the archived forecasts.
+It reports all 20 origin groups, 20 destination groups, 400 OD pairs, and coverage classes.
+Historical metrics use only the eleven 2024 targets.
+Policy-period effects equal observed counts minus the no-policy counterfactual.
+Causal interpretation requires the assumptions in the manuscript.
+
+Run the analysis after the subway-coverage analysis:
+
+```bash
+python scripts/analyze_spatial_effects.py
+python scripts/validate_publication_results.py --require-265
+```
+
+Results are in `outputs/audited_spatial_effects/`.
+`group_effects.csv` and `od_effects.csv` contain the complete spatial results.
+`coverage_count_validation.csv` contains historical errors and policy-period count effects.
+Undefined percentages for zero observed counts remain empty. The output retains their count effects.
+
+The supplementary rolling calibration uses at least five complete historical targets available before each prediction cutoff.
+It evaluates August through December 2024 and uses all eleven 2024 targets for February 2025.
+`rolling_calibration_summary.csv` compares the original and calibrated forecasts on the same five validation targets.
+The calibration does not replace the primary forecasts or change their model parameters.
 
 ```bash
 python scripts/run_graph_calendar_evaluation.py

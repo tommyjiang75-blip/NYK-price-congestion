@@ -332,6 +332,132 @@ def main() -> None:
     )
     record("forecast structure: diagnostic interpretation documented", diagnostic_flags, diagnostic_flags)
 
+    transit_dir = outputs / "audited_transit_coverage"
+    transit = pd.read_csv(transit_dir / "fold_share_gaps.csv")
+    transit_summary = pd.read_csv(transit_dir / "policy_summary.csv")
+    coverage = pd.read_csv(transit_dir / "group_coverage.csv")
+    keys = ["target_month", "model", "radius_m", "universe"]
+    expected_sizes = transit.groupby(keys).size()
+    expected = np.where(expected_sizes.index.get_level_values("universe") == "all_trips", 5, 4)
+    complete = (len(transit) == 972 and len(expected_sizes) == 216
+                and np.array_equal(expected_sizes.to_numpy(), expected)
+                and sorted(transit.target_month.unique()) == EXPECTED_TARGETS + ["2025-02"]
+                and transit.model.nunique() == 3 and set(transit.radius_m) == {400, 800, 1200}
+                and not transit.duplicated(keys + ["flow_class"]).any())
+    record("transit coverage: all targets, models, radii and flow classes", len(transit), complete)
+    sums = transit.groupby(keys)[["actual_share_percent", "predicted_share_percent", "share_gap_pp"]].sum()
+    shares_ok = (np.allclose(sums.iloc[:, :2], 100, atol=1e-9)
+                 and np.allclose(sums.share_gap_pp, 0, atol=1e-9)
+                 and np.isfinite(transit.select_dtypes("number")).all().all())
+    record("transit coverage: complete shares conserve mass", bool(shares_ok), bool(shares_ok))
+    primary = transit_summary[(transit_summary.model == "balanced_ensemble")
+                              & (transit_summary.radius_m == 800)
+                              & (transit_summary.universe == "non_airport_other")]
+    higher = primary.set_index("flow_class").loc["higher_to_higher"]
+    paper_values = [
+        round(100 - higher.actual_share_percent, 2),
+        round(100 - higher.predicted_share_percent, 2),
+        round(-higher.share_gap_pp, 2),
+    ]
+    record("transit coverage: reported lower-coverage endpoint shares", paper_values,
+           paper_values == [2.16, 1.33, 0.84])
+    sensitivity = transit_summary[(transit_summary.universe == "non_airport_other")
+                                   & (transit_summary.flow_class == "higher_to_higher")]
+    exceeds_history = (len(sensitivity) == 9
+                       and (sensitivity.share_gap_pp < sensitivity.historical_min_pp).all())
+    record("transit coverage: reported comparison across all nine specifications",
+           len(sensitivity), bool(exceeds_history))
+    coverage_ok = (len(coverage) == 60 and coverage.groupby("radius_m").size().eq(20).all()
+                   and coverage.covered_area_fraction.between(0, 1).all())
+    record("transit coverage: fixed geometry covers all model groups", len(coverage), bool(coverage_ok))
+    transit_audit = json.loads((transit_dir / "run_audit.json").read_text())
+    flags_ok = (transit_audit["forecast_hyperparameters_retuned"] is False
+                and transit_audit["all_frozen_balanced_model_metrics_match"] is True
+                and transit_audit["group_thresholds_not_selected_on_outcomes"] is True
+                and transit_audit["geography"]["locations_without_geometry"] == [264, 265]
+                and transit["uses_target_outcomes_for_training"].eq(False).all())
+    record("transit coverage: fixed forecasts and declared spatial scope", flags_ok, flags_ok)
+
+    spatial_dir = outputs / "audited_spatial_effects"
+    spatial = pd.read_csv(spatial_dir / "validation_and_effects.csv")
+    spatial_months = pd.read_csv(spatial_dir / "monthly_counts.csv")
+    spatial_keys = ["model", "radius_m", "resolution", "unit"]
+    complete_spatial = (
+        len(spatial) == 495 and len(spatial_months) == 5940
+        and spatial.historical_targets.eq(11).all()
+        and not spatial.duplicated(spatial_keys).any()
+        and spatial_months.groupby(spatial_keys).size().eq(12).all()
+    )
+    record("spatial effects: complete frozen monthly spatial units",
+           len(spatial), bool(complete_spatial))
+    past = spatial_months[spatial_months.target_month.isin(EXPECTED_TARGETS)].copy()
+    past["absolute_error"] = (past.actual - past.predicted).abs()
+    historical = past.groupby(spatial_keys)[["actual", "absolute_error"]].sum()
+    recomputed = (100 * historical.absolute_error
+                  / historical.actual.replace(0, np.nan)).rename("recomputed")
+    checked = spatial.set_index(spatial_keys).join(recomputed)
+    record("spatial effects: validation WAPE excludes policy outcomes", True,
+           bool(np.allclose(checked.historical_monthly_count_wape_percent,
+                            checked.recomputed, equal_nan=True)))
+    class_counts = spatial[(spatial.model == "balanced_ensemble")
+                           & (spatial.radius_m == 800)
+                           & (spatial.resolution == "coverage_class")].set_index("unit")
+    expected_counts = {
+        "higher_to_higher": (3225209, 2725054, 500155),
+        "higher_to_lower": (28592, 18864, 9728),
+        "lower_to_higher": (21883, 9417, 12466),
+        "lower_to_lower": (20771, 8315, 12456),
+        "airport_or_other_endpoint": (281057, 305805, -24748),
+    }
+    count_table_matches = all(
+        tuple(round(class_counts.loc[name, field]) for field in (
+            "policy_observed", "policy_counterfactual", "policy_effect_trips")) == values
+        for name, values in expected_counts.items()
+    )
+    record("spatial effects: manuscript count-effect table agrees",
+           expected_counts, count_table_matches)
+    city_effect = spatial.loc[spatial.resolution.eq("citywide"), "policy_effect_trips"].iloc[0]
+    conservation = np.isclose(class_counts.policy_effect_trips.sum(), city_effect)
+    for resolution in ("origin", "destination", "od"):
+        conservation = conservation and np.isclose(
+            spatial.loc[spatial.resolution.eq(resolution), "policy_effect_trips"].sum(),
+            city_effect)
+    record("spatial effects: count effects conserve citywide total",
+           float(city_effect), bool(conservation))
+    calibrated = pd.read_csv(spatial_dir / "rolling_calibration_folds.csv")
+    calibrated_summary = pd.read_csv(spatial_dir / "rolling_calibration_summary.csv")
+    available = (
+        pd.to_datetime(calibrated.last_calibration_end_exclusive)
+        <= pd.to_datetime(calibrated.cutoff)
+    ).all()
+    calibration_design_ok = (
+        len(calibrated_summary) == 63 and len(calibrated) == 378
+        and available and calibrated_summary.validation_targets.eq(5).all()
+        and set(calibrated.target_month) == {
+            "2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-02"}
+        and calibrated.loc[calibrated.target_month.eq("2025-02"), "calibration_months"].eq(11).all()
+    )
+    record("spatial effects: rolling calibration respects cutoff and validation split",
+           len(calibrated), bool(calibration_design_ok))
+    lower = calibrated_summary[
+        calibrated_summary.model.eq("balanced_ensemble")
+        & calibrated_summary.radius_m.eq(800)
+        & calibrated_summary.unit.eq("any_lower_excluding_airport_other")].iloc[0]
+    calibrated_values = [
+        round(lower.base_monthly_count_wape_percent, 2),
+        round(lower.calibrated_monthly_count_wape_percent, 2),
+        round(lower.policy_calibrated_effect_trips),
+    ]
+    record("spatial effects: reported supplementary calibration agrees",
+           calibrated_values, calibrated_values == [23.10, 15.15, 22826])
+    spatial_audit = json.loads((spatial_dir / "run_audit.json").read_text())
+    spatial_flags = (
+        spatial_audit["hyperparameters_retuned"] is False
+        and spatial_audit["historical_metrics_exclude_policy"] is True
+        and spatial_audit["supplementary_calibration"]["primary_forecast_replaced"] is False
+    )
+    record("spatial effects: frozen primary model retained", spatial_flags, spatial_flags)
+
     properties = json.loads(
         (
             outputs

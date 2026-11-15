@@ -1,0 +1,38 @@
+{
+  "primary_radius_m": 800,
+  "sensitivity_radii_m": [
+    400,
+    800,
+    1200
+  ],
+  "higher_coverage_area_threshold": 0.5,
+  "airport_or_other_groups": [
+    15,
+    20
+  ],
+  "targets": [
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-02"
+  ],
+  "models": [
+    "balanced_ensemble",
+    "annual_seasonal",
+    "calendar_ridge"
+  ],
+  "forecast_hyperparameters_retuned": false,
+  "analysis_extension_after_original_benchmark": true,
+  "group_thresholds_not_selected_on_outcomes": true,
+  "primary_model": "balanced_ensemble",
+  "historical_reference_months": 11,
+  "formal_causal_or_significance_test": null
+}

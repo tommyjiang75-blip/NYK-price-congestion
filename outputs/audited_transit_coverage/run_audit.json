@@ -1,0 +1,90 @@
+{
+  "primary_radius_m": 800,
+  "sensitivity_radii_m": [
+    400,
+    800,
+    1200
+  ],
+  "higher_coverage_area_threshold": 0.5,
+  "airport_or_other_groups": [
+    15,
+    20
+  ],
+  "targets": [
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-02"
+  ],
+  "models": [
+    "balanced_ensemble",
+    "annual_seasonal",
+    "calendar_ridge"
+  ],
+  "forecast_hyperparameters_retuned": false,
+  "analysis_extension_after_original_benchmark": true,
+  "group_thresholds_not_selected_on_outcomes": true,
+  "primary_model": "balanced_ensemble",
+  "historical_reference_months": 11,
+  "formal_causal_or_significance_test": null,
+  "source_manifest": {
+    "retrieved_at_utc": "2026-11-14T22:31:13.739926+00:00",
+    "geography_reference": "August 2024; see MTA overview",
+    "later_route_changes_used": false,
+    "files": {
+      "entrances.csv": {
+        "url": "https://data.ny.gov/api/views/i9wp-a4ja/rows.csv?accessType=DOWNLOAD",
+        "bytes": 280155,
+        "sha256": "0ad1299502ac29848b2f9798af7f2449a4f51966222f2aa96c154706597842e2"
+      },
+      "metadata.json": {
+        "url": "https://data.ny.gov/api/views/i9wp-a4ja.json",
+        "bytes": 29540,
+        "sha256": "81c87f9742770a6008cf1fb91ebbac7f88a5a7145c94d31e567951e496c0b00d"
+      },
+      "overview.pdf": {
+        "url": "https://data.ny.gov/api/views/i9wp-a4ja/files/0ec286d8-636f-43a0-89b1-ffa0b1695047?download=true",
+        "bytes": 133012,
+        "sha256": "14ed680c643beaa01c1db9eb4b50a24ccd3a55379ea4b7155449dd716b97db3f"
+      }
+    }
+  },
+  "geography": {
+    "source_rows": 2120,
+    "sir_rows": 66,
+    "non_entry_subway_rows": 48,
+    "usable_subway_entry_rows": 2006,
+    "unique_entry_points": 1996,
+    "duplicate_coordinates_merged": 10,
+    "zone_shapes_repaired": 0,
+    "locations_without_geometry": [
+      264,
+      265
+    ],
+    "area_projection": "EPSG:32618",
+    "buffer_quad_segs": 16,
+    "shapefile_component_sha256": {
+      ".shp": "70a5ec90bf0b6a4609b0846638e5331fee861830633cf29c4f6ed846d5d4c2ea",
+      ".shx": "830c7309d34c9a617757a3c821f9fc3868c9442a239ea855cd4e49f3b566597c",
+      ".dbf": "d57560e494d92ce01cbf4a7f36ab977cecdee11769b9ad2c4499b929def8bb08",
+      ".prj": "d1c8390206ce5d557a5908a3a0ce7dd915fbcd12cf73a779b78280bf61cb330c"
+    },
+    "coverage_is_area_not_population_or_trip_weighted": true,
+    "straight_line_distance_not_walking_network_distance": true,
+    "fixed_august_2024_geography_used_for_all_historical_annotations": true
+  },
+  "input_daily_cache_sha256": "5e05fa7eedb8fb5fa6aaf460be464dbc10e3127f1485c2f8b95055a6b097936d",
+  "mapping_sha256": "71a1900c562777867cefc55953aae761fe9ff2aace20f9f4d4a9bc12c1c12b70",
+  "group_summary_rows": 972,
+  "od_rows": 4800,
+  "all_frozen_balanced_model_metrics_match": true,
+  "max_partition_share_gap_sum_error": 5.241293510316325e-14
+}
