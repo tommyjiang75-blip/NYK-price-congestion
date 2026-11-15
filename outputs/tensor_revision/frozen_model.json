@@ -1,0 +1,25 @@
+{
+  "configuration": {
+    "rank": 32,
+    "spatial": 0.001,
+    "temporal": 0.001,
+    "ridge": 0.0001,
+    "weight_power": 0.5,
+    "seasonal": false,
+    "iterations": 2000,
+    "seed": 101,
+    "graph_neighbors": 0,
+    "annual_prior": 0.0,
+    "calendar_ridge": 10,
+    "nonnegative_spatial": false,
+    "balanced_initialization": true
+  },
+  "selection": "minimum 2023 mean monthly OD WAPE",
+  "timestamp_utc": "2026-11-15T02:29:12.792795+00:00",
+  "development_sha256": {
+    "balanced": "837fad5799758f6a746e557e8d149efba95ed14b430244018c6afc223ddbebfa"
+  },
+  "source_sha256": "868359c8a4a6232ab2ae16e346d87b1bff7b6f39b9926d1524b9c34661467133",
+  "evaluation_status": "2024 reused benchmark; January 2024 additional target",
+  "policy_outcomes_used": false
+}

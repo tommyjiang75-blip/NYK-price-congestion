@@ -1,0 +1,13 @@
+{
+  "target": "CASPT & TransitData 2027, 160 mm text width",
+  "source_data": "outputs/tensor_revision/{balanced,analysis,efficiency}",
+  "n": "11 monthly targets; new-model monthly metrics average three seed-specific errors, not forecasts",
+  "rank_curve": "All five ranks at fixed ridge 10, spatial/weekly .001, unweighted loss; selected weighted model is reported separately",
+  "intervals": "Coverage lines span the eleven historical errors; not confidence intervals",
+  "significance": "No significance markers; paired month comparisons are in analysis/paired_comparisons.csv",
+  "filtering": "January additional target reported separately; no original monthly target or OD pair omitted",
+  "baseline": "Existing balanced ensemble and five-seed original CP",
+  "design": "Semantic colors plus marker shapes; vector PDF and 300 dpi PNG",
+  "visual_review": "Reviewed at submission width: labels, legends, clipping, signed scales, and all six figures; main PDF reviewed page by page",
+  "data_integrity": "All 400 OD pairs shown; low-variance sensitivity results retained without artificial amplification"
+}

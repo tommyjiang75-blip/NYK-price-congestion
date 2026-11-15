@@ -1,0 +1,863 @@
+{
+  "python": "3.13.12",
+  "platform": "Linux-6.8.0-79-generic-x86_64-with-glibc2.39",
+  "cpu": "AMD EPYC 9354 32-Core Processor",
+  "packages": {
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "pandas": "3.0.3",
+    "matplotlib": "3.11.1",
+    "pyarrow": "23.0.1"
+  },
+  "timing_protocol": "Isolated processes; OPENBLAS_NUM_THREADS=1 and OMP_NUM_THREADS=1",
+  "files": {
+    "outputs/tensor_revision/ablation/folds.csv": {
+      "bytes": 36521,
+      "sha256": "fba78e3ae156ef81df2c55b6b3605e59fe51647d4d7b658e1d3218e2b4ed5d10"
+    },
+    "outputs/tensor_revision/ablation/summary.csv": {
+      "bytes": 1388,
+      "sha256": "0a1c5c3f7509b695bc99c301c2df2f7a84640ad7e9c40cc584ac4e1c168281ee"
+    },
+    "outputs/tensor_revision/analysis/additional_january.csv": {
+      "bytes": 1751,
+      "sha256": "55de9e02a1b6f4760f6cf941a739a650560e029eecc2a77dca47de3e4a756a23"
+    },
+    "outputs/tensor_revision/analysis/calibration_folds.csv": {
+      "bytes": 32709,
+      "sha256": "3a1a1626859619124b8da0b86f9b85ffeafc6b3a76d56e83d4dc2115d50996dd"
+    },
+    "outputs/tensor_revision/analysis/calibration_summary.csv": {
+      "bytes": 5795,
+      "sha256": "e1d47481b8adb9b3dcafca860dbe03d241b7fa66f54bc6288b7b3474444088e1"
+    },
+    "outputs/tensor_revision/analysis/comparison.csv": {
+      "bytes": 1688,
+      "sha256": "2da114c1748858745f46d31d76371bfd78aa6e18a4a3165ee25b4679ba5cc14d"
+    },
+    "outputs/tensor_revision/analysis/composition.csv": {
+      "bytes": 1226,
+      "sha256": "310907c792447a23a1dacb91dfad44cab935ad6cea60b519ebda05bc79c88d8e"
+    },
+    "outputs/tensor_revision/analysis/group_months.csv": {
+      "bytes": 103429,
+      "sha256": "19733689be4b760e14c4a8fadc5eaa3c277dab35265dccff5316cf984b8c68e2"
+    },
+    "outputs/tensor_revision/analysis/group_summary.csv": {
+      "bytes": 12391,
+      "sha256": "2561f3b30b3c5ef1f67caf8e94e677af744f94c15bfe0b511f87981b7355b7a2"
+    },
+    "outputs/tensor_revision/analysis/monthly_metrics.csv": {
+      "bytes": 19552,
+      "sha256": "9f63e740c658be01eeb8b65f2836f78d1f7b1bbc20bdb28c4633296f912f7c73"
+    },
+    "outputs/tensor_revision/analysis/paired_comparisons.csv": {
+      "bytes": 1586,
+      "sha256": "211029b3303458142037d3c9bb38c9b517384452fb22729781f8796a9b716e3a"
+    },
+    "outputs/tensor_revision/analysis/policy_od.csv": {
+      "bytes": 19277,
+      "sha256": "079b46883879feb19c9f67925fafb4e0fd160a8abf43eed2f819fb32ef6a75df"
+    },
+    "outputs/tensor_revision/analysis/travel_time.csv": {
+      "bytes": 6180,
+      "sha256": "7af7dc7fbc00e9a6dca21365be5402f8f2d93d66de0882ca4506dffa9e8375e7"
+    },
+    "outputs/tensor_revision/audit/convergence_and_extrapolation.csv": {
+      "bytes": 4621,
+      "sha256": "a0134d3fa79df040499b8262d9ac2b2577141a86f722dd57fc82b2ca48cf4ec3"
+    },
+    "outputs/tensor_revision/audit/normalization_trace.csv": {
+      "bytes": 452398,
+      "sha256": "4f7e564b11623f57796f25d6a8476f58e56a01c627a636653bccf14060cef95c"
+    },
+    "outputs/tensor_revision/audit/summary.json": {
+      "bytes": 149,
+      "sha256": "d276a327068982deefdef6b03735d3e87b4bbf6acb85754845d71eae8c4d96e7"
+    },
+    "outputs/tensor_revision/balanced/folds.csv": {
+      "bytes": 144820,
+      "sha256": "837fad5799758f6a746e557e8d149efba95ed14b430244018c6afc223ddbebfa"
+    },
+    "outputs/tensor_revision/balanced/summary.csv": {
+      "bytes": 5201,
+      "sha256": "8dcbfa8bb961a6b3591e4b505d696237ebe5b61ca3a2f6641ac05e7eb2cc08fb"
+    },
+    "outputs/tensor_revision/balanced_grid.json": {
+      "bytes": 7804,
+      "sha256": "e03659f8726fb9f8e1aa8b6c2911c476187b664f717bf4ebb3d06f31896a4af5"
+    },
+    "outputs/tensor_revision/calendar_control/development.csv": {
+      "bytes": 11984,
+      "sha256": "5c640020ce794df24fc821b1e45f3e1247e9b57cc8618ff7331f5e4d798ed3df"
+    },
+    "outputs/tensor_revision/calendar_control/evaluation.csv": {
+      "bytes": 3587,
+      "sha256": "3c8a48849e391c0cec0210826be3efdb5ea1824121676bd20261d33f17edefdc"
+    },
+    "outputs/tensor_revision/calendar_control/frozen.json": {
+      "bytes": 49,
+      "sha256": "e250376642ab1ae3e9a1b0c70108cdbf2f42ca6198f831ba57274b1ca73a1c2d"
+    },
+    "outputs/tensor_revision/candidate_grid.json": {
+      "bytes": 8796,
+      "sha256": "f06071ec2774bd3d54260f759438f3010c0b2feffaf1a56d42f5d2d26cec1083"
+    },
+    "outputs/tensor_revision/development/folds.csv": {
+      "bytes": 245169,
+      "sha256": "1b874ef951a32cbfe361db2f9b6796c4a44914901dfa80d53a18276a86f41681"
+    },
+    "outputs/tensor_revision/development/summary.csv": {
+      "bytes": 8609,
+      "sha256": "939b958c9c27fad9367adf02cb9c200ddcf9e8478a26d728a01c5b488277d378"
+    },
+    "outputs/tensor_revision/distance/folds.csv": {
+      "bytes": 7895,
+      "sha256": "fb41b3b45c9550dde2bd5deb29c0fad0a535ceb24fc840f6c12cf0e0824faf6b"
+    },
+    "outputs/tensor_revision/distance/ratios.csv": {
+      "bytes": 859,
+      "sha256": "36cc20a8f46d118390a37bfc907e68d03d613c81c05efa926eb29f1024900a07"
+    },
+    "outputs/tensor_revision/efficiency/measurements.csv": {
+      "bytes": 8811,
+      "sha256": "cb99e3153b51bedafc912fd15835fa46920b0c5f376c09573e67b9ebc26cc6ea"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/annual_seasonal_2024-01.npz": {
+      "bytes": 34976,
+      "sha256": "b68e0e2bbef568df36d4ac1b3846922bd6e3da23ddd365e69505cfeeb1db6199"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/annual_seasonal_2024-02.npz": {
+      "bytes": 35415,
+      "sha256": "2a24ac3733b9a82a4cdbe2cb8a6a470216dfe3063480c096caeadd35b9254719"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/annual_seasonal_2024-03.npz": {
+      "bytes": 36137,
+      "sha256": "36a5ba0c8b22c658dd0082eaff03bed0fa621fbf10688f3e784356dbb74111e0"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/annual_seasonal_2024-04.npz": {
+      "bytes": 36230,
+      "sha256": "a9affd171bec01a6c35a863305f59276d26861fda76263baf7e3d1eb16e7d737"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/annual_seasonal_2024-05.npz": {
+      "bytes": 36832,
+      "sha256": "6389001fb059ebe9229d0504e14358c894b327e6b71cd1c732de43f4a62b6d36"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/annual_seasonal_2024-06.npz": {
+      "bytes": 36445,
+      "sha256": "9bdc564cf82a90a0ffadb01ff97f1b95de21af6d771b91457cd2f52ca95a26a5"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/annual_seasonal_2024-07.npz": {
+      "bytes": 35641,
+      "sha256": "51f432886acb28a5c95778fd63709f0562a9640d30262850c60cb7c142f4b828"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/annual_seasonal_2024-08.npz": {
+      "bytes": 35439,
+      "sha256": "4ceb00831cb1f1527c2fa5d6d287c98a21110639c7048c6d67cf944126c2cf62"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/annual_seasonal_2024-09.npz": {
+      "bytes": 36166,
+      "sha256": "96f7e29f90fe83363674af67007922b59b513b8d43df55e8fd721be41a0abe1b"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/annual_seasonal_2024-10.npz": {
+      "bytes": 36733,
+      "sha256": "64b85952bc66bc540dc803f4d14c7cc3b586f1d4f23203fe76ebe78844987560"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/annual_seasonal_2024-11.npz": {
+      "bytes": 36385,
+      "sha256": "1f2471841d5b1802cd6af4b7534f0e1c6c2fa4675729ca4576119e58f194af1e"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/annual_seasonal_2024-12.npz": {
+      "bytes": 36392,
+      "sha256": "a9ab784cd00795766a19f8d9462c2d067c0a54f2e3ad7f8809dae124015ac269"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/balanced_ensemble_2024-01.npz": {
+      "bytes": 75525,
+      "sha256": "573d96f7af1bbd09abde3a5f5cb282868e8bd8452c96242af194620e8733a12f"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/balanced_ensemble_2024-02.npz": {
+      "bytes": 83804,
+      "sha256": "10da46f77ff608dc0de0e4f1ff424dfd1114c508bbd37074daf98e07c344401b"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/balanced_ensemble_2024-03.npz": {
+      "bytes": 82122,
+      "sha256": "42ad11d0e55e7e92d9ca40e87195d7fb261978ea6586ec0caaaccd238f4275c2"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/balanced_ensemble_2024-04.npz": {
+      "bytes": 88546,
+      "sha256": "04a18237b4e53d1a861e782db3417827734207183c1722bb9ae15724d64a7da8"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/balanced_ensemble_2024-05.npz": {
+      "bytes": 95194,
+      "sha256": "d0192f2b7df4521c2fef994b2deb7f93ea16f2dab5569ead154d3d4f76f4b877"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/balanced_ensemble_2024-06.npz": {
+      "bytes": 87733,
+      "sha256": "dfc11a1fc720cb1704137bdf96fcc3676e1726f47377ca664315c3821394ea66"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/balanced_ensemble_2024-07.npz": {
+      "bytes": 89554,
+      "sha256": "6be30c86d30442d274fb11ff56e7c73947b4ed6c7233933bba0e1c0f5cf4992e"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/balanced_ensemble_2024-08.npz": {
+      "bytes": 89888,
+      "sha256": "f5fc9ea59332053486b704140225320e57f53e8ff9ab5c7dbb78c15a6497db44"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/balanced_ensemble_2024-09.npz": {
+      "bytes": 89573,
+      "sha256": "13303788d9660c5ab248a2f015c40c48bfa733c62a7ffe2bded3dc4ff73b789b"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/balanced_ensemble_2024-10.npz": {
+      "bytes": 90128,
+      "sha256": "a411e1461d7438a76f23b9280563460c804356a506f8ace4fec3bf0a29c8178b"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/balanced_ensemble_2024-11.npz": {
+      "bytes": 93954,
+      "sha256": "616ae1ddc8ff9b15791a9f15731d848c868a468efe6b4d2123ae70df743de442"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/balanced_ensemble_2024-12.npz": {
+      "bytes": 91416,
+      "sha256": "554dff2d1166108fab23cd22381a56542486764384d105526e77ac52c5f6f278"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/calendar_ridge_2024-01.npz": {
+      "bytes": 91397,
+      "sha256": "1d24e7d6f7bbaff7cd8ca2ce4c9f761868da33d8beca35a62a9c0e45ec917ed7"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/calendar_ridge_2024-02.npz": {
+      "bytes": 94637,
+      "sha256": "381cc7bf2b3fe788c5b6954fb95fcaa6227e918e8c3c61996280e3682faeb0db"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/calendar_ridge_2024-03.npz": {
+      "bytes": 93459,
+      "sha256": "38a55564c25ac8553b42b25be2102ccedba68ccd13eadd526168d679b7587de8"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/calendar_ridge_2024-04.npz": {
+      "bytes": 96514,
+      "sha256": "8d3494b8841b39bdcca606a7e6acd0e33f5282c7464ad0f538aef46b4385fad6"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/calendar_ridge_2024-05.npz": {
+      "bytes": 99256,
+      "sha256": "940116016256126e55edba00ee4223e6edeb226ab5be3b91537791cf3a1b7ffc"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/calendar_ridge_2024-06.npz": {
+      "bytes": 97965,
+      "sha256": "162966e8d725d8a9acb2f51597491323cd05549707722dd7cbc8a2f39fbdd3bc"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/calendar_ridge_2024-07.npz": {
+      "bytes": 97623,
+      "sha256": "01054efede8a97f4e22e9ac3317c3eccb388d6083453abd01c3f78f01bc9e5b1"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/calendar_ridge_2024-08.npz": {
+      "bytes": 96695,
+      "sha256": "dd64bb64525220370e4a7c9835cab386629ced208ee4561e4d3dc0d8a3b3da8b"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/calendar_ridge_2024-09.npz": {
+      "bytes": 95950,
+      "sha256": "64a7126452ed1ff9b6ed8ee3ea83ae3996526fd40a95223139959ea96efe44b0"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/calendar_ridge_2024-10.npz": {
+      "bytes": 97230,
+      "sha256": "4339784981ce06cef55efcf9bd8a94672253fe70302b58c54fe10dbb26da2530"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/calendar_ridge_2024-11.npz": {
+      "bytes": 99473,
+      "sha256": "9c0b6fd2d860e8cd309ebfe51c3899a5bdf47f946f8931e37d6196bd7aa074fe"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/calendar_ridge_2024-12.npz": {
+      "bytes": 97823,
+      "sha256": "a1f567e9cf351c0f66860767ca345a88cd094ec00154ebd0d141eef9be78f3db"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/graph_calendar_2024-01.npz": {
+      "bytes": 72253,
+      "sha256": "edbea0766a76ea1b89e0d65e95aa7227cef08fcdf3c26526d8be188978854edb"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/graph_calendar_2024-02.npz": {
+      "bytes": 81190,
+      "sha256": "cb8e29211c801fa1c8d22c906e2f991a39a372cf87217e6866d2fe06bf730b1e"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/graph_calendar_2024-03.npz": {
+      "bytes": 79713,
+      "sha256": "9a88d789f950fd85897ae7f45f43f99469a5798ef72b65294431f1b3bc385caf"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/graph_calendar_2024-04.npz": {
+      "bytes": 87320,
+      "sha256": "b19e6024b2d9e1977ca3a455a39024a8be687160aec014785fa2f2d2a96bd674"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/graph_calendar_2024-05.npz": {
+      "bytes": 94665,
+      "sha256": "f968e59bd65dd498c543965bbd4d990e35ecedde8063eca904b7a040966c978d"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/graph_calendar_2024-06.npz": {
+      "bytes": 86312,
+      "sha256": "3524469b02f6d9dca5e052da76fdfb3da8ad1652d8e99b587d8898f57ec5d135"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/graph_calendar_2024-07.npz": {
+      "bytes": 88345,
+      "sha256": "45da90414007b42753a6225010ce9cea24758f8c3627242cb42c79d342586fd5"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/graph_calendar_2024-08.npz": {
+      "bytes": 88838,
+      "sha256": "aabc29ee468447c2b72701132790b54cc46d7693b0df434ab75f91ef537664c4"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/graph_calendar_2024-09.npz": {
+      "bytes": 88630,
+      "sha256": "c3d8c81c2b395f387568ea4458161d6d05baffe0d86907999d95dde4ffe82e84"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/graph_calendar_2024-10.npz": {
+      "bytes": 89060,
+      "sha256": "420ef9d7faf4b5c3d01b55658abe571c025ad5a43a840d944c5c9e609ca622a9"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/graph_calendar_2024-11.npz": {
+      "bytes": 93640,
+      "sha256": "f9f5973318ff9087c898a8c65093058b961c88c76a66f574a349ab566735f8e0"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/graph_calendar_2024-12.npz": {
+      "bytes": 90626,
+      "sha256": "585fb8c66b9637ecb110e8b735934ba501a04202259340e6fd78d9536f0e6383"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/weekday_mean_2024-01.npz": {
+      "bytes": 23955,
+      "sha256": "17f1d88bcabf9460b915321e088aa4dca543558ca1216d6f9ebcb4cf4f5073c8"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/weekday_mean_2024-02.npz": {
+      "bytes": 24162,
+      "sha256": "0e22089c235d636383bf4a2fa8e676d80e9f141437e731365edadf5e3d5df5ae"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/weekday_mean_2024-03.npz": {
+      "bytes": 24696,
+      "sha256": "f085465125b3c31dffd0551b42923c932ddf0ce84e8f127e538d9388aafaf970"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/weekday_mean_2024-04.npz": {
+      "bytes": 24787,
+      "sha256": "f7086c402c950fadb2aa2f6a5c405ef8df52dbafffae47be6bbdcc0ea201ef55"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/weekday_mean_2024-05.npz": {
+      "bytes": 25050,
+      "sha256": "d99a190c5d624e47ee2c1b95e1a28ff4288a54a9d816443f78436530426b89d2"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/weekday_mean_2024-06.npz": {
+      "bytes": 24972,
+      "sha256": "be7a3533e2c274fe8f08788621fedbf9cbaccb0bb48b70a6fc5483d8d63c3797"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/weekday_mean_2024-07.npz": {
+      "bytes": 24789,
+      "sha256": "b661b16fa4993ea712ff2a75f210129755fe03927ffc65171dd0a866d065caad"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/weekday_mean_2024-08.npz": {
+      "bytes": 24678,
+      "sha256": "1f45b916e68f84a9e27a14152e3f2dccb616d286a2d66859fb67b42b9f128eb9"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/weekday_mean_2024-09.npz": {
+      "bytes": 25449,
+      "sha256": "15978c209bcd9f76836f7a031da062cd73b1e8a96f1e60d8980127487fc6e796"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/weekday_mean_2024-10.npz": {
+      "bytes": 25246,
+      "sha256": "a143e8ba6d64e15d36d40e5148aaaf81ee6d815fada13fd67e00a826ec1537dd"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/weekday_mean_2024-11.npz": {
+      "bytes": 25220,
+      "sha256": "68923ae4cfcadecbb17cf92051851ad5033a32acd145c0fb7af4187f5b820ea3"
+    },
+    "outputs/tensor_revision/evaluation/baseline_forecasts/weekday_mean_2024-12.npz": {
+      "bytes": 25249,
+      "sha256": "191aebdceec1fc6a08fa149112706216acc17052f08f1a2db534ceefb87ae3d0"
+    },
+    "outputs/tensor_revision/evaluation/baselines.csv": {
+      "bytes": 53385,
+      "sha256": "ad91e519952571728ea987ba953123d9422a0b58d1586d27a5b3777dea167d47"
+    },
+    "outputs/tensor_revision/evaluation/cp_additional_seeds.csv": {
+      "bytes": 23578,
+      "sha256": "a3568e5616ec7054006b316e007ed5fbb2403fff298b2e51959e8b213ad8e7f4"
+    },
+    "outputs/tensor_revision/evaluation/folds.csv": {
+      "bytes": 20447,
+      "sha256": "2b72a710d49b7bfebcae3ddd56149dca450225e11adb9fc9c89025d2b3c2252b"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed101_2024-01.npz": {
+      "bytes": 125093,
+      "sha256": "59c38af82ada17086f7cef9747d4ef47d5a5a5a47882a94617a04590c35f3160"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed101_2024-02.npz": {
+      "bytes": 125222,
+      "sha256": "d49d09df031bec153ccd18fa19525156b82a3df2a4008885098436bd4d54bb59"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed101_2024-03.npz": {
+      "bytes": 123804,
+      "sha256": "44283f1b508b8162ce1458d1e68e97ffd3bfdf3e5e77868825bb4322f89e2174"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed101_2024-04.npz": {
+      "bytes": 126742,
+      "sha256": "ce8fad27bda563adc20ef79b3d9dbc28971954325d1daa5550bd89edd34a0b44"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed101_2024-05.npz": {
+      "bytes": 126813,
+      "sha256": "f12ff279a167aa8d61dca1b2b55c25211ea817c1d353cb5e57dc320a7c52084a"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed101_2024-06.npz": {
+      "bytes": 127618,
+      "sha256": "066a69e640003efa707c56f749e70028f8907572e9acff27f0e2d4236e303bb1"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed101_2024-07.npz": {
+      "bytes": 127317,
+      "sha256": "2dea8d5f8669fd277def3009157ddff2c7f6216e91498637336977fcd2024132"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed101_2024-08.npz": {
+      "bytes": 126737,
+      "sha256": "ab55026ec14abe318997876dbcf47bc1979f4a7deadbbbdc9b7673afb6e5deb0"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed101_2024-09.npz": {
+      "bytes": 127148,
+      "sha256": "c517805b8850b36f4cf8db829cc9d4bcbb8348f0782e5445f0d6b269f1683c48"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed101_2024-10.npz": {
+      "bytes": 126036,
+      "sha256": "5583093e4b086d6968def4b83e277767b648d76b6de210e042b0e49529cea524"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed101_2024-11.npz": {
+      "bytes": 125822,
+      "sha256": "a0b32e5cc1f41b320b86451bc86d1eeadd628b5b6a87b3c24c4d05b857a63f3d"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed101_2024-12.npz": {
+      "bytes": 127147,
+      "sha256": "9da4ae30ef9a8c8cea9161c4ff6666c6f6aedc009371636b99200d76e7da8ea6"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed202_2024-01.npz": {
+      "bytes": 125135,
+      "sha256": "47b624c550e359057b4c41d1120cddaadfe69691ea5373f6faa12906b848149d"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed202_2024-02.npz": {
+      "bytes": 124635,
+      "sha256": "4504e187c8c38e81f6b65bb64504843d9eefc98eb1a06823407eefaa33b88505"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed202_2024-03.npz": {
+      "bytes": 125371,
+      "sha256": "210daa7f4cdf80bdf7070705acc72ea681dffef04a9b6949dbf5a36661559a36"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed202_2024-04.npz": {
+      "bytes": 127409,
+      "sha256": "129c524cd47741c845d108e5577a1613e1bf15a4712ceca2e39a2c02e1b9a28c"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed202_2024-05.npz": {
+      "bytes": 127370,
+      "sha256": "5f3af1db37b066cadee8a3f6ec714f5fead40cc692cbf8526b6304695ba89b28"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed202_2024-06.npz": {
+      "bytes": 127371,
+      "sha256": "4a57d7fcd8586b56abd1da498f6b06a8ded5dec5955799af524fabaab1695012"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed202_2024-07.npz": {
+      "bytes": 127224,
+      "sha256": "908a0dbc6a623125588f53622e2fafe1975008e4aa40188192bd987cd250f477"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed202_2024-08.npz": {
+      "bytes": 126599,
+      "sha256": "d699dbe13090b78845e491c8beab48750b2fbc6d164adf963fabd1980b7e1ba3"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed202_2024-09.npz": {
+      "bytes": 127302,
+      "sha256": "1f950f15a0c921a3b3eb894589560fb178a5e28b105f7bec6ed2f489df7d7a03"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed202_2024-10.npz": {
+      "bytes": 127127,
+      "sha256": "009ebb1d5d4fcc1b448164b8f983a062c34aacf2d7dafae14d662685682573ee"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed202_2024-11.npz": {
+      "bytes": 126032,
+      "sha256": "1c7dfe1110290dc7b1e219f756587b3d864b037862f04038dd3acb8430a67d95"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed202_2024-12.npz": {
+      "bytes": 125985,
+      "sha256": "1e77a09d58b5c8a4fc11275eed6a4999c9c88e20ca09e28a2708062471485fc8"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed303_2024-01.npz": {
+      "bytes": 125386,
+      "sha256": "66f436cbcf6af3c80639ad0fd8207b6539fc5c470f3405f6322389f53e7ac950"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed303_2024-02.npz": {
+      "bytes": 125804,
+      "sha256": "bf8da5214093dce6a2f390267aeddbfe12f9426bd550e9d93bfffc52c05435f3"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed303_2024-03.npz": {
+      "bytes": 124887,
+      "sha256": "6a5f7db5c5ad8dc21829e0c66626ff8508904d9eaadf97baa4531b17fd8313a9"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed303_2024-04.npz": {
+      "bytes": 127238,
+      "sha256": "98dd0d6ab68f9a7df1dd6fad9a029918643340f77d6ca12e91be01e9b3527f71"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed303_2024-05.npz": {
+      "bytes": 127401,
+      "sha256": "be03fb0dcc0287029f6177ee20baa3fc7fb9a8027db1ab6966a6aae2c4dce944"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed303_2024-06.npz": {
+      "bytes": 127722,
+      "sha256": "9883d730bb5989efc1228780266154b7daa744cdc545e1e564c58292104c63d7"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed303_2024-07.npz": {
+      "bytes": 127390,
+      "sha256": "1d71147a599d2b995a58c827c57a916dfb4562c10f3e3e4783f1c65bf4b718c3"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed303_2024-08.npz": {
+      "bytes": 127320,
+      "sha256": "4d4d455d751abfea701c2ccefa4b3910d1a32a9f740afc1973bc9b08419565a1"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed303_2024-09.npz": {
+      "bytes": 127391,
+      "sha256": "f565fcbfa673d5929b69451233bebf3676f0e7b12ab792f1cdfe983afce8414d"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed303_2024-10.npz": {
+      "bytes": 126879,
+      "sha256": "3f8f91cf426c6be7b2eea93a2849a08d18110d22b56b5252e55759d42b22f578"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed303_2024-11.npz": {
+      "bytes": 126032,
+      "sha256": "59df97a0bae06bb44bb725ba0933fc80a1432f5f74a73104e88f01549919e35b"
+    },
+    "outputs/tensor_revision/evaluation/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed303_2024-12.npz": {
+      "bytes": 126588,
+      "sha256": "f14e5845810136d5f2e7fbc0ee7bbe8dbf7bcea24487d9ea3e4e31dcaee60b52"
+    },
+    "outputs/tensor_revision/evaluation/summary.csv": {
+      "bytes": 343,
+      "sha256": "908f1a61791f776af2b3a97bfaa34ce1636ac41d543b2dbe279b9374a3be95b1"
+    },
+    "outputs/tensor_revision/figures/figure_statistics.json": {
+      "bytes": 1110,
+      "sha256": "0fad9fe54e32c03c0dbc20b06518c1dfde5524d94ff3d36fb5625027bf2ca4d7"
+    },
+    "outputs/tensor_revision/final_grid/folds.csv": {
+      "bytes": 220218,
+      "sha256": "f15c1a332ba9c5e6f226d7502f3a92d1f6fd4e6020edce8584b1e446e5f3bc2e"
+    },
+    "outputs/tensor_revision/final_grid/summary.csv": {
+      "bytes": 7750,
+      "sha256": "80d20f3ac4f7d5193a187b165a27b622bfa4a1ae1878bbc5816132dff1789fe7"
+    },
+    "outputs/tensor_revision/final_grid_grid.json": {
+      "bytes": 10673,
+      "sha256": "f32ace3e1a3e5d4571e0a53cf654e4f87f8cc141bdd110c456522d7fb48ca793"
+    },
+    "outputs/tensor_revision/frozen_model.json": {
+      "bytes": 768,
+      "sha256": "523dbdd3479f10101c9b5d59550ae4e7fde7ea5c778efc507881cd43eaead027"
+    },
+    "outputs/tensor_revision/nested_january/folds.csv": {
+      "bytes": 1059,
+      "sha256": "48ecee8c818f31505d231fc5cef4c12352534c86db32efd5d5fb249f75fda703"
+    },
+    "outputs/tensor_revision/nested_january/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed101_2024-01.npz": {
+      "bytes": 125093,
+      "sha256": "59c38af82ada17086f7cef9747d4ef47d5a5a5a47882a94617a04590c35f3160"
+    },
+    "outputs/tensor_revision/nested_january/selection.json": {
+      "bytes": 656,
+      "sha256": "78b2dea0b6e886a19f71debee6478bc075b5e7ac6dbb2374e660c76a85f689b8"
+    },
+    "outputs/tensor_revision/nested_january/summary.csv": {
+      "bytes": 343,
+      "sha256": "2d98e56d0e63791f5af7ea183f0941107c8ab781aa162bac13a3272a9ea9e7ce"
+    },
+    "outputs/tensor_revision/optimizer/folds.csv": {
+      "bytes": 15513,
+      "sha256": "abc80bb068a35a2496379a97d251c7708332877e331409e19a472efb22939c7c"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it10000_cr10_nn0_bi1_seed101_2023-02.npz": {
+      "bytes": 170473,
+      "sha256": "3a2689728bb53af0903a024de9d64e362d4347bacd52aa58df3e2c6c71c9f7fd"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it10000_cr10_nn0_bi1_seed101_2023-06.npz": {
+      "bytes": 165552,
+      "sha256": "e458c360a37652d8c0f444ded4e1103c6187f9a9c57a793955e2650bbf7d42b5"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it10000_cr10_nn0_bi1_seed101_2023-10.npz": {
+      "bytes": 168226,
+      "sha256": "a2afb21a41a55b7fd0606a1ddbc8514d755c798cacdfb12894c09f4c4f2a266e"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it10000_cr10_nn0_bi1_seed202_2023-02.npz": {
+      "bytes": 169020,
+      "sha256": "a3d830f7dd29ad2950f6bda6ce7f8f938e5fda788a774c4d40a14ab9bf7b42e2"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it10000_cr10_nn0_bi1_seed202_2023-06.npz": {
+      "bytes": 169949,
+      "sha256": "199e90628719e6c7e1ad0d82fad4e46d402e2e6b12aac759aca4a4ae0055044f"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it10000_cr10_nn0_bi1_seed202_2023-10.npz": {
+      "bytes": 168827,
+      "sha256": "c1b0847d2c20187d45cebbcbe81898828d8dab8ab5162e6f273017a3bdcfe95a"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it10000_cr10_nn0_bi1_seed303_2023-02.npz": {
+      "bytes": 167069,
+      "sha256": "cf6d69d5e8bd3be6d9eaf186ebb394970350bc508a8aedfa618cb1829a738720"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it10000_cr10_nn0_bi1_seed303_2023-06.npz": {
+      "bytes": 170541,
+      "sha256": "61cab9c6927ec2e04de27115e5b50d5594528b4f1859e137aab26c8f8a8af567"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it10000_cr10_nn0_bi1_seed303_2023-10.npz": {
+      "bytes": 168752,
+      "sha256": "cf4016fe85232f4704eeb1a3e4935e8761d474337c5953d34bb1464d14772329"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed101_2023-02.npz": {
+      "bytes": 125210,
+      "sha256": "0d271f9c2071f154e7798c30291d9f1f9e372aaad8e06360885cc81f19bed462"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed101_2023-06.npz": {
+      "bytes": 126110,
+      "sha256": "b302ce0df982f3a29e6dcd5d54b5a3381db622ad497cc5970cc4b57e88e9de3c"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed101_2023-10.npz": {
+      "bytes": 126106,
+      "sha256": "7f3f0d2514674f1398c0c21ae314de5e9b9dc5972af8c64849c0fda6d599dd06"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed202_2023-02.npz": {
+      "bytes": 125760,
+      "sha256": "c7143fc787446b2e0c1eefe75ba81aff6604831195c4df52b186fd811a5d8795"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed202_2023-06.npz": {
+      "bytes": 126296,
+      "sha256": "08d52c553746ce6f4af833e11b9b7d29bf155f7811b31026d956da0c22afcffa"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed202_2023-10.npz": {
+      "bytes": 125863,
+      "sha256": "6f9661c549eddac871215e481482fe619e7bb5f0749fd2751dc4e6aeee4707bf"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed303_2023-02.npz": {
+      "bytes": 125697,
+      "sha256": "d26154946ffa0ae51727fa880294478da7cee3f72fda2ca2476140f13c085ce8"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed303_2023-06.npz": {
+      "bytes": 126515,
+      "sha256": "f11177bd0c1995ece8fe65acdf47b90fc5a14e64941c9c01efb2d73fe3899ec1"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed303_2023-10.npz": {
+      "bytes": 126360,
+      "sha256": "510062a8e8dff2e441c46f1353602cd4d3012bce41375122ff21f164888dc79f"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it500_cr10_nn0_bi1_seed101_2023-02.npz": {
+      "bytes": 113118,
+      "sha256": "47392d7d78f147a81256c3eaf95294633f6916135a9cb18ca52ff932a7c2295e"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it500_cr10_nn0_bi1_seed101_2023-06.npz": {
+      "bytes": 115916,
+      "sha256": "ea5113774eced57f60362202eda6d64eeb7de332f4431583859c50ce38a37d22"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it500_cr10_nn0_bi1_seed101_2023-10.npz": {
+      "bytes": 116667,
+      "sha256": "97d88269a5f5eb19bdb999212c2df92891f184d9d2998ff45726cd11b2f8f0b2"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it500_cr10_nn0_bi1_seed202_2023-02.npz": {
+      "bytes": 116271,
+      "sha256": "765cb470c2b822a46c8c7119dbcf49f62533f7a745f1f357dfccde4e0afa7df2"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it500_cr10_nn0_bi1_seed202_2023-06.npz": {
+      "bytes": 115150,
+      "sha256": "569da4361228d4b9c1605a52831ad5bb37c1c165fac85aaf806624d33efcfc39"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it500_cr10_nn0_bi1_seed202_2023-10.npz": {
+      "bytes": 115900,
+      "sha256": "15182d1b3ef93a5613d901d2798f7502446705cd49fa7728d2324bbb1947caab"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it500_cr10_nn0_bi1_seed303_2023-02.npz": {
+      "bytes": 116485,
+      "sha256": "0e0f182d6830d6e5bde8aa36b42c3da357a241c95beded61862bb8ed81562fd7"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it500_cr10_nn0_bi1_seed303_2023-06.npz": {
+      "bytes": 114806,
+      "sha256": "78e405cf9649bdb1c88828f5f1e6b785755c2be6772ab580bfb3e221930fe894"
+    },
+    "outputs/tensor_revision/optimizer/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it500_cr10_nn0_bi1_seed303_2023-10.npz": {
+      "bytes": 117245,
+      "sha256": "8ca7d3b9168b2e2a68fb3a9951fee3827342ed5d70f2b9202d2e96cf6da86df4"
+    },
+    "outputs/tensor_revision/optimizer/summary.csv": {
+      "bytes": 789,
+      "sha256": "c2fa807c9d660250e46d0c4803182bf08458ca91fa3e1796ec7d94bd3a6a3ff2"
+    },
+    "outputs/tensor_revision/policy/baseline_forecasts/annual_seasonal_2025-02.npz": {
+      "bytes": 37050,
+      "sha256": "dec41cebf05b586b19616d1b1136f5975e472b46f2965deb7f0fcdd4b88fab27"
+    },
+    "outputs/tensor_revision/policy/baseline_forecasts/balanced_ensemble_2025-02.npz": {
+      "bytes": 92630,
+      "sha256": "1a6f49cbe872dae973d9dfd79c47522888675b8759a401c9ff744974446998f2"
+    },
+    "outputs/tensor_revision/policy/baseline_forecasts/calendar_ridge_2025-02.npz": {
+      "bytes": 99997,
+      "sha256": "f3f9ab500dea85920480fe61e6ce652a88459700c4bc861adf91d51c99bb3c87"
+    },
+    "outputs/tensor_revision/policy/baseline_forecasts/graph_calendar_2025-02.npz": {
+      "bytes": 91891,
+      "sha256": "7ada3af4eb3ec45ef38f47f23bc2cd468d8467d0ecc01be35efd3ba4a81a7b90"
+    },
+    "outputs/tensor_revision/policy/baseline_forecasts/weekday_mean_2025-02.npz": {
+      "bytes": 25931,
+      "sha256": "d6bae0b2c551cb411b148c694d10895fe93af92d7e4faaf11337c6846d539cfb"
+    },
+    "outputs/tensor_revision/policy/baselines.csv": {
+      "bytes": 4642,
+      "sha256": "3c838e8d468f1f7ac8ed5682da025e915f5b73d1c4a366442ec015dedd8884b8"
+    },
+    "outputs/tensor_revision/policy/folds.csv": {
+      "bytes": 2144,
+      "sha256": "0621486edf5c4a6b652118def4cb98791868cf8d1516f3344a15ab8073bfff74"
+    },
+    "outputs/tensor_revision/policy/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed101_2025-02.npz": {
+      "bytes": 127195,
+      "sha256": "e4cb908a208d6db93d610391063c46170bc417a20289ef58ab26247f089d2d2c"
+    },
+    "outputs/tensor_revision/policy/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed202_2025-02.npz": {
+      "bytes": 127597,
+      "sha256": "e1cc52fc596c6d219a20c61f8d49fbec2196b82366aa8611848772be4e77f20e"
+    },
+    "outputs/tensor_revision/policy/forecasts/calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1_seed303_2025-02.npz": {
+      "bytes": 127295,
+      "sha256": "99f62512695f1d7ae461afe0fdec37c041a0a32afde8dbf5e4d298f6b7680175"
+    },
+    "outputs/tensor_revision/policy/summary.csv": {
+      "bytes": 343,
+      "sha256": "db8ee81ab4b2fbfb05b51851efcc39e3ea9769380a7baa44949972665e50a97b"
+    },
+    "outputs/tensor_revision/refinement/folds.csv": {
+      "bytes": 228581,
+      "sha256": "e31081705de9993d10a18352925b0ed8bef88ca94792d139813cb5a13c1c7e00"
+    },
+    "outputs/tensor_revision/refinement/summary.csv": {
+      "bytes": 8061,
+      "sha256": "50f96cc289f274b7b720ec42b07a71f94d30eed237bf1301ac4eca6e03a0676b"
+    },
+    "outputs/tensor_revision/refinement_grid.json": {
+      "bytes": 9131,
+      "sha256": "c77d03f09d269ebd78e433bc7b4c7fb0e37d5c8af0ed13f91585b617aa3d110f"
+    },
+    "outputs/tensor_revision/regularization/folds.csv": {
+      "bytes": 101945,
+      "sha256": "606da3eebedb68016296f9eebab8a896e3b850ea16120b6260ffa6d5a3744491"
+    },
+    "outputs/tensor_revision/regularization/summary.csv": {
+      "bytes": 3621,
+      "sha256": "c45ad4bfbfd8cb2e17fba588b451b462f4d7b498378588d9fc98fcd8939ad7fe"
+    },
+    "outputs/tensor_revision/regularization_grid.json": {
+      "bytes": 4898,
+      "sha256": "056ca1a199f7544bfbe0405235499540f69d76dcace75a96eb6f592b5c2b8bf4"
+    },
+    "outputs/tensor_revision/reproduction/configuration_summary.csv": {
+      "bytes": 1359,
+      "sha256": "ced5d2b8566386274c126efe77207b69f03b2db31de2354cf87852a6e7317ed6"
+    },
+    "outputs/tensor_revision/reproduction/fold_results.csv": {
+      "bytes": 36816,
+      "sha256": "fa01b27503b19b309e0cd55158cbeac48e108eea5f25b13954c755a27c75fb1c"
+    },
+    "outputs/tensor_revision/reproduction/model_summary.csv": {
+      "bytes": 2887,
+      "sha256": "16ffdb19d52c0fefad5aa5501a28099d8afbb69972906948acb26feb2e0a216c"
+    },
+    "outputs/tensor_revision/reproduction/run_configuration.json": {
+      "bytes": 2024,
+      "sha256": "fb1176b441aa30442f75567ba34ee22e82d44a8f56544c7c5df02c9ca489d812"
+    },
+    "outputs/tensor_revision/validation.json": {
+      "bytes": 8977,
+      "sha256": "e3c1c8f2b01874dc1866318fcf62d0249cb10e8458347b21ca53f5e03beab8e8"
+    },
+    "scripts/audit_tensor_revision.py": {
+      "bytes": 3095,
+      "sha256": "1128cc924760c4b42d45a21384767175a46f911d321aea4e804f04d9502ced18"
+    },
+    "scripts/fit_selected_policy_tensor.py": {
+      "bytes": 24796,
+      "sha256": "6dde8fba2aadbb71326ce5a76811cba3430be58fd1d8450f6d33009a80da1e51"
+    },
+    "scripts/nyc_congestion_pricing_continuous_time_tensor_completion.py": {
+      "bytes": 61789,
+      "sha256": "6ac7c449cda0a656613d198d89bb4a9f48802b3b23d689066b7520b13e4d40c2"
+    },
+    "scripts/nyc_congestion_pricing_tensor_analysis.py": {
+      "bytes": 29259,
+      "sha256": "9ff4a43fc15069cf46a8d91058c0220518f641aebd4e9b90e62847d6d71aab2a"
+    },
+    "scripts/nyc_congestion_pricing_tensor_completion_672time.py": {
+      "bytes": 55182,
+      "sha256": "09f499496652c3071930844282d2c33d57588bb26ac643a068223065855c76be"
+    },
+    "scripts/plot_tensor_revision.py": {
+      "bytes": 10629,
+      "sha256": "8cb36b22b7b89abb4b4edd95fae49222ae8b05e10f82a63ce48beb4eceb9dc10"
+    },
+    "scripts/revision_ablation.py": {
+      "bytes": 812,
+      "sha256": "e375d3d07966824d4de2d1f06317f1b38c7307c609a2d96eb68397041fe7c703"
+    },
+    "scripts/revision_analysis.py": {
+      "bytes": 7050,
+      "sha256": "26da0fe60d92f7b9bcaf638eecee9ff5980319224312edb322ea8e29488f4406"
+    },
+    "scripts/revision_calendar_control.py": {
+      "bytes": 2067,
+      "sha256": "ff5f238ad1bb06addb4b955534f45178fb2018cc7df5084434d0ece5932e4fd5"
+    },
+    "scripts/revision_calibration.py": {
+      "bytes": 1467,
+      "sha256": "c26151311c0ead1d809d192dec290e52527364d9a87beca711413a45bb9cb136"
+    },
+    "scripts/revision_complete_cp_seeds.py": {
+      "bytes": 1634,
+      "sha256": "54f4ce57b3096ddd07e6c7d9920d504c43987037aa94938d55891e2e38a0a0d8"
+    },
+    "scripts/revision_distance_cache.py": {
+      "bytes": 2479,
+      "sha256": "dcbb92bbb87a4738c64f943d622c37997403e65a72437c2937339ef69d6f735c"
+    },
+    "scripts/revision_distance_evaluation.py": {
+      "bytes": 2030,
+      "sha256": "0ea5fab81da5bf20bd4b7d59831e794a724b0b6e3915a2ef201bcce1864ac9b4"
+    },
+    "scripts/revision_efficiency.py": {
+      "bytes": 4618,
+      "sha256": "55caf9a41795e16aff30aa60a1dbb667660f24342abe255f0f3187c81fda4d42"
+    },
+    "scripts/revision_manifest.py": {
+      "bytes": 1489,
+      "sha256": "6695979866881f7c76ee71eacd27f03398af4c4a1bc656a64e353a20eb404b69"
+    },
+    "scripts/revision_nested_january.py": {
+      "bytes": 940,
+      "sha256": "7b3fb21e535ad425aa17b3135eb76740df0a195ab0538469f2e2d833b86aeb3b"
+    },
+    "scripts/rolling_tensor_backtest.py": {
+      "bytes": 51564,
+      "sha256": "4454ee4290fbe2b367b34886873a6b818580b8791992e78c63d6e647bbde23f6"
+    },
+    "scripts/run_selected_tensor_evaluation.py": {
+      "bytes": 4702,
+      "sha256": "aedcdb2ac7a4011d68e2664c6d9fe0dbc7ea2b90a13bc6353ddd3ce4e5ce4de4"
+    },
+    "scripts/run_share_tensor_evaluation.py": {
+      "bytes": 5788,
+      "sha256": "8e8b6fd9844e0e9437636b74e9a9a74d8eb02aa510cc1eab2a0ca383964a174b"
+    },
+    "scripts/run_tensor_revision.py": {
+      "bytes": 13123,
+      "sha256": "100392df88727af09a62a764297be063a830d1013e546579acb08ad8f3286996"
+    },
+    "scripts/select_tensor_backtest_specs.py": {
+      "bytes": 5754,
+      "sha256": "53e89c6b86984d863385c2e0e13af8e98ca205d8422c643fb08799f58f78e657"
+    },
+    "scripts/structured_tensor.py": {
+      "bytes": 9990,
+      "sha256": "868359c8a4a6232ab2ae16e346d87b1bff7b6f39b9926d1524b9c34661467133"
+    },
+    "scripts/summarize_tensor_evaluation.py": {
+      "bytes": 30585,
+      "sha256": "89ccc25525f33cbe2f70616fe46e225cab25cb88b72a10c10e3314351c2fe1d4"
+    },
+    "scripts/validate_tensor_revision.py": {
+      "bytes": 2354,
+      "sha256": "518e3b1efadfec783249ddfc20662851f422c285d44a57afd5b32b986b5f5196"
+    }
+  }
+}

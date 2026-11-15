@@ -1,0 +1,2 @@
+model,od_wape,daily_wape,origin_wape,destination_wape,poisson_deviance_per_trip,training_seconds,inference_seconds,beta,converged
+calendar_cp_r32_s0.001_t0.001_w0.5_lag0_k0_a0_it2000_cr10_nn0_bi1,0.13346523570151136,0.07335982027839193,0.11140912885765525,0.09704279259090924,0.04194185124155549,3.5950723253190517,0.00929153524339199,0.0,0.0
